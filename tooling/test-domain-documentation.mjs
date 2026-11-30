@@ -75,7 +75,7 @@ try {
   mutation('.agents/skills/spec-documentar/references/domain-investigation.md',()=>null,'guide-adapters');
   mutation('.claude/skills/spec-documentar/references/domain-investigation.md',()=>null,'guide-adapters');
 
-  // Domain examples are ordinary documented data, not agent/workflow contracts.
+  // Domain examples are ordinary documented data.
   // Keep all distributed copies equal so this probes the JSON rule itself.
   const copies=['.harness/core/skills','.agents/skills','.claude/skills'].map(prefix=>path.join(root,prefix,'spec-documentar/references/domain-investigation.md'));
   const originals=copies.map(file=>fs.readFileSync(file));
@@ -84,19 +84,10 @@ try {
     for(const scope of ['context','documentation'])assert.equal(check(scope).ok,true,'A valid domain example must not require an unrelated harness schema');
   } finally {copies.forEach((file,index)=>fs.writeFileSync(file,originals[index]));}
 
-  // The name of an existing financial domain does not itself assert that a task
-  // changes money, data or production. Explicit affected risks retain their floor.
-  const id='20261029_documentar_pagos';
-  const work=(...args)=>JSON.parse(command('bash',['.harness/work.sh',...args]).stdout);
-  const minimal=work('create',id,'--title','Documentar AS-IS del dominio de pagos','--owner','fixture','--track','minimal','--reason','Clarify existing prose without changing money, data or production');
-  assert.equal(minimal.track,'minimal','A financial word in a documentation title must not force reinforced delivery');
-  assert.deepEqual(fs.readdirSync(path.join(root,'.harness_work/initiatives',id)),['state.json'],'A bounded documentation task must not acquire ceremonial files');
-  const financial=work('create','20261029_regla_pagos','--title','Cambiar regla de pagos','--owner','fixture','--track','minimal','--reason','The requested change affects a financial rule','--risk','financial');
-  assert.equal(financial.track,'reinforced','A real affected financial risk must retain the reinforced floor');
-  assert.equal(fs.existsSync(path.join(root,'docs')),false,'Installation and intent fixtures must not manufacture canonical domain knowledge');
-  assert.equal(fs.existsSync(environment.XDG_CONFIG_HOME),false,'Domain documentation checks must not configure personal model profiles');
+  assert.equal(fs.existsSync(path.join(root,'docs')),false,'Installation must not manufacture canonical domain knowledge');
+  assert.equal(fs.existsSync(path.join(root,'.harness_work/temporal')),false,'Checks must not generate temporary notes');
   for(const scope of ['context','documentation'])assert.equal(check(scope).ok,true);
-  console.log('Domain documentation passed: fresh consumer resources and adapters, routed guide/policy/template, missing-resource and missing-route failures in normal checks, domain JSON syntax without unrelated schemas, explicit risk floors without title inference. Structural instructions only; no product investigation or model execution.');
+  console.log('Domain documentation passed: consumer resources and adapters, guide routing, corruption probes and domain JSON syntax.');
 } finally {
   if(previous.repository===undefined)delete process.env.GITHUB_REPOSITORY;else process.env.GITHUB_REPOSITORY=previous.repository;
   if(previous.sha===undefined)delete process.env.GITHUB_SHA;else process.env.GITHUB_SHA=previous.sha;

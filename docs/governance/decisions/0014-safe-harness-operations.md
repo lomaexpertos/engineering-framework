@@ -6,6 +6,8 @@ la versión vigente se rige por [versioning.md](../versioning.md).
 - Estado: Aceptada.
 - Fecha: 2026-10-28.
 - Sucesor parcial: [ADR-0015](0015-native-harness-runtime.md) sustituye la imagen del runtime del harness por Node nativo en 3.x; conserva las protecciones operativas.
+- Vigencia: las decisiones sobre actualización y discovery se conservan. El ciclo
+  formal de trabajo y cierre se retiró del borrador inicial.
 
 ## Contexto
 
@@ -42,7 +44,6 @@ se rompe automáticamente. El diagnóstico puede exigir intervención local para
 preservar datos, en lugar de continuar ciegamente.
 
 Los detalles operativos vigentes están en
-[distribución](../../architecture/distribution.md) y
-[ciclo de vida](../../architecture/work-lifecycle.md).
+[distribución](../../architecture/distribution.md).
 Esta decisión complementa [ADR-0013](0013-project-harness.md), sin autorizar publicación,
 schedulers o acceso a servicios productivos.

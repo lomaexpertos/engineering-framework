@@ -16,13 +16,10 @@ Decidir si el cambio solicitado es entregable, sin ampliar la revisión a todo e
   `development/logging.md`; su ausencia no es una tarea opcional posterior.
 - No reportar deuda preexistente salvo que el cambio la agrave o dependa de ella.
   No imponer patrones, índices, locks ni abstracciones por preferencia.
-- No modificar código, pruebas, migraciones ni configuración. La única escritura
-  propia de la revisión es el reporte. No publicar comentarios, aprobar, mergear ni
+- No modificar código, pruebas, migraciones ni configuración. No publicar comentarios, aprobar, mergear ni
   reescribir historia sin una petición adicional.
-- Aplicar `ai-assisted-development/change-review.md`, `proportional-delivery.md` y
-  `coordination.md`. Delegar si la independencia requerida o el alcance lo necesita,
-  con superficies/ownership delimitados; la disponibilidad de agentes no obliga a
-  crear otro auditor. Distinguir revisión independiente de autoevaluación.
+- Consultar `ai-assisted-development/change-review.md` para identificar los
+  criterios aplicables a las superficies modificadas.
 
 ## Evidencia y clasificación
 
@@ -44,16 +41,8 @@ una comprobación omitida es una limitación, no automáticamente un defecto.
 
 ## Reporte y veredicto
 
-Crear exactamente un reporte por ejecución en:
-
-```text
-.harness_work/initiatives/<YYYYMMDD_nombre_descriptivo>/reviews/YYYY-MM-DD-HHMM-branch-quality-review.md
-```
-
-Reutilizar el slug de una spec relacionada; en otro caso usar fecha de creación y
-`snake_case` ASCII. Incluir metadata/alcance, veredicto, hallazgos por clasificación,
-preguntas, validaciones y limitaciones; plan mínimo solo para bloqueantes.
-Es evidencia temporal: no enlazarlo individualmente en routers permanentes.
+Comunicar el alcance, el veredicto, los hallazgos, las validaciones y sus límites.
+Si se solicita un archivo, guardarlo según `ai-assisted-development/memory-and-continuity.md`.
 
 Veredictos: **No entregable** si hay bloqueantes demostrados;
 **Entregable con recomendaciones** si solo hay correcciones valiosas no obligatorias;

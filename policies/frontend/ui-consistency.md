@@ -14,9 +14,7 @@
    afectados por el cambio y sus interacciones. Una corrección de texto sin impacto
    visual material puede comprobar contenido; un cambio de CSS/layout requiere
    observación visual focalizada. **MUST NOT** imponer una matriz global para una
-   modificación local ni omitir accesibilidad afectada. Cambios en componentes o
-   superficies compartidas exigen al menos el recorrido estándar según
-   [`proportional-delivery.md`](../ai-assisted-development/proportional-delivery.md).
+   modificación local ni omitir accesibilidad afectada.
 6. Una nueva convención visual o de interacción **MUST** documentarse en la fuente
    canónica del proyecto.
 

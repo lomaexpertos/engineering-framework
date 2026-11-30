@@ -19,13 +19,14 @@ try {
   write('docs/orphan.md', '# Fuente sin router\n');
   assert.equal(checkRepository(root, { scope: 'documentation' }).ok, false);
   fs.unlinkSync(path.join(root, 'docs/orphan.md'));
-  write('.harness_work/initiatives/example/brief.md', '# Temporal\n');
-  write('docs/domains/billing.md', '# Facturación\n\n## Reglas\n\n[Explicación](../../.harness_work/initiatives/example/brief.md)\n');
+  const note = '.harness_work/temporal/aloranca/feat__pagos/resume.md';
+  write(note, '# Temporal\n\n[Borrador pendiente](next.md)\n');
+  assert.equal(checkRepository(root, { scope: 'context' }).ok, true);
+  write('docs/domains/billing.md', `# Facturación\n\n## Reglas\n\n[Explicación](../../${note})\n`);
   assert.equal(checkRepository(root, { scope: 'documentation' }).ok, false);
   write('AGENTS.md', 'regla\n'.repeat(101));
   assert.equal(checkRepository(root, { scope: 'context' }).results.some(result => result.id === 'agents-lines' && result.status === 'failed'), true);
-  write('.harness_work/initiatives/example/state.json', JSON.stringify({ schema_version: 1, id: 'example', revision: 1, status: 'closed', closed_at: '2026-01-01T00:00:00Z', retain_until: '2026-01-02T00:00:00Z' }));
-  assert.equal(checkRepository(root, { scope: 'work' }).ok, false);
+  assert.throws(() => checkRepository(root, { scope: 'work' }), /Scope desconocido/);
   write('.harness/project/config.json', JSON.stringify({ schema_version: 1, runners: { app: { image: 'node:22.19.0-alpine3.22' } }, checks: [{ id: 'test', scope: 'extensions', argv: ['test'], runner: 'app', timeout_seconds: 30, required: true, evidence: 'test result', applicability: 'all changes' }] }));
   assert.equal(checkRepository(root, { scope: 'extensions' }).ok, false);
   const config = fs.readFileSync(path.join(root, '.harness/project/config.json'));
@@ -35,7 +36,7 @@ try {
   assert.equal(checkRepository(root, { scope: 'extensions', externalResults: report }).ok, false);
   write('.harness/project/config.json', '{');
   assert.doesNotThrow(() => checkRepository(root, { scope: 'context' }));
-  write('docs/domains/runtime/README.md', '# Runtime\n\n[Temporal][source]\n\n[source]: ../../../.harness_work/initiatives/example/brief.md\n');
+  write('docs/domains/runtime/README.md', `# Runtime\n\n[Temporal][source]\n\n[source]: ../../../${note}\n`);
   assert.equal(checkRepository(root, { scope: 'documentation' }).results.some(result => result.id === 'durable-reference' && result.status === 'failed'), true);
   write('.harness/project/config.json', config);
   const custom = JSON.parse(config);

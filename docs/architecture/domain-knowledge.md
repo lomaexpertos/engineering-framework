@@ -2,15 +2,12 @@
 
 El harness permite investigar el sistema que ya existe y conservar una explicación
 útil para futuras preguntas y cambios. `spec-documentar` cubre esta capacidad sin
-necesitar una spec previa: su resultado describe AS-IS, aunque su nombre conserve
-la familia histórica de Skills. Definir una capacidad futura sigue perteneciendo
-a `spec-definir`; implementarla no forma parte de la investigación documental.
+necesitar una spec previa. Su resultado describe el AS-IS del sistema.
 
 ## Entrada y resultado
 
 La intención distingue dos usos. Preguntar por reglas de negocio, otro sistema o
-un deber ser puede resolverse en conversación, con fuentes si se necesitan. No
-requiere clasificar una entrega, crear expediente ni usar el ejecutor. Analizar un
+un deber ser puede resolverse en conversación, con fuentes si se necesitan. Analizar un
 módulo del repositorio actual activa la investigación y consolidación de su
 comportamiento vigente, salvo límites expresos como «solo analiza» o «sin archivos».
 La frontera y la cobertura tienen autoridad única en
@@ -25,8 +22,7 @@ y objetos desplegados sean equivalentes.
 Esto aporta puntos de entrada para evaluar impacto sin reconstruir el módulo en
 cada pregunta. La documentación describe la implementación comprobada; al cambiarla,
 el agente confirma las premisas afectadas en el código y reconcilia sus fuentes.
-Leer un módulo financiero no equivale a modificar dinero: el recorrido se decide
-por los efectos y restricciones de la investigación.
+Los controles aplicables se determinan por los datos y operaciones de la investigación.
 
 ## Ubicación y distribución
 
@@ -56,6 +52,5 @@ afecta. No implica volver a analizar todos los dominios ni producir páginas nue
 para llenar categorías de cierre. Las decisiones históricas conservan su contexto;
 describir lo existente no crea por sí solo un ADR o avance de producto en el roadmap.
 
-Las fuentes permanentes no dependen de un expediente ni guardan su bitácora de
-investigación. Por ello siguen siendo útiles después de la
-[consolidación y retención del trabajo](work-lifecycle.md).
+Las fuentes permanentes conservan su utilidad después de retirar
+[las notas de trabajo](work-lifecycle.md).

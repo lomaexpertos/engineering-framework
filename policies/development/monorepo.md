@@ -46,9 +46,7 @@ actualizar el harness **MUST NOT** mover código ni activar CI o publicación.
   releases necesarios; filtrar solamente por `apps/<id>/src/` es insuficiente para
   Dockerfiles, paquetes compartidos, lockfiles, configuración y automatización.
 - Crear o retirar una app **MUST** actualizar el mapa, selección de CI y contrato
-  de release afectados. Un cambio pequeño dentro de una app no reabre adopción ni
-  auditoría de todo el monorepo: aplica
-  [entrega proporcional](../ai-assisted-development/proportional-delivery.md).
+  de release afectados.
 - Versionado y automatización siguen
   [releases de aplicaciones](../git/application-releases.md); higiene de archivos
   sigue [repository-hygiene.md](../git/repository-hygiene.md).

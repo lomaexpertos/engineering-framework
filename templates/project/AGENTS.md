@@ -9,8 +9,8 @@ Este archivo dirige al conocimiento aplicable; no reemplaza Policies ni document
   `.harness/core/policies/development/monorepo.md` y
   `.harness/core/skills/configure-monorepo/SKILL.md`.
   Un legado conserva su layout hasta una adopción autorizada.
-- Preguntas de negocio, otros sistemas o deber ser: conversación normal, sin
-  workflows por defecto. Para analizar y documentar un módulo del repositorio actual,
+- Preguntas de negocio, otros sistemas o deber ser: conversación normal.
+  Para analizar y documentar un módulo del repositorio actual,
   usa `.harness/core/skills/spec-documentar/SKILL.md`; respeta «solo analiza» o
   «sin archivos». Intención y alcance:
   `.harness/core/policies/ai-assisted-development/domain-documentation.md`.
@@ -18,8 +18,6 @@ Este archivo dirige al conocimiento aplicable; no reemplaza Policies ni document
 - Reglas corporativas: `.harness/core/policies/README.md`.
 - SOPS/age, entrega de valores o nuevas variables secretas del backend:
   `.harness/core/policies/security/sops-age.md`; seguir su routing y `manage-secrets`.
-- Recorrido mínimo, estándar o reforzado según riesgo e incertidumbre:
-  `.harness/core/policies/ai-assisted-development/proportional-delivery.md`.
 - Compilar, preparar, probar o ejecutar la aplicación: Docker. Las herramientas
   transversales del harness usan Node.js 22 o 24 nativo, Bash y Git, conforme a
   `.harness/core/policies/infrastructure/project-isolation.md`.
@@ -34,13 +32,9 @@ Este archivo dirige al conocimiento aplicable; no reemplaza Policies ni document
   `.harness/core/policies/ai-assisted-development/context-management.md` y
   usa `configure-agent-context`; para revisión read-only usa `audit-agent-context`.
 - Conocimiento duradero y roadmap: `docs/README.md`, si existe.
-- Continuidad y expedientes: `.harness_work/README.md`, si existe.
+- Para guardar material temporal o retomar trabajo, consulta
+  `.harness/core/policies/ai-assisted-development/memory-and-continuity.md`.
 - Extensiones propias: `.harness/project/README.md`, si existe.
-- Para coordinar o delegar, sigue `.harness/core/skills/coordinate-work/SKILL.md`.
-  Mínimo permite ejecución directa sin expediente ni perfiles; antes de usar el
-  ejecutor, usa `doctor --roles` con los roles del recorrido según esa Skill.
-- Conserva integración, verificación y cierre proporcional al recorrido; actualiza
-  conocimiento y continuidad cuando cambien, sin crear documentos por casilla.
 - No edites el núcleo generado. Ejecuta checks aplicables según
   `.harness/core/checks/README.md`; conserva los checks requeridos del proyecto y CI.
 

@@ -56,8 +56,8 @@ Usar rutas relativas; no copiar rutas de máquina ni inventarios de otro product
 La Policy `.harness/core/policies/git/repository-hygiene.md` gobierna qué se versiona.
 Componer `.gitignore` según stacks reales y comprobar patrones con `git check-ignore
 -v --no-index` sobre rutas representativas, incluidas excepciones. No ignorar todo
-`apps/`, `docs/`, `.harness/` ni `.harness_work/`: esta última conserva memoria y
-estado compartidos; solo runtime local y evidencia sensible/no versionable se omiten.
+`apps/`, `docs/`, `.harness/` ni `.harness_work/temporal/`, donde se versiona la
+memoria por persona y rama. Ignorar el runtime local y la evidencia no versionable.
 
 | Contenido | Criterio |
 | --- | --- |
@@ -65,7 +65,7 @@ estado compartidos; solo runtime local y evidencia sensible/no versionable se om
 | Entornos y secretos | Ignorar `.env`/`.env.*` privados; mantener excepciones verificadas para ejemplos sanitizados y `*.sops.env` cifrados donde se adopten. Una regla amplia no debe ocultar contratos requeridos. |
 | SQL y datos | Versionar SQL canónico y fixtures aprobados; ignorar dumps, datos reales, backups y volúmenes. No ignorar todos los `*.sql`. |
 | Infra local | Ignorar estado Terraform, material descifrado, volúmenes y locks operativos. Conservar lockfiles de dependencias como `.terraform.lock.hcl` y manifests/configuración pública. |
-| Harness y agentes | Versionar núcleo administrado, adaptadores, reglas propias y contexto compartido; ignorar `.harness_work/runtime/`, logs locales y credenciales. Perfiles personales viven fuera del repo. |
+| Harness y contexto | Versionar núcleo administrado, adaptadores, reglas propias y material temporal; ignorar `.harness_work/runtime/`, logs locales y credenciales. |
 
 `.gitignore` no elimina contenido ya tracked ni es una protección de secretos por
 sí mismo. Verificar también `git ls-files`; aplicar escaneo según

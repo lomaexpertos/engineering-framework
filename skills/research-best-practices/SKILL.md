@@ -15,8 +15,8 @@ Entregar evidencia aplicable sin convertir un referente externo en decisión del
   de alto impacto; dejar visibles alcance, jurisdicción/versión y limitaciones.
 - El modelo decide cómo investigar y contrastar alternativas. No imponer una plantilla
   de investigación ni inventar un estándar universal.
-- El negocio o responsable del proyecto decide el TO-BE. Si la investigación pertenece
-  a una spec, entregar resultados a `spec-definir`; no crear una spec para toda consulta.
+- El negocio o responsable del proyecto decide el TO-BE. Si la investigación
+  aporta a una propuesta existente, incorporar los hallazgos pertinentes allí.
 - Mantener resultados en pantalla por defecto; persistirlos solo por solicitud o
   contrato explícito, sin añadir investigaciones temporales a routers permanentes.
 

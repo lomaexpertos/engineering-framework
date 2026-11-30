@@ -116,41 +116,16 @@ una migración. `docs/`, `.harness/` y `.harness_work/` mantienen su layout.
 ```bash
 bash .harness/check.sh
 bash .harness/check.sh --scope installation --json
-bash .harness/work.sh status
-bash .harness/work.sh create 20261028_ejemplo --title 'Resultado esperado' --owner coordinador --track standard --reason 'Cambio acotado con aceptación conocida'
 ```
 
-Los comandos del ciclo de vida y el formato de cierre están en
-[work-lifecycle.md](docs/architecture/work-lifecycle.md).
-El coordinador elige el recorrido con
-[entrega proporcional](policies/ai-assisted-development/proportional-delivery.md).
-Una tarea mínima directa no requiere crear iniciativa ni configurar agentes.
-La operación mínima/estándar se explica en la
-[guía distribuida](skills/coordinate-work/references/delivery-tracks.md).
 Las extensiones de checks declaran imágenes con tag/digest, argv, scope, timeout,
 aplicabilidad y evidencia en `.harness/project/config.json`. Se ejecutan en Docker
 sin red, con fuente readonly; el runner no ejecuta código del producto en el host.
 
-Añadir `.harness_work/runtime/` al `.gitignore` propio antes de operar. Esa ruta guarda
-locks y journals locales; memoria compartida y expedientes se versionan según su
-sensibilidad. No guardar secretos, transcripciones ni volcados de datos.
-
-## Configuración de agentes por integrante
-
-Solo se necesita al usar el ejecutor; no es requisito para mínimo directo.
-
-```bash
-bash .harness/agents.sh setup
-bash .harness/agents.sh doctor
-```
-
-El asistente crea perfiles personales fuera del repositorio en
-`${XDG_CONFIG_HOME:-$HOME/.config}/harness/profiles.json`. Cada integrante elige sus
-clientes/modelos y asigna roles. El proyecto puede añadir requisitos en
-`.harness/project/agents.json`; las elecciones personales no los relajan. El setup
-no instala clientes ni copia credenciales. La actualización del núcleo preserva
-ambos archivos. Consultar [ejecución de agentes](docs/architecture/agent-execution.md)
-para contratos, capacidades, permisos y límites del flujo coordinado.
+Añadir `.harness_work/runtime/` al `.gitignore` propio para los locks y journals
+locales de actualización. El material de trabajo se versiona en
+`.harness_work/temporal/` según la
+[guía de memoria](policies/ai-assisted-development/memory-and-continuity.md).
 
 ## Validar la fuente productora
 

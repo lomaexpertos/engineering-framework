@@ -1,7 +1,7 @@
 # Engineering Harness
 
-Metodología compartida para conducir proyectos con agentes: contexto progresivo,
-coordinación delegada, conocimiento duradero, revisión y cierre verificable.
+Políticas, guías de contexto y herramientas de validación compartidas para
+proyectos de ingeniería.
 
 La fuente se mantiene visible en `policies/`, `skills/`, `checks/` y `tooling/`.
 El productor no instala una copia de sí mismo. Los consumidores separan:
@@ -11,7 +11,7 @@ El productor no instala una copia de sí mismo. Los consumidores separan:
 | `.harness/core/` y wrappers | Núcleo distribuido, administrado por versión/SHA e integridad. |
 | `.harness/project/` | Extensiones propias de políticas, skills y checks. |
 | `docs/` | Conocimiento duradero, decisiones, invariantes y roadmap del proyecto. |
-| `.harness_work/` | Continuidad, iniciativas y evidencia temporal. |
+| `.harness_work/temporal/` | Material de trabajo versionado por persona y rama. |
 
 ## Empezar
 
@@ -31,28 +31,10 @@ con `spec-documentar`, respetando «solo analiza» o «sin archivos». El
 [conocimiento de dominios](docs/architecture/domain-knowledge.md) relaciona reglas,
 frontend, backend, datos y dependencias para futuros cambios.
 
-`AGENTS.md` es un router de hasta 100 líneas. Cada tarea consulta solo los dominios
-pertinentes. El coordinador elige recorrido con
-[entrega proporcional](policies/ai-assisted-development/proportional-delivery.md):
-mínimo puede ejecutarse directamente sin expediente; estándar usa un trabajador y
-un revisor funcional agrupado; reforzado conserva el flujo completo por riesgo.
-Siempre integra y verifica el resultado, con continuidad cuando se necesita.
-
-El cierre es compacto en mínimo/estándar y completo en reforzado. Consolida
-conocimiento significativo y continuidad sin actualizaciones por casilla.
-El conocimiento duradero no depende de specs, ramas,
-reportes ni evidencia de ejecución. Los expedientes cerrados se conservan sesenta
-días y después pueden purgarse explícitamente con comprobaciones y recuperación.
-No se instala un scheduler.
-
-Una fuente de skills genera las copias de Codex y Claude Code. Las capacidades de
-subagentes y descubrimiento dependen del cliente; las limitaciones se declaran sin
-simular revisiones independientes.
-
-El [ejecutor de agentes](docs/architecture/agent-execution.md) separa requisitos
-versionados del equipo y perfiles personales. Una sesión coordinadora puede delegar
-en clientes configurados mediante encargos y entregas verificables; diagnóstico,
-permisos y revisión conservan sus límites explícitos.
+`AGENTS.md` dirige a las fuentes pertinentes. La
+[guía de memoria](policies/ai-assisted-development/memory-and-continuity.md)
+localiza borradores y notas de continuidad en Git por persona y rama.
+Una fuente de skills genera las copias que descubren Codex y Claude Code.
 
 El harness opera con Node.js 22 o 24 nativo, Bash y Git, sin dependencias npm ni instalación
 automática en el host. Builds, tests y linters del producto se ejecutan dentro de

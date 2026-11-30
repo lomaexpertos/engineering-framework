@@ -1,6 +1,6 @@
 # ADR-0016: Ejecución uniforme con perfiles personales
 
-- Estado: Aceptada.
+- Estado: Histórica. El ejecutor se retiró del borrador inicial.
 - Fecha: 2026-10-28.
 - Sucesor parcial: [ADR-0017](0017-proportional-delivery-tracks.md) define recorridos proporcionales, definición condicional y cierre compacto.
 - Aprobación: el responsable aprobó implementar el flujo coordinado y la separación
@@ -45,4 +45,4 @@ son evidencias distintas. Nuevos clientes, protocolos o capacidades requieren
 validación explícita. La primera frontera evita un servidor permanente, UI o base
 de datos y conserva los runtimes del producto en su ambiente reproducible.
 
-El contrato operativo vive en [ejecución de agentes](../../architecture/agent-execution.md).
+El [resumen histórico](../../architecture/agent-execution.md) indica la vigencia del prototipo.

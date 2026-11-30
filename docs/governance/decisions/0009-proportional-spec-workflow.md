@@ -1,11 +1,11 @@
 # ADR-0009: Proportional spec workflow
 
-Decisión histórica de 1.x. Los recorridos y artefactos vigentes se definen en
-[ADR-0017](0017-proportional-delivery-tracks.md), el layout en
-[ADR-0013](0013-project-harness.md) y la investigación de módulos existentes en
+Decisión histórica de 1.x. El flujo descrito fue retirado del borrador inicial.
+La ubicación vigente del material temporal está en
+[continuidad](../../architecture/work-lifecycle.md) y la investigación de módulos en
 [conocimiento de dominios](../../architecture/domain-knowledge.md).
 
-- Status: Accepted
+- Status: Historical
 - Date: 2026-09-09
 
 ## Decision

@@ -11,8 +11,6 @@ project/
 │   ├── update.sh
 │   ├── check.sh
 │   ├── setup.sh                  # Preparación explícita y diagnóstico
-│   ├── work.sh
-│   ├── agents.sh                 # Ejecutor con perfiles personales
 │   ├── environment.sh            # Preflight nativo compartido
 │   ├── core/                    # Contenido administrado
 │   │   ├── policies/
@@ -24,7 +22,7 @@ project/
 │   │   └── manifest.json
 │   └── project/                 # Extensiones propias, opcionales
 ├── docs/                        # Conocimiento permanente propio
-├── .harness_work/               # Continuidad y evidencia propia
+├── .harness_work/temporal/       # Material de trabajo versionado por persona y rama
 ├── .agents/skills/              # Adaptación Codex
 └── .claude/skills/              # Adaptación Claude Code
 ```
@@ -56,13 +54,9 @@ una jerarquía según su tamaño. La investigación AS-IS usa la Policy y Skill 
 no requiere consultar este repositorio productor. Su realización y límites están en
 [conocimiento de dominios](domain-knowledge.md).
 
-Los requisitos de agentes del equipo viven en `.harness/project/agents.json` y los
-perfiles personales fuera del repositorio. Sus contratos y separación de autoridad
-se explican en [ejecución de agentes](agent-execution.md). La distribución no crea
-perfiles personales ni reemplaza elecciones de proveedores/modelos.
-
 Código, pruebas, SQL, assets e infraestructura ejecutable permanecen en las rutas
-productivas de cada proyecto; no se trasladan a expedientes descartables.
+productivas del proyecto. La [memoria de trabajo](work-lifecycle.md) tiene una
+ubicación propia para borradores y evidencia temporal.
 
 Apps de producto nuevas viven en `apps/<app-id>/`, según
 [monorepo](../../policies/development/monorepo.md). Instalar el harness hace

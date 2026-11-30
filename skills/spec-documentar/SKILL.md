@@ -5,7 +5,7 @@ description: Investiga y documenta módulos o dominios del repositorio actual y 
 
 # Spec Documentar
 
-Entregar conocimiento vigente que siga siendo útil sin el expediente de desarrollo.
+Entregar conocimiento vigente que siga siendo útil sin el material de trabajo temporal.
 
 ## Activación y alcance
 
@@ -44,15 +44,13 @@ Entregar conocimiento vigente que siga siendo útil sin el expediente de desarro
   ejecución. Un esquema declarado no acredita el estado de una base real;
   desconocido y no aplicable son resultados diferentes.
 - No depender de specs, ramas, commits, pruebas aplicadas, archivos revisados o
-  reportes para comprender el documento. Si la evidencia de trabajo necesita
-  persistencia, conservarla en el expediente, sin exigir uno por documentar.
+  reportes para comprender el documento. Guardar evidencia temporal, si hace falta,
+  según `ai-assisted-development/memory-and-continuity.md`.
   Se permite fecha de revisión como mantenimiento, no un historial de ejecución.
 - En flujos críticos, explicar trazabilidad real y cómo diagnosticar fallas, sin
   secretos. Si falta logging requerido, registrar brecha; documentar no lo implementa.
-- No modificar código ni datos. Actualizar roadmap/memoria y registrar cierre usa
-  `close-initiative`; no afirmar que la documentación por sí sola cierra el trabajo.
-- Al cerrar una investigación o un cambio material, integrar el conocimiento nuevo
-  en la fuente existente. No crear una nueva versión ni un archivo por sesión.
+- Limitar la escritura a las fuentes documentales afectadas. Integrar conocimiento
+  vigente en la fuente existente.
 
 ## Resultado
 

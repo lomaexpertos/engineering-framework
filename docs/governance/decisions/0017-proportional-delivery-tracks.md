@@ -1,6 +1,8 @@
 # ADR-0017: Recorridos de entrega según riesgo
 
-- Estado: Aceptada.
+- Estado: Histórica. Los recorridos se retiraron del borrador inicial.
+- La ubicación actual del material de trabajo está en
+  [continuidad](../../architecture/work-lifecycle.md).
 - Fecha: 2026-10-29.
 - Sustituye parcialmente ADR-0013 y ADR-0016 en cantidad de etapas, artefactos y
   revisores; conserva ownership, autorización, aislamiento y verificación.
@@ -14,8 +16,8 @@ de perfiles personales y artefactos un prerrequisito para cambios ya claros.
 
 ## Decisión
 
-La autoridad normativa queda en la Policy de
-[entrega proporcional](../../../policies/ai-assisted-development/proportional-delivery.md).
+La autoridad normativa quedó en la Policy de entrega proporcional, archivada en
+el historial de Git.
 El coordinador elige el recorrido con la evidencia disponible. El runtime conserva
 el recorrido y su razón, eleva por riesgos y por requisitos más estrictos del
 proyecto, y trata el legado sin recorrido como reforzado.

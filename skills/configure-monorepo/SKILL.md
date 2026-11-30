@@ -10,9 +10,8 @@ que el proyecto pueda operar sin depender del checkout productor del harness.
 
 ## Contrato
 
-- Aplicar `.harness/core/policies/development/monorepo.md`,
-  `.harness/core/policies/git/application-releases.md` y el recorrido proporcional.
-  Una modificación interna pequeña no activa este workflow completo.
+- Aplicar `.harness/core/policies/development/monorepo.md` y
+  `.harness/core/policies/git/application-releases.md` a las apps y releases afectadas.
 - Inspeccionar las apps, sus dependencias y automatización existentes. Para un
   producto nuevo, usar `apps/<app-id>/` desde la primera app; un legado conserva
   rutas/contratos hasta que el alcance autorice migrarlos. No generar scaffolding

@@ -10,9 +10,7 @@ y qué necesita realmente el negocio.
 
 Aplicar la frontera de intención de
 `ai-assisted-development/domain-documentation.md`. Una pregunta general se responde
-en conversación: no seleccionar recorrido, abrir expediente, usar el CLI del
-harness, delegar ni cambiar archivos por defecto. Consultar fuentes o herramientas
-cuando ayuden a responder; no inspeccionar el repositorio local solo porque existe.
+en conversación, con las fuentes o herramientas que ayuden a resolverla.
 
 ## Forma de trabajo propia
 
@@ -34,8 +32,7 @@ cuando ayuden a responder; no inspeccionar el repositorio local solo porque exis
 ## Resultado y transferencia
 
 Entregar el contraste, la elección o decisión pendiente y sus supuestos/riesgos.
-La exploración queda en la conversación por defecto. Si se pide una spec de cambio,
-entregar hallazgos a `spec-definir`. Analizar un módulo del repositorio actual sin
+La exploración queda en la conversación por defecto. Analizar un módulo del repositorio actual sin
 restricción de escritura usa `spec-documentar` para investigar y consolidar AS-IS;
 respetar «solo analiza», «solo explícame» o «sin archivos». No imponer un curso de
 aprendizaje para poder avanzar.

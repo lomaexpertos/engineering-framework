@@ -1,6 +1,6 @@
 ---
 name: implement-feature
-description: "Implementa una capacidad de producto de extremo a extremo sin spec formal obligatoria; coordina código, contratos, pruebas y Skills de riesgo."
+description: Localiza los contratos técnicos aplicables al implementar una capacidad de producto.
 ---
 
 # Implement Feature
@@ -9,12 +9,8 @@ Entregar la capacidad solicitada dentro del estilo y los contratos del proyecto.
 
 ## Contrato de trabajo
 
-- Elegir recorrido con `ai-assisted-development/proportional-delivery.md` y usar
-  `coordinate-work` para ownership y continuidad. Mínimo permite ejecución directa
-  sin expediente ni revisores adicionales; un expediente usa `close-initiative`.
 - Localizar las Policies y la documentación del área afectada; conservar arquitectura,
-  nomenclaturas, contratos y componentes vigentes. No exigir una spec formal para un
-  cambio ad hoc; una spec aprobada y planificada usa `spec-implementar`.
+  nomenclaturas, contratos y componentes vigentes.
   Comprobar en el código vigente las premisas que afectará el cambio según
   `ai-assisted-development/domain-documentation.md`; la documentación evita
   reconstruir el módulo, pero no sustituye esa verificación.
@@ -30,14 +26,13 @@ Entregar la capacidad solicitada dentro del estilo y los contratos del proyecto.
 - Si crece el contrato de variables secretas, aplicar `security/sops-age.md` y
   `encrypted-environment-contract.md` con `manage-secrets`; añadir la variable al
   backend no deja completa su entrega sin ciphertext/manifiesto/sanitizado coherentes.
-- Consultar [references/risk-routing.md](references/risk-routing.md) si el cambio
-  cruza dominios; cargar contratos relevantes, no encadenar workflows completos
-  únicamente por mencionar una tecnología.
+- Consultar [contratos por superficie](references/contracts.md) si el cambio
+  cruza dominios.
 - El modelo elige el diseño, orden de implementación y pruebas dentro de esas
   restricciones. No introducir otra arquitectura, plataforma o entregable ajeno.
 - Actualizar explicaciones, mapas, inventarios y conteos canónicos afectados ante
   cambios materiales, con `spec-documentar`; conservar evidencia proporcional cuando
-  se necesite, sin imponer spec extensa ni auditoría completa.
+  se necesite en la carpeta indicada por `ai-assisted-development/memory-and-continuity.md`.
 
 ## Resultado esperado
 

@@ -13,7 +13,7 @@ function snapshot(file) {
 function equal(left, right) { return JSON.stringify(left) === JSON.stringify(right); }
 function allowed(file) {
   return typeof file === "string" && !file.split("/").some((part) => !part || part === "." || part === "..") &&
-    (["AGENTS.md", "CLAUDE.md", "FRAMEWORK_VERSION", ".harness/README.md", ".harness/update.sh", ".harness/check.sh", ".harness/work.sh", ".harness/environment.sh", ".harness/agents.sh", ".harness/setup.sh"].includes(file) ||
+    (["AGENTS.md", "CLAUDE.md", "FRAMEWORK_VERSION", ".harness/README.md", ".harness/update.sh", ".harness/check.sh", ".harness/environment.sh", ".harness/setup.sh"].includes(file) ||
       file.startsWith(".harness/core/") || file.startsWith("engineering/corporate/") || /^\.(agents|claude)\/skills\/[a-z0-9-]+\//.test(file));
 }
 function put(root, file, value) {
@@ -30,37 +30,16 @@ function put(root, file, value) {
   const parent = fs.openSync(path.dirname(target), "r");
   try { fs.fsyncSync(parent); } finally { fs.closeSync(parent); }
 }
-function assertNoWorkers(root, assertSafePath) {
-  const relative = ".harness_work/initiatives";
-  assertSafePath(root, relative);
-  const directory = path.join(root, relative);
-  if (!fs.existsSync(directory)) return;
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if (entry.isSymbolicLink()) throw new Error("symbolic link en iniciativas");
-    if (!entry.isDirectory()) continue;
-    const name = entry.name;
-    const stateFile = `${relative}/${name}/state.json`;
-    assertSafePath(root, stateFile);
-    const target = path.join(root, stateFile);
-    if (!fs.existsSync(target)) continue;
-    const state = JSON.parse(fs.readFileSync(target, "utf8"));
-    if (!Array.isArray(state.active_tasks) || state.active_tasks.length) throw new Error(`trabajadores activos o estado desconocido: ${name}`);
-  }
-}
 export function applyTransaction(root, plan, desired, { assertSafePath, failAfter, expected } = {}) {
   const changed = [...plan.removed, ...plan.added, ...plan.updated];
   if (!changed.length) return;
   assertSafePath(root, runtime);
   assertSafePath(root, journalPath);
   assertSafePath(root, lockPath);
-  assertSafePath(root, `${runtime}/work.lock`);
-  if (fs.existsSync(path.join(root, `${runtime}/work.lock`))) throw new Error("lifecycle work lock activo; no actualizar durante una mutación");
   if (fs.existsSync(path.join(root, journalPath))) throw new Error("update interrumpido: ejecutar --recover antes de continuar");
   fs.mkdirSync(path.join(root, runtime), { recursive: true });
   try { fs.mkdirSync(path.join(root, lockPath)); } catch { throw new Error("update lock activo; comprobar su propietario antes de recuperar"); }
   try {
-    if (fs.existsSync(path.join(root, `${runtime}/work.lock`))) throw new Error("lifecycle work lock activo; no actualizar durante una mutación");
-    assertNoWorkers(root, assertSafePath);
     const entries = changed.map((file) => {
       assertSafePath(root, file);
       assertSafePath(root, `${file}.harness-update-tmp`);
@@ -91,11 +70,8 @@ export function applyTransaction(root, plan, desired, { assertSafePath, failAfte
 export function recoverTransaction(root, assertSafePath) {
   assertSafePath(root, journalPath);
   assertSafePath(root, lockPath);
-  assertSafePath(root, `${runtime}/work.lock`);
-  if (fs.existsSync(path.join(root, `${runtime}/work.lock`))) throw new Error("lifecycle work lock activo");
   if (fs.existsSync(path.join(root, lockPath))) throw new Error("update lock activo; no se rompe automáticamente un lock de propietario desconocido");
   if (!fs.existsSync(path.join(root, journalPath))) {
-    assertNoWorkers(root, assertSafePath);
     const prepared = `${journalPath}.harness-update-tmp`;
     assertSafePath(root, prepared);
     if (!fs.existsSync(path.join(root, prepared)) || !fs.lstatSync(path.join(root, prepared)).isFile()) throw new Error("no existe journal recuperable");
@@ -116,8 +92,6 @@ export function recoverTransaction(root, assertSafePath) {
   }
   fs.mkdirSync(path.join(root, lockPath));
   try {
-    if (fs.existsSync(path.join(root, `${runtime}/work.lock`))) throw new Error("lifecycle work lock activo");
-    assertNoWorkers(root, assertSafePath);
     for (const entry of [...journal.entries].reverse()) {
       assertSafePath(root, entry.file);
       const current = snapshot(path.join(root, entry.file));

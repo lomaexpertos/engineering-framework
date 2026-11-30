@@ -4,6 +4,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { parseProjects } from "./resolve-projects.mjs";
 import { checkOperationalGuides } from "./harness-guide-check.mjs";
+import { markdownLinks, temporaryWorkPath } from "./harness-markdown.mjs";
 import {isInitialDraft} from './release-state.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,14 +58,7 @@ function runCheck(group, validation) {
 function markdownTargets(file) {
   const content = fs.readFileSync(file, "utf8");
   const targets = [];
-  const linkPattern = /!?\[[^\]]*\]\(([^)]+)\)/g;
-
-  for (const match of content.matchAll(linkPattern)) {
-    let target = match[1].trim();
-
-    if (target.startsWith("<") && target.endsWith(">")) {
-      target = target.slice(1, -1);
-    }
+  for (let target of markdownLinks(content)) {
 
     if (/^(?:https?:\/\/|mailto:|#)/.test(target)) {
       continue;
@@ -140,7 +134,6 @@ runCheck("Required structure", () => {
     "tooling/test-distribution.mjs",
     "tooling/test-publication.mjs",
     "tooling/harness-check.mjs",
-    "tooling/harness-work.mjs",
   ];
 
   for (const requiredPath of requiredPaths) {
@@ -351,8 +344,11 @@ runCheck("Policy routing", () => {
 });
 
 runCheck("Markdown links", () => {
-  for (const file of files.filter((candidate) => candidate.endsWith(".md"))) {
+  for (const file of files.filter((candidate) => candidate.endsWith(".md") && !temporaryWorkPath.test(candidate))) {
     for (const target of markdownTargets(file)) {
+      if (file.startsWith("docs/") && temporaryWorkPath.test(path.relative(repositoryRoot, target))) {
+        addFailure("Markdown links", `${file} depende de material temporal: ${target}`);
+      }
       const generatedCore = path.resolve("templates/project/.harness/core");
       const templateSource = file.startsWith("templates/project/.harness/") && target.startsWith(`${generatedCore}${path.sep}`)
         ? path.resolve(repositoryRoot, path.relative(generatedCore, target)) : target;
@@ -453,7 +449,7 @@ runCheck("Version change", () => {
       file.startsWith("checks/") ||
       file.startsWith("schemas/") ||
       file.startsWith("templates/") ||
-      /^tooling\/(?:harness|agent)-[^/]+\.mjs$/.test(file) ||
+      /^tooling\/harness-[^/]+\.mjs$/.test(file) ||
       file.startsWith('tooling/vendor/') || file === 'tooling/harness-tools.json' || file === 'tooling/harness-node.json' ||
       file === "templates/project/AGENTS.md" ||
       file.startsWith("templates/project/engineering/corporate/"),

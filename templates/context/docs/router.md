@@ -12,5 +12,5 @@ rutas en enlaces válidos al adaptar. No describe el estado de ningún producto.
 | Identificar qué no puede romperse | Fuente de la invariante |
 | Conocer prioridades y resultados esperados | Roadmap |
 
-Un tema tiene una sola autoridad. No enlazar expedientes temporales ni convertir
+Un tema tiene una sola autoridad. No enlazar material temporal ni convertir
 este router en un catálogo de tareas o en otra explicación del sistema.

@@ -7,9 +7,8 @@ diagnostica requisitos faltantes antes de mutar el consumidor; no instala herram
 | Scope | Evidencia estructural |
 | --- | --- |
 | context | AGENTS, memoria acotada, enlaces/anclas y discovery. |
-| documentation | Fuentes alcanzables e independencia de expedientes temporales. |
+| documentation | Fuentes alcanzables e independencia del material temporal. |
 | installation | Manifest y hashes administrados. |
-| work | Estado estructurado y retención de iniciativas. |
 | extensions | Configuración y evidencia de checks declarados. |
 | security | Gitleaks; archivos/índice y commits según modo y adopción. |
 | deployment | Contrato de manifests, IDs, estrategias y referencias a archivos. |
@@ -29,8 +28,8 @@ sin ejecución o con fallo no se transforma en éxito. No se inventa evidencia p
 el contrato del comando sea válido. Las herramientas y dependencias del stack deben
 estar declaradas en su imagen.
 
-El agregado no sustituye revisión independiente de alto riesgo, observación visual
-cuando se requiere, ni consolidación semántica del conocimiento antes del cierre.
+La observación visual y la corrección del conocimiento documentado requieren
+evidencia propia según las políticas aplicables.
 
 Para configurar runners, capturar evidencia y extender discovery, consultar
 [operación de checks y extensiones](operations.md).

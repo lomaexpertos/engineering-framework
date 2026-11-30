@@ -33,9 +33,6 @@ cambios que puedan introducir credenciales. Complementa
    con ubicación y regla; una excepción requiere la aprobación y vigencia de
    [precedencia](../precedence.md), sin ocultar el resultado del escaneo.
 7. Un control requerido **MUST** conservar evidencia sobre la versión entregada.
-   Su ejecución se selecciona según el cambio y la Policy de
-   [entrega proporcional](../ai-assisted-development/proportional-delivery.md);
-   no añade un workflow a una pregunta conversacional o a un check de documentación.
 8. En copias de archivos, hashes de metadata administrada **MAY** representarse como
    metadata únicamente con formato canónico sin pérdida de contenido, schema válido
    y coincidencia de todos los digests con archivos del mismo snapshot. El resto

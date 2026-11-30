@@ -129,7 +129,7 @@ try {
     ['unknown', d => write(d, '.harness/core/custom.md', 'unknown'), /ownership/],
     ['wrapper-collision', d => write(d, '.harness/update.sh', 'project owned'), /ownership/],
     ['environment-collision', d => write(d, '.harness/environment.sh', 'project owned'), /ownership/],
-    ['agents-collision', d => write(d, '.harness/agents.sh', 'project owned'), /ownership/],
+    ['setup-collision', d => write(d, '.harness/setup.sh', 'project owned'), /ownership/],
     ['incomplete', d => write(d, 'FRAMEWORK_VERSION', '1.0.0\n'), /incompleta/],
     ['parent-file', d => write(d, '.harness', 'file'), /not a directory/],
     ['symlink', d => fs.symlinkSync(root, path.join(d, '.agents')), /symbolic link/],
@@ -264,9 +264,9 @@ try {
   rejects(invalidMetadata, /ownership/);
   fs.unlinkSync(path.join(invalidMetadata, '.harness/core/unknown-committed.md'));
   commit(invalidMetadata);
-  fs.mkdirSync(path.join(invalidMetadata, '.harness_work/runtime/work.lock'), { recursive: true });
+  fs.mkdirSync(path.join(invalidMetadata, '.harness_work/runtime/update.lock'), { recursive: true });
   process.env.GITHUB_SHA = '3'.repeat(40);
-  assert.throws(() => syncConsumer(invalidMetadata), /work lock/);
+  assert.throws(() => syncConsumer(invalidMetadata), /update lock/);
   const linked = path.join(root, 'worktree');
   git(linkedBase, 'worktree', 'add', '-b', 'linked', linked);
   syncConsumer(linked);

@@ -22,15 +22,13 @@ investigar y documentar por defecto, salvo restricción explícita de salida.
 «Solo analiza», sin pedir documentación, restringe la tarea a lectura y análisis;
 «solo analiza y documenta» sí permite persistir documentación, sin modificar la
 aplicación. Una explicación conceptual, TO-BE o sobre otro sistema se responde en
-conversación: no inspeccionar este repositorio ni activar el CLI, un expediente o
-documentación por asociación temática.
+conversación, con las fuentes que necesite la pregunta.
 
 Contrastar la documentación con las fuentes vigentes. Si divergen, describir lo que
 implementa el código y hacer visible la discrepancia; conservar las restricciones
 normativas aplicables. No dar por cumplida una regla porque esté documentada ni
 convertir un comportamiento accidental en una intención de negocio confirmada.
-Seguir el recorrido proporcional al trabajo documental: estudiar contabilidad,
-permisos o una integración no significa modificar dinero, seguridad o un contrato.
+Aplicar las restricciones de los datos y operaciones que se consulten.
 Investigar no acredita implementación ni ejecución de la funcionalidad.
 
 No modificar código, esquemas ni datos como parte de esta Skill. Para verificar

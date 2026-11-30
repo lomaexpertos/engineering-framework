@@ -2,18 +2,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { validateState } from './harness-work.mjs';
-import { validateProject } from './agent-profiles.mjs';
 import { runnerPlan } from './harness-runner-plan.mjs';
 import { validateManifest } from './harness-manifest.mjs';
 import { buildSkillAdapters } from './harness-profiles.mjs';
-import { markdownLinks, markdownAnchors } from './harness-markdown.mjs';
+import { markdownLinks, markdownAnchors, temporaryWorkPath } from './harness-markdown.mjs';
 import { checkOperationalGuides } from './harness-guide-check.mjs';
 import { checkAssurance, assuranceScopes } from './harness-assurance.mjs';
 export { markdownLinks } from './harness-markdown.mjs';
 
-const scopes = new Set(['context', 'documentation', 'installation', 'work', 'extensions', ...assuranceScopes]);
-const temporary = /(?:^|\/)\.harness_work\/(?:initiatives|runtime)\//;
+const scopes = new Set(['context', 'documentation', 'installation', 'extensions', ...assuranceScopes]);
 
 function filesUnder(root, relative = '') {
   const output = [];
@@ -42,17 +39,11 @@ export function checkRepository(root, { scope, externalResults } = {}) {
   };
   const assert = (group, id, condition, message, file) => add(group, id, condition ? 'passed' : 'failed', message, file);
   const all = filesUnder(root);
-  if((!scope||['context','documentation'].includes(scope)) && (fs.existsSync(path.join(root,'.harness/core'))||fs.existsSync(path.join(root,'.harness/agents.sh')))) {
+  if((!scope||['context','documentation'].includes(scope)) && fs.existsSync(path.join(root,'.harness/core'))) {
     for(const item of checkOperationalGuides(root,{layout:'consumer'}))add(scope||'context',item.id,item.status,item.message,item.file);
   }
   const text = file => fs.readFileSync(path.join(root, file), 'utf8');
   const exists = file => fs.existsSync(path.join(root, file));
-  if (exists('.harness/project/agents.json')) {
-    try {
-      validateProject(JSON.parse(text('.harness/project/agents.json')));
-      add('extensions', 'agent-configuration', 'passed', 'Contrato compartido de agentes válido');
-    } catch (error) { add('extensions', 'agent-configuration', 'failed', error.message, '.harness/project/agents.json'); }
-  }
 
   function safeFile(file) {
     if (!file || path.isAbsolute(file) || file.split(/[\\/]/).some(part => !part || part === '..')) throw new Error(`Ruta administrada insegura: ${file}`);
@@ -70,14 +61,11 @@ export function checkRepository(root, { scope, externalResults } = {}) {
       if (suspect) add('context', 'credential-pattern', 'failed', 'Posible credencial; revisar sin imprimir su valor', file);
     }
   }
-  for (const file of markdown) {
+  for (const file of markdown.filter(file => !temporaryWorkPath.test(file))) {
     const content = text(file);
     if (path.basename(file) === 'AGENTS.md') {
       const lines = content.replace(/\n$/, '').split('\n').length;
       assert('context', 'agents-lines', lines <= 100, `${lines}/100 líneas`, file);
-    }
-    if (file === '.harness_work/memory/current.md') {
-      assert('context', 'memory-budget', content.replace(/\n$/, '').split('\n').length <= 100, 'Memoria general ≤100 líneas', file);
     }
     for (const target of markdownLinks(content)) {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) continue;
@@ -95,7 +83,7 @@ export function checkRepository(root, { scope, externalResults } = {}) {
         assert('context', 'anchor', markdownAnchors(fs.readFileSync(destination, 'utf8')).has(fragment), `Ancla: ${target}`, file);
       }
       if (file.startsWith('docs/')) {
-        assert('documentation', 'durable-reference', !temporary.test(relative), `Independencia temporal: ${target}`, file);
+        assert('documentation', 'durable-reference', !temporaryWorkPath.test(relative), `Independencia temporal: ${target}`, file);
       }
     }
   }
@@ -153,18 +141,6 @@ export function checkRepository(root, { scope, externalResults } = {}) {
     if (exists(templatePath) && exists('AGENTS.md')) {
       const block = content => /^<!-- engineering-framework:start -->[\s\S]*?^<!-- engineering-framework:end -->/m.exec(content)?.[0];
       assert('installation', 'instruction-region', Boolean(block(text('AGENTS.md'))) && block(text('AGENTS.md')) === block(text(templatePath)), 'Región de instrucciones administrada coherente', 'AGENTS.md');
-    }
-  }
-  const states = all.filter(file => /^\.harness_work\/initiatives\/[^/]+\/state\.json$/.test(file));
-  for (const file of (!scope || scope === 'work' ? states : [])) {
-    const state = JSON.parse(text(file));
-    let valid = true;
-    try { validateState(state); } catch { valid = false; }
-    assert('work', 'state-schema', valid, 'Identidad y revisión de estado', file);
-    assert('work', 'state-status', ['draft','ready','active','blocked','validating','closing','closed','cancelled'].includes(state.status), 'Estado conocido', file);
-    if (['closed', 'cancelled'].includes(state.status)) {
-      const closed = Date.parse(state.closed_at);
-      assert('work', 'retention', Number.isFinite(closed) && Date.parse(state.retain_until) === closed + 60 * 86400000, 'Retención de sesenta días', file);
     }
   }
   let matchingProjectScope = false;

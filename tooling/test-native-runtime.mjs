@@ -76,7 +76,6 @@ try {
     const env = {PATH, DOCKER_SENTINEL: sentinel};
     const check = JSON.parse(success(run('bash', ['.harness/check.sh', '--json'], consumer, env)));
     assert.equal(check.ok, true);
-    assert.ok(JSON.parse(success(run('bash', ['.harness/work.sh', 'status'], consumer, env))));
   }
   const applicationMarker = path.join(temporary, 'application-executed-on-host');
   put(consumer, '.harness/project/config.json', JSON.stringify({
@@ -127,15 +126,11 @@ try {
     console.log('Optional Docker runner integration passed: native planner/results, literal argv, read-only mount and required check failure.');
   }
   fs.unlinkSync(path.join(consumer, '.harness/project/config.json'));
-  const created = JSON.parse(success(run('bash', ['.harness/work.sh', 'create', '20261028_native', '--title', 'Native work', '--owner', 'test'], consumer, {PATH: noDocker})));
-  assert.equal(created.status, 'draft');
-  assert.equal(JSON.parse(success(run('bash', ['.harness/work.sh', 'status', '20261028_native'], consumer, {PATH: noDocker}))).id, '20261028_native');
   const absent = toolPath('without-node', {node: false});
   const old = toolPath('old-node', {incompatible: true});
   for (const PATH of [absent, old]) {
     for (const [script, args] of [
       [path.join(consumer, '.harness/check.sh'), ['--json']],
-      [path.join(consumer, '.harness/work.sh'), ['create', '20261028_rejected', '--title', 'Rejected', '--owner', 'test']],
       [path.join(consumer, '.harness/update.sh'), []],
       [path.join(source, 'tooling/bootstrap-harness.sh'), [consumer]],
       [path.join(source, 'tooling/run-validation.sh'), []],
@@ -211,7 +206,7 @@ try {
   const pinned = JSON.parse(fs.readFileSync(path.join(pinnedTarget, '.harness/core/manifest.json')));
   assert.equal(pinned.source_commit, sha, 'bootstrap ignored its explicitly selected native snapshot');
   assert.equal(fs.existsSync(sentinel), false, 'native harness operations invoked Docker');
-  console.log('Native runtime tests passed: Docker absent/sentinel, built-in checks, work, Node preflight, local-source update and bootstrap.');
+  console.log('Native runtime tests passed: Docker absent/sentinel, built-in checks, Node preflight, local-source update and bootstrap.');
 } finally {
   for (const [index, key] of ['GITHUB_REPOSITORY', 'GITHUB_SHA'].entries()) {
     if (originalProvenance[index] === undefined) delete process.env[key];

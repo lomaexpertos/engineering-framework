@@ -2,7 +2,7 @@
 
 | Resultado pendiente | Prioridad | Estado | Dependencia |
 | --- | --- | --- | --- |
-| Validación de adopción y delegación en entornos reales | Alta | planned | Discovery de instrucciones/skills ya comprobado; falta adopción con modelos y proyectos reales. |
+| Validación de adopción en proyectos reales | Alta | planned | El instalador y la distribución de instrucciones y skills se comprueban con repositorios de prueba. |
 | Adopción de un proyecto existente sin perder contexto | Alta | planned | Elección del consumidor y reconciliación explícita de documentación heredada. |
 | Cobertura de controles especializados por stack/ambiente | Media | planned | Necesidades concretas de los proyectos y contratos organizacionales aprobados. |
 | Adopción de monorepo y releases de apps en consumidores | Media | planned | Contratos/guías disponibles; requiere seleccionar integración compatible, configurar CI y comprobar publicación/previews del producto autorizado. |

@@ -6,7 +6,7 @@ La misma fuente se valida con Node.js 22 o 24 nativo antes de distribuir un snap
 La imagen Docker de validación de la fuente es una alternativa reproducible opcional.
 
 El runtime consumidor comprueba enlaces y anclas locales, presupuesto de contexto,
-conocimiento alcanzable y dependencias a expedientes temporales desde docs. Una
+conocimiento alcanzable y dependencias de material temporal desde docs. Una
 referencia escrita en texto informal requiere revisión semántica adicional.
 
 No existe inferencia automática de reglas de negocio ni prueba de que toda decisión

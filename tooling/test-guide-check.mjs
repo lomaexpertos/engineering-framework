@@ -30,7 +30,9 @@ function mutate(root,layout,relative,change,id) {
 }
 function exercise(root,layout) {
   const prefix=layout==='source'?'':'.harness/core/';
-  const guide=prefix+'skills/coordinate-work/references/workflow-operations.md';
+  const guide=prefix+'checks/repository-compliance/operations.md';
+  const memory=prefix+'policies/ai-assisted-development/memory-and-continuity.md';
+  const domain=prefix+'skills/spec-documentar/SKILL.md';
   clean(root,layout);
   mutate(root,layout,prefix+'policies/infrastructure/runtime-state.md',()=>null,'guide-inventory');
   mutate(root,layout,prefix+'policies/infrastructure/deployment/doctor.md',()=>null,'guide-inventory');
@@ -42,32 +44,24 @@ function exercise(root,layout) {
   mutate(root,layout,prefix+'policies/development/README.md',text=>text.replace('[`logging.md`](logging.md)','logging.md'),'guide-routing');
   mutate(root,layout,prefix+'policies/infrastructure/deployment/README.md',text=>text.replace('[`doctor.md`](doctor.md)','doctor.md'),'guide-routing');
   mutate(root,layout,prefix+'policies/infrastructure/environments/production.md',text=>text.replace('[runtime-state.md](../runtime-state.md)','runtime-state.md'),'guide-routing');
-  mutate(root,layout,prefix+'checks/repository-compliance/operations.md',text=>text.replace('example-project-tests:1.0.0','example-project-tests:latest'),'guide-json-example');
-  mutate(root,layout,prefix+'skills/close-initiative/references/closure-and-retention.md',text=>text.replace('[".harness_work/initiatives/20261028_validar_entrada/validation.md"]','[]'),'guide-json-example');
-  mutate(root,layout,guide,()=>null,'guide-inventory');
-  mutate(root,layout,prefix+'skills/coordinate-work/SKILL.md',text=>text.replace(/\[[^\]]*\]\(references\/workflow-operations\.md\)/,''),'guide-routing');
-  mutate(root,layout,guide,text=>text.replace('"id": "entrada"','"id": '),'guide-json-example');
-  mutate(root,layout,prefix+'skills/coordinate-work/references/profiles-and-start.md',text=>text.replace('"schema_version": 1','"schema_version": 999'),'guide-json-example');
+  mutate(root,layout,memory,()=>null,'guide-inventory');
+  mutate(root,layout,prefix+'policies/ai-assisted-development/README.md',text=>text.replace(/\[[^\]]*\]\(memory-and-continuity\.md\)/,''),'guide-routing');
+  mutate(root,layout,domain,text=>text.replace('(references/domain-investigation.md)','(references/missing.md)'),'guide-routing');
+  mutate(root,layout,guide,text=>text.replace('example-project-tests:1.0.0','example-project-tests:latest'),'guide-json-example');
+  mutate(root,layout,guide,text=>text.replace('"schema_version": 1','"schema_version": 999'),'guide-json-example');
+  mutate(root,layout,guide,text=>text+'\n```json\n{"broken": }\n```\n','guide-json-example');
   mutate(root,layout,guide,text=>text+'\n```bash\nif then\n```\n','guide-shell-syntax');
-  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/agents.sh workflow nonexistent\n```\n','guide-cli-example');
-  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/agents.sh prepare\n```\n','guide-cli-example');
-  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/work.sh create ID\n```\n','guide-cli-example');
-  mutate(root,layout,guide,text=>text+'\n`bash .harness/agents.sh doctor --invalid-inline-flag`\n','guide-cli-example');
-  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/agents.sh doctor --bogus-option\n```\n','guide-cli-example');
+  mutate(root,layout,guide,text=>text+'\n`bash .harness/setup.sh --invalid-inline-flag`\n','guide-cli-example');
   mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/check.sh --bogus-option\n```\n','guide-cli-example');
   mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/check.sh --rm\n```\n','guide-cli-example');
-  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/agents.sh doctor --bogus --help\n```\n','guide-cli-example');
+  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/setup.sh --bogus --help\n```\n','guide-cli-example');
   mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/not-a-command.sh\n```\n','guide-cli-example');
   mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/update.sh --bogus-option\n```\n','guide-cli-example');
-  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/work.sh create ID --title T --bogus-option X\n```\n','guide-cli-example');
-  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/work.sh hold ID\n```\n','guide-cli-example');
-  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/work.sh transition ID ready\n```\n','guide-cli-example');
-  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/work.sh transition ID blocked\n```\n','guide-cli-example');
+  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/update.sh --ref\n```\n','guide-cli-example');
+  mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/check.sh unexpected\n```\n','guide-cli-example');
   mutate(root,layout,guide,text=>text+'\n[missing relative resource](missing.md)\n','guide-links');
-  mutate(root,layout,guide,text=>text+'\n[missing heading](profiles-and-start.md#heading-that-does-not-exist)\n','guide-links');
-  mutate(root,layout,guide,text=>text+'\n[valid heading](profiles-and-start.md#diagnóstico-y-elección-personal)\n','guide-adapters');
-  mutate(root,layout,prefix+'schemas/agent-task.schema.json',()=>'{broken','guide-json-resource');
-  mutate(root,layout,prefix+'templates/context/work/closure.example.json',text=>text.replace('"pending"','"unknown"'),'guide-json-resource');
+  mutate(root,layout,guide,text=>text+'\n[missing heading](#heading-that-does-not-exist)\n','guide-links');
+  mutate(root,layout,prefix+'schemas/project-config.schema.json',()=>'{broken','guide-json-resource');
   clean(root,layout);
 }
 try {
@@ -82,8 +76,7 @@ try {
   assert.equal(direct.status,2);assert.match(direct.stderr,/check\.sh/);
   const fixture=path.join(temporary,'source');fs.mkdirSync(fixture);
   for(const name of ['policies','skills','checks','templates','schemas'])fs.cpSync(path.join(source,name),path.join(fixture,name),{recursive:true});
-  // Source fixtures have no adapters: the anchor-positive mutation is checked
-  // independently below, while consumer fixtures must detect copied divergence.
+  exercise(fixture,'source');
   const root=path.join(temporary,'consumer');fs.mkdirSync(root);
   const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
   git('init','-b','feature/guides');git('-c','user.name=Guide fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-m','fixture');
@@ -94,25 +87,15 @@ try {
 
   const installed=await import(pathToFileURL(path.join(root,'.harness/core/runtime/tooling/harness-guide-check.mjs')));
   assert.deepEqual(installed.checkOperationalGuides(root,{layout:'consumer'}).filter(row=>row.status==='failed'),[]);
-  const guide='skills/coordinate-work/references/workflow-operations.md';
-  for(const [relative,change,id] of [
-    [guide,()=>null,'guide-inventory'],
-    ['skills/coordinate-work/SKILL.md',text=>text.replace('references/workflow-operations.md','references/missing.md'),'guide-routing'],
-    [guide,text=>text.replace('"id": "entrada"','"id": '),'guide-json-example'],
-    ['skills/coordinate-work/references/profiles-and-start.md',text=>text.replace('"schema_version": 1','"schema_version": 999'),'guide-json-example'],
-    [guide,text=>text+'\n```bash\nbash .harness/agents.sh prepare\n```\n','guide-cli-example'],
-    [guide,text=>text+'\n```bash\nbash .harness/agents.sh doctor --no-such-flag\n```\n','guide-cli-example'],
-    [guide,text=>text+'\n```sh\nif then\n```\n','guide-shell-syntax'],
-    [guide,text=>text+'\n[invalid anchor](profiles-and-start.md#missing)\n','guide-links'],
-  ])mutate(fixture,'source',relative,change,id);
   const domainFile=path.join(fixture,'skills/implement-feature/SKILL.md');
   fs.appendFileSync(domainFile,'\n```json\n{"schema_version":1,"business":"foo"}\n```\n');clean(fixture,'source');
-  const original=fs.readFileSync(path.join(fixture,guide));
-  fs.appendFileSync(path.join(fixture,guide),'\n[valid anchor](profiles-and-start.md#diagnóstico-y-elección-personal)\n');clean(fixture,'source');fs.writeFileSync(path.join(fixture,guide),original);
-  mutate(root,'consumer','.agents/skills/coordinate-work/references/individual-tasks.md',()=>null,'guide-adapters');
-  mutate(root,'consumer','.claude/skills/coordinate-work/SKILL.md',text=>text+'\nDivergent fixture\n','guide-adapters');
+  const guide=path.join(fixture,'policies/ai-assisted-development/memory-and-continuity.md');
+  fs.appendFileSync(guide,'\n[valid anchor](#nombre-de-la-carpeta)\n');clean(fixture,'source');
+  mutate(root,'consumer','.agents/skills/spec-documentar/references/domain-investigation.md',()=>null,'guide-adapters');
+  mutate(root,'consumer','.claude/skills/spec-documentar/SKILL.md',text=>text+'\nDivergent fixture\n','guide-adapters');
   const router='.harness/README.md';
   mutate(root,'consumer',router,text=>text.replace(/\[[^\]]*\]\(core\/checks\/repository-compliance\/operations\.md\)/,''),'guide-router');
+  mutate(root,'consumer',router,text=>text.replace(/\[[^\]]*\]\(core\/policies\/ai-assisted-development\/memory-and-continuity\.md\)/,''),'guide-router');
 
   // A legitimate profile filters adapters while retaining all corporate sources.
   const profiled=path.join(temporary,'core-profile');fs.mkdirSync(profiled);
@@ -122,7 +105,7 @@ try {
   execFileSync('git',['-c','user.name=Guide fixture','-c','user.email=fixture@example.invalid','add','.'],{cwd:profiled});
   execFileSync('git',['-c','user.name=Guide fixture','-c','user.email=fixture@example.invalid','commit','-m','fixture'],{cwd:profiled,stdio:'pipe'});
   syncConsumer(profiled);clean(profiled,'consumer');
-  const omitted=path.join(profiled,'.claude/skills/spec-planear');
+  const omitted=path.join(profiled,'.claude/skills/implement-feature');
   fs.renameSync(omitted,omitted+'.hidden');
   assert.ok(failures(profiled,'consumer').some(row=>row.id==='guide-adapters'&&/Missing selected/.test(row.message)));
   console.log('Operational guides passed: source and installed consumers, filtered profiles, real runtime contracts, JSON/shell/CLI/link checks and negative mutation probes; no providers or example execution.');

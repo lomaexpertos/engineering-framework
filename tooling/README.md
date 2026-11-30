@@ -22,10 +22,6 @@ resuelven desde la caché del usuario sin PATH manual. El producto conserva Dock
 | Instalar explícitamente herramientas con checksums fijados | [harness-tool-install.mjs](harness-tool-install.mjs) |
 | Preparar el equipo o diagnosticar requisitos sin instalar | [guía de setup](../checks/assurance/README.md#herramientas-transversales) |
 | Preparar runners y registrar resultados | [harness-runner-plan.mjs](harness-runner-plan.mjs) |
-| Estado, transiciones, cierre, retención y purga | [harness-work.mjs](harness-work.mjs) |
-| Recorridos y pisos por riesgo/requisitos del proyecto | [harness-tracks.mjs](harness-tracks.mjs) |
-| Configuración personal, encargos, ejecución y entregas de agentes | [harness-agents.mjs](harness-agents.mjs) |
-| Operar agentes desde un consumidor sin consultar fuentes | [Guías de coordinación](../skills/coordinate-work/SKILL.md) |
 | Motor interno de guías (usar check.sh o validate-framework) | [harness-guide-check.mjs](harness-guide-check.mjs) |
 | Probar rutas, recursos y ejemplos en instalación nueva | [test-agent-discovery.mjs](test-agent-discovery.mjs) |
 | Comprobar guías de monorepo sin alterar apps/CI del consumidor | [test-monorepo-guides.mjs](test-monorepo-guides.mjs) |
@@ -70,11 +66,6 @@ El ciclo de versión objetivo y `RELEASE_STATUS` se rige por
 versión del borrador inicial; las pruebas de migraciones usan versiones sintéticas
 aisladas, sin asumir releases instaladas.
 
-Los contratos de ejecución uniforme, perfiles personales y límites por proyecto se
-explican en [ejecución de agentes](../docs/architecture/agent-execution.md). El wrapper
-`agents.sh` no instala clientes ni guarda sus credenciales. Diagnóstico local,
-ejecución real de CLI y evaluación del modelo son comprobaciones diferentes.
-
 La validación estructural se ejecuta con `node tooling/validate-framework.mjs`.
 `node tooling/lint-source.mjs` requiere ShellCheck y shfmt además de Node, Bash y
 Git, exclusivamente para mantenimiento de esta fuente. Docker no es requisito para
@@ -91,8 +82,7 @@ docker run --rm --network none engineering-harness-validation:local
 
 La imagen declara Node, Bash, Git, curl, ShellCheck y shfmt con versiones explícitas y usa
 usuario no root. Ejecuta validador, lint y pruebas de distribución, publicación
-simulada, trabajo, checks, runners, perfiles y piloto integrado. El piloto usa
-consumidores de prueba: no certifica versiones reales de clientes ni despliega productos.
+simulada, checks, runners, discovery y recuperación de memoria en un consumidor de prueba.
 
 ## Canal central suspendido
 

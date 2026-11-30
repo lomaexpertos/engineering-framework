@@ -7,12 +7,12 @@ AGENTS.md
 ├── .harness/core/policies/README.md
 ├── .harness/project/README.md          # reglas locales si existen
 ├── docs/README.md                 # solo si existe contenido
-├── .harness_work/README.md             # continuidad y trabajo activo
+├── .harness_work/temporal/             # material versionado por persona y rama
 ├── .agents/skills/
 └── .claude/skills/
 ```
 
-`.harness_work/initiatives/` contiene trabajo/evidencia temporal,
+`.harness_work/temporal/` contiene trabajo y evidencia temporal,
 no documentación vigente ni catálogos que deban enlazarse individualmente.
 
 ## Convenciones propias
@@ -24,12 +24,8 @@ no documentación vigente ni catálogos que deban enlazarse individualmente.
   catálogos exhaustivos ni procedimientos de un dominio.
 - Su límite de 100 líneas físicas se comprueba sobre el contenido final, antes de
   escribir. No truncar instrucciones locales ni moverlas como efecto del update.
-- Para operar agentes desde un consumidor, el router debe descubrir `coordinate-work`
-  y sus referencias distribuidas de setup/doctor, workflow y tareas individuales;
-  para cierre, `close-initiative` y su referencia operativa. No dirigir el uso normal
-  a manuales que sólo existan en el repositorio fuente del framework.
-- Retomar trabajo carga memoria general y resumen de la iniciativa seleccionada;
-  no obliga a cargar todos los expedientes o catálogos históricos.
+- Para guardar material temporal o retomar trabajo, dirigir a
+  `ai-assisted-development/memory-and-continuity.md` en el núcleo instalado.
 - Cada router dirige por condición a una fuente canónica existente. Otro nivel se
   justifica solo si reduce ambigüedad o contexto; no crear cadenas ni carpetas vacías.
 - Normas corporativas viven en Policies; Skills contienen sus contratos de trabajo;
