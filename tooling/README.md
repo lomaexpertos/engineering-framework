@@ -1,8 +1,5 @@
 # Herramientas del harness
 
-Para comprobar discovery con clientes CLI reales sin servicios externos, consultar
-[compatibilidad de clientes](client-compatibility/README.md).
-
 Las fuentes editables viven aquí. El harness usa Node.js 22 o 24 nativo, Bash y Git,
 sin dependencias npm. Los consumidores reciben el runtime y wrappers Bash bajo
 `.harness/`; su preflight diagnostica faltantes antes de mutar el consumidor y no

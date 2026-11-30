@@ -4,9 +4,6 @@ Estos temas no constituyen contratos implementados ni autorizaciones de ejecuci�
 
 ## Compatibilidad y adopción
 
-- Extender la validación de clientes a flujos reales de adopción y subagentes.
-  Discovery de instrucciones y skills tiene smoke reproducible con CLI reales;
-  no equivale a certificar comportamiento de modelos, GUI ni providers productivos.
 - Adoptar un consumidor real con reconciliación explícita de contexto heredado; el
   actualizador nunca traslada su documentación por su cuenta.
 - Extender los adaptadores de ejecución a Pi y nuevas versiones cuando exista

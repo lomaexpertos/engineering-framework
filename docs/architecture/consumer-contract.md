@@ -41,8 +41,7 @@ resultado completo debe caber en 100 líneas antes de la primera escritura. Un a
 excesivo requiere recableado explícito, nunca truncado automático.
 
 `CLAUDE.md` incorpora una importación `@AGENTS.md` y conserva el texto propio de un
-archivo existente. La presencia de ese adaptador no certifica capacidades de un cliente
-ni elimina la necesidad de comprobar su discovery real.
+archivo existente.
 
 `manifest.json` es autoridad de versión, origen, SHA, skills administradas y hashes.
 Sus hashes cubren contenido distribuido, excluyendo el propio manifest y los archivos

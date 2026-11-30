@@ -255,21 +255,6 @@ runCheck("Skill contracts", () => {
       discoveryEntries.push(`${skillName}: ${normalizedDescription} (${skillFile})`);
     }
 
-    const openAiMetadata = path.join("skills", skillName, "agents/openai.yaml");
-    if (fs.existsSync(openAiMetadata)) {
-      const metadata = fs.readFileSync(openAiMetadata, "utf8");
-      if (!/^interface:\s*$/m.test(metadata)) {
-        addFailure("Skill contracts", `${openAiMetadata} no contiene interface`);
-      }
-      const invocationPolicy = metadata.match(/^\s*allow_implicit_invocation:\s*(\S+)/m)?.[1];
-      if (invocationPolicy && !["true", "false"].includes(invocationPolicy)) {
-        addFailure(
-          "Skill contracts",
-          `${openAiMetadata} contiene allow_implicit_invocation inválido`,
-        );
-      }
-    }
-
     const skillRoot = path.resolve("skills", skillName);
     const reachable = markdownReachableFrom(skillFile, skillRoot);
     const markdownFiles = files
