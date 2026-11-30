@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {syncConsumer} from './sync-consumer.mjs';
 import {checkRepository} from './harness-check.mjs';
@@ -54,23 +53,6 @@ try {
 
   const full = checkRepository(root);
   assert.equal(full.ok, true, JSON.stringify(full.results.filter(row => row.status === 'failed')));
-  for (const scope of ['context', 'documentation', 'installation', 'extensions', 'work']) {
-    const configuration = JSON.stringify({
-      schema_version: 1,
-      runners: {node: {image: 'node:22.19.0-alpine3.22'}},
-      checks: [{id: 'required', scope, required: true, argv: ['false'], runner: 'node', timeout_seconds: 10, evidence: 'process result', applicability: 'pilot validation'}],
-    });
-    write(root, '.harness/project/config.json', configuration);
-    const failure = {
-      schema_version: 1,
-      config_sha256: crypto.createHash('sha256').update(configuration).digest('hex'),
-      checks: [{id: 'required', exit_code: 1, executed_at: '2026-10-28T12:00:00.000Z'}],
-    };
-    assert.equal(checkRepository(root, {scope, externalResults: failure}).ok, false, `required failure in ${scope}`);
-    assert.equal(checkRepository(root, {scope}).ok, false, `required missing evidence in ${scope}`);
-  }
-  fs.unlinkSync(path.join(root, '.harness/project/config.json'));
-
   write(root, memory, note);
   write(root, 'docs/README.md', '# Knowledge\n\n[Payments](payments.md)\n');
   write(root, 'docs/payments.md', '# Payments\n\nAmounts use integer cents.\n');

@@ -67,9 +67,8 @@ La [guía de memoria](policies/ai-assisted-development/memory-and-continuity.md)
 explica cómo localizar y guardar el material temporal por persona y rama.
 
 Los wrappers ejecutan el runtime `.mjs` del harness con Node.js 22 o 24, Bash y Git
-nativos, sin imagen propia ni dependencias npm. El helper `environment.sh` verifica
-requisitos antes de mutar el consumidor; no instala herramientas. Los runners de
-checks del producto conservan Docker y GNU `timeout` y sus dependencias declaradas.
+nativos, sin dependencias npm. El helper `environment.sh` verifica requisitos antes
+de mutar el consumidor. Los checks del producto se gestionan desde el proyecto.
 
 Las rutas heredadas `engineering/` se conservan hasta una reconciliación autorizada.
 El cambio de metadata administrada no autoriza trasladar documentación propia.

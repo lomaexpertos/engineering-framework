@@ -67,8 +67,8 @@ environment: production
 units:
   - id: principal
     topology: single-host
-    runtime: docker-compose
-    artifact: compose/core.yml
+    runtime: service-manager
+    artifact: config/api.service
     automation: scripts/deploy.sh
 services:
   - id: api

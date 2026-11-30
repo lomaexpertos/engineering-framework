@@ -66,5 +66,5 @@ host y comprobaciones de salud posteriores conservan responsabilidades distintas
   escribir **MUST** rechazar overrides, enlaces y destinos fuera de la raíz.
   Durante su ejecución, todo archivo mutable gestionado directamente por la
   automatización **MUST** escribirse bajo `RUNTIME_DIR`, no sobre fuentes versionadas.
-  El almacenamiento interno de Docker conserva su ownership según runtime-state;
+  El almacenamiento interno del runtime conserva su ownership según runtime-state;
   helpers privilegiados no amplían la frontera de escritura autorizada.

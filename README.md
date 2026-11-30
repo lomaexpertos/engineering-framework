@@ -36,9 +36,8 @@ frontend, backend, datos y dependencias para futuros cambios.
 localiza borradores y notas de continuidad en Git por persona y rama.
 Una fuente de skills genera las copias que descubren Codex y Claude Code.
 
-El harness opera con Node.js 22 o 24 nativo, Bash y Git, sin dependencias npm ni instalación
-automática en el host. Builds, tests y linters del producto se ejecutan dentro de
-Docker; los checks declarados requieren además Docker y GNU `timeout`.
+El harness opera con Node.js 22 o 24, Bash y Git, sin dependencias npm. Cada
+proyecto mantiene sus comandos de compilación, pruebas y lint.
 
 ## Distribución
 

@@ -12,7 +12,7 @@ routers dan acceso al conocimiento del proyecto y al material de trabajo.
 | Adaptadores | Una fuente común de skills produce copias para Codex y Claude; no se mantienen variantes manuales. |
 | Conocimiento | `docs/` conserva explicaciones, decisiones e invariantes; no se actualiza desde otro repositorio. |
 | Continuidad | El material temporal se versiona en una carpeta por persona y rama. |
-| Ejecución | Wrappers Bash ejecutan el harness con Node.js 22 o 24 nativo; los checks del producto usan runners Docker declarados. |
+| Ejecución | Wrappers Bash ejecutan el harness con Node.js 22 o 24 nativo. |
 
 El productor no se vendoriza a sí mismo: sus fuentes permanecen visibles y su trabajo
 operativo usa la misma raíz oculta que los consumidores. La documentación de este

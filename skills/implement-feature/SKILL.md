@@ -21,7 +21,7 @@ Entregar la capacidad solicitada dentro del estilo y los contratos del proyecto.
   una operación crítica. El tamaño del diff no exime motores de cálculo, facturación,
   correcciones, autorizaciones ni efectos financieros o de integridad.
 - Backend nuevo o cambio de logger/salida productiva: aplicar `development/logging.md`
-  e `infrastructure/container-logging.md`; no inventar transporte directo a Loki,
+  e `infrastructure/runtime-logging.md`; no inventar transporte directo a Loki,
   archivos de aplicación ni labels por endpoint/identificador.
 - Si crece el contrato de variables secretas, aplicar `security/sops-age.md` y
   `encrypted-environment-contract.md` con `manage-secrets`; añadir la variable al

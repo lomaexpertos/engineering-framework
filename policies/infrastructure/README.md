@@ -16,7 +16,7 @@ router; no obliga a cargar todo el dominio.
 | Preparar o diagnosticar el primer arranque productivo | [`doctor`](deployment/doctor.md) |
 | Definir o revisar señales de salud | [`health-checks.md`](health-checks.md) |
 | Agregar logs, métricas, trazas, dashboards o alertas | [`observability.md`](observability.md) |
-| Configurar logs de contenedores Docker productivos | [`container-logging.md`](container-logging.md) |
+| Configurar captura y retención de logs del runtime | [`runtime-logging.md`](runtime-logging.md) |
 | Cambiar secretos productivos | `policies/security/README.md` |
 | Cambiar esquema durante un deployment | `policies/database/deployment-compatibility.md` |
 

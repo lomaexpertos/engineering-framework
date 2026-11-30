@@ -15,9 +15,8 @@ actualizar el harness **MUST NOT** mover código ni activar CI o publicación.
    escritorio pueden ser aplicaciones distintas; un módulo interno no se convierte
    en aplicación solo por tener un dominio de negocio diferente.
 2. Cada aplicación **MUST** identificar su raíz de código, manifest nativo y lockfile
-   cuando el gestor lo soporte, pruebas, contexto de construcción, comandos Docker
-   y unidad de release. El perfil inicial **SHOULD** usar `Dockerfile`, `docker/`
-   para configuración propia y `src/` para el proyecto nativo dentro de la app.
+   cuando el gestor lo soporte, pruebas, comandos de construcción y unidad de release.
+   El perfil inicial **SHOULD** usar `src/` para el proyecto nativo dentro de la app.
    Un stack con estructura propia puede usar la raíz de la app; documentar la ruta
    real, sin crear una segunda raíz ni mover código existente por uniformidad.
 3. La separación entre apps **MUST** preservar fronteras: no importar código privado
@@ -25,12 +24,12 @@ actualizar el harness **MUST NOT** mover código ni activar CI o publicación.
    con contrato, consumidores y ciclo de validación explícitos. No crear paquetes,
    workspaces, orquestadores o dependencias raíz sin necesidad actual.
 4. Herramientas raíz compartidas no convierten el runtime de las apps en Node.
-   Dependencias de ejecución, build y pruebas **MUST** permanecer en sus imágenes
+   Dependencias de ejecución, build y pruebas **MUST** permanecer en el entorno de cada app
    conforme a [aislamiento](../infrastructure/project-isolation.md).
 5. Infraestructura de ambientes **MUST** conservar
    [su layout](../infrastructure/repository-layout.md); SQL conserva
    [su entrega canónica](../database/sql-change-delivery.md). No duplicarlos en cada
-   app ni moverlos sin autorización. `docker/` de app no es otra raíz de deployment.
+   app ni moverlos sin autorización.
 6. Documentación y memoria **MUST** conservar `docs/`, `.harness/` y `.harness_work/`
    según [el contrato existente](../ai-assisted-development/project-artifact-layout.md).
    Los README de raíz/app son entradas operativas breves, no autoridades paralelas
@@ -44,7 +43,7 @@ actualizar el harness **MUST NOT** mover código ni activar CI o publicación.
   enlazar fuentes existentes en vez de duplicar comandos o inventarios.
 - Un cambio compartido **MUST** determinar consumidores afectados, validación y
   releases necesarios; filtrar solamente por `apps/<id>/src/` es insuficiente para
-  Dockerfiles, paquetes compartidos, lockfiles, configuración y automatización.
+  archivos de build, paquetes compartidos, lockfiles, configuración y automatización.
 - Crear o retirar una app **MUST** actualizar el mapa, selección de CI y contrato
   de release afectados.
 - Versionado y automatización siguen
@@ -60,4 +59,4 @@ solo el alcance autorizado. Excepciones normativas siguen
 
 Los checks de contexto/documentación comprueban disponibilidad y routing de estas
 guías; no certifican la arquitectura ni el CI de cada producto. Esos controles
-necesitan validación y runners del proyecto.
+necesitan validación en el entorno del proyecto.

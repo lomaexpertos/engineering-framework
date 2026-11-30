@@ -12,9 +12,9 @@ Este índice localiza la fuente canónica; las explicaciones se mantienen allí.
 | La raíz productiva de archivos operativos es fija; declararla o pasar un override no autoriza cambiarla. | [Estado runtime](../policies/infrastructure/runtime-state.md#ruta-productiva-canónica) |
 | Identidad age y entrega privada tienen rutas únicas; añadir variables no autoriza cambiar recipients ni revelar valores. | [Material privado SOPS](../policies/security/sops-private-material.md) |
 | Un runtime productivo propio requiere doctor determinista antes de arrancar; un diagnóstico incompleto no acredita preparación. | [Doctor de producción](../policies/infrastructure/deployment/doctor.md) |
-| Backend emite a stdout/stderr y Docker local captura; Alloy/Loki son contexto externo no bloqueante y los labels permanecen acotados. | [Logging de contenedores](../policies/infrastructure/container-logging.md) |
+| Backend emite a stdout/stderr y el entorno captura los logs localmente. Alloy/Loki son contexto externo no bloqueante y los labels permanecen acotados. | [Logging en runtime](../policies/infrastructure/runtime-logging.md) |
 | AGENTS conserva routing compacto y no excede cien líneas. | [Contexto](../policies/ai-assisted-development/context-management.md) |
-| Las aplicaciones se ejecutan en Docker; las herramientas transversales del harness admiten Node nativo. | [Aislamiento](../policies/infrastructure/project-isolation.md) |
+| Las aplicaciones se ejecutan en entornos aislados por proyecto. Las herramientas transversales del harness admiten Node nativo. | [Aislamiento](../policies/infrastructure/project-isolation.md) |
 | El productor mantiene fuentes visibles y no se vendoriza a sí mismo. | [Decisión de arquitectura](governance/decisions/0013-project-harness.md) |
 | Actualizar y recuperar preserva contenido desconocido y ediciones posteriores. | [Decisión operativa](governance/decisions/0014-safe-harness-operations.md) |
 | Las guías necesarias se descubren y validan desde el consumidor sin checkout productor. | [Contexto operativo](../policies/ai-assisted-development/context-management.md) |

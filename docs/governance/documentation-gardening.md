@@ -19,8 +19,7 @@ La validación fuente ya cubre enlaces, referencias alcanzables, catálogo, ruta
 retiradas, contratos canónicos seleccionados y presupuesto agregado de discovery. La
 metadata normativa sigue pendiente. Los consumidores ejecutan checks de instalación,
 contexto, documentación y extensiones mediante wrappers con Node.js 22 o 24
-nativo, Bash y Git; los checks declarados del producto conservan runners Docker.
-La imagen de validación de la fuente es opcional.
+nativo, Bash y Git. Cada proyecto mantiene sus propias pruebas de producto.
 
 La automatización detectará estructura y divergencias deterministas. La autoridad,
 ambigüedad semántica y calidad del routing seguirán requiriendo revisión contextual.

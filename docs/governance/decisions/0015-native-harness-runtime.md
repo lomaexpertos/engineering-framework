@@ -5,7 +5,11 @@
 - Aprobación: el responsable solicitó ejecución nativa de las herramientas
   transversales del harness y conservar Docker para el producto.
 
-## Contexto
+Vigencia actual: se retiraron la imagen de validación y la ejecución de checks de
+producto desde el harness. Los procedimientos vigentes están en
+[distribución](../../architecture/distribution.md).
+
+## Contexto histórico
 
 Construir una imagen para consultar estado, verificar metadata o distribuir archivos
 añade una dependencia operativa a herramientas transversales sin dependencias npm.

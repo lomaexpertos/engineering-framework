@@ -56,7 +56,7 @@ El identificador **MUST NOT** contener separadores, traversal ni expansiones de 
    proyecto **MUST** quedar dentro de esa raíz. Subdirectorios por unidad, servicio
    o función se crean solo si son necesarios, con propósito y consumidores
    documentados. No crear otra raíz por aplicación o sufijo `production`.
-4. Scripts, Compose, jobs y runbooks **MUST** consumir la misma declaración. Una
+4. Scripts, manifiestos, jobs y runbooks **MUST** consumir la misma declaración. Una
    variable de entorno, flag CLI o archivo local **MUST NOT** autorizar un override:
    un valor distinto **MUST** provocar error antes de cualquier escritura.
 5. El precheck **MUST** comprobar identidad, igualdad con la ruta esperada,
@@ -77,7 +77,7 @@ El identificador **MUST NOT** contener separadores, traversal ni expansiones de 
 
 Esta raíz gobierna archivos operativos del deployment en el host. No es el directorio
 de fuentes `infra/deploy/production/`, el runtime de lenguaje de una app, el runtime
-interno del harness ni una orden de mover el almacenamiento administrado por Docker
+interno del harness ni una orden de mover el almacenamiento administrado por el runtime
 o servicios externos. Volúmenes persistentes y backups requieren contrato propio;
 no trasladarlos por deducción. Todo bind mount o destino de archivo operativo bajo
 control del deployment **MUST** respetar esta raíz y su confinamiento.
@@ -88,5 +88,5 @@ La revisión **MUST** comprobar referencias y probar con fixtures la ruta canón
 override divergente, identidad ausente, symlink, escape y falta de permisos: los
 casos inválidos fallan antes de mutar. No ejecutar un deployment para demostrarlo.
 Los checks de guías verifican presencia/routing de esta Policy; el scope `deployment`
-actual valida el manifest y **no** inspecciona la ruta efectiva de scripts, Compose
+actual valida el manifest y **no** inspecciona la ruta efectiva de scripts, gestores de servicios
 o hosts. Esa validación pertenece al precheck y pruebas del proyecto.

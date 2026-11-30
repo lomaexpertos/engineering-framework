@@ -11,8 +11,8 @@ Entregar las señales solicitadas o necesarias para cumplir el contrato operativ
 
 - Para operaciones críticas, consultar `development/logging.md`. Su logging es parte
   del desarrollo aunque nadie invoque esta Skill expresamente; no diferirlo hasta un incidente.
-- Para salida productiva/Docker, consultar `development/logging.md` e
-  `infrastructure/container-logging.md`; para otras señales, `infrastructure/observability.md`.
+- Para salida productiva, consultar `development/logging.md` e
+  `infrastructure/runtime-logging.md`; para otras señales, `infrastructure/observability.md`.
   Cargar únicamente el perfil afectado.
 - Backend: JSON a stdout/stderr, driver local con capacidad/rotación explícitas y
   Alloy del host hacia Loki como contexto opcional no bloqueante. Si falta o no

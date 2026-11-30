@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import crypto from 'node:crypto';
 import { checkRepository } from './harness-check.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-check-'));
@@ -27,32 +26,18 @@ try {
   write('AGENTS.md', 'regla\n'.repeat(101));
   assert.equal(checkRepository(root, { scope: 'context' }).results.some(result => result.id === 'agents-lines' && result.status === 'failed'), true);
   assert.throws(() => checkRepository(root, { scope: 'work' }), /Scope desconocido/);
-  write('.harness/project/config.json', JSON.stringify({ schema_version: 1, runners: { app: { image: 'node:22.19.0-alpine3.22' } }, checks: [{ id: 'test', scope: 'extensions', argv: ['test'], runner: 'app', timeout_seconds: 30, required: true, evidence: 'test result', applicability: 'all changes' }] }));
-  assert.equal(checkRepository(root, { scope: 'extensions' }).ok, false);
-  const config = fs.readFileSync(path.join(root, '.harness/project/config.json'));
-  const report = { schema_version: 1, config_sha256: crypto.createHash('sha256').update(config).digest('hex'), checks: [{ id: 'test', exit_code: 0, executed_at: new Date().toISOString() }] };
-  assert.equal(checkRepository(root, { scope: 'extensions', externalResults: report }).ok, true);
-  report.config_sha256 = 'stale';
-  assert.equal(checkRepository(root, { scope: 'extensions', externalResults: report }).ok, false);
+  const configFile = '.harness/project/config.json';
+  const config = JSON.stringify({schema_version: 1, profiles: ['core']});
+  write(configFile, config);
+  assert.equal(checkRepository(root, {scope: 'extensions'}).ok, true);
+  write(configFile, JSON.stringify({schema_version: 1, checks: [{scope: 'quality'}]}));
+  assert.throws(() => checkRepository(root, {scope: 'extensions'}), /Unsupported project configuration/);
+  assert.throws(() => checkRepository(root, {scope: 'quality'}), /Scope desconocido/);
   write('.harness/project/config.json', '{');
   assert.doesNotThrow(() => checkRepository(root, { scope: 'context' }));
   write('docs/domains/runtime/README.md', `# Runtime\n\n[Temporal][source]\n\n[source]: ../../../${note}\n`);
   assert.equal(checkRepository(root, { scope: 'documentation' }).results.some(result => result.id === 'durable-reference' && result.status === 'failed'), true);
-  write('.harness/project/config.json', config);
-  const custom = JSON.parse(config);
-  custom.checks[0].scope = 'code';
-  write('.harness/project/config.json', JSON.stringify(custom));
-  assert.equal(checkRepository(root, { scope: 'code' }).ok, false);
-  for (const scope of ['context', 'documentation', 'work']) {
-    custom.checks[0].scope = scope;
-    write('.harness/project/config.json', JSON.stringify(custom));
-    const config_sha256 = crypto.createHash('sha256').update(JSON.stringify(custom)).digest('hex');
-    const failure = { schema_version: 1, config_sha256, checks: [{ id: 'test', exit_code: 1, executed_at: new Date().toISOString() }] };
-    const items = checkRepository(root, { scope, externalResults: failure }).results;
-    assert.equal(items.some(item => item.id === 'check-execution' && item.status === 'failed'), true);
-    assert.equal(checkRepository(root, { scope }).results.some(item => item.id === 'check-execution' && item.status === 'failed'), true);
-  }
-  write('.harness/project/config.json', config);
+  write(configFile, config);
   assert.throws(() => checkRepository(root, { scope: 'unknown' }), /Scope desconocido/);
   fs.symlinkSync('/tmp', path.join(root, 'escape'));
   assert.doesNotThrow(() => checkRepository(root, { scope: 'context' }));

@@ -4,7 +4,7 @@ Recomendaciones administrativas para este repositorio crítico:
 
 - Restringir escritura sobre `main` al mantenedor autorizado. Por decisión actual, el
   repositorio no exige Pull Requests.
-- Validar en Docker antes de integrar cambios y antes de distribuir. Los workflows
+- Validar la fuente antes de integrar cambios y antes de distribuir. Los workflows
   están retirados: no hay validación automática por push o merge a `main`.
   El canal asistido valida su snapshot antes de escribir.
 - Asignar ownership específico a Policies sensibles y herramientas de distribución.

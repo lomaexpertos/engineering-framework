@@ -20,8 +20,8 @@ cuando la decisión o el cambio los afecte.
 Para prechecks y primer arranque, cargar `infrastructure/deployment/doctor.md`:
 doctor ejecutable propio del proyecto, catálogo exhaustivo/determinista y salida
 accionable con gate obligatorio; no copiar los checks ilustrativos como catálogo real.
-Para backends Docker, incluir en prechecks el contrato de
-`infrastructure/container-logging.md` sin instalar Alloy ni modificar el host.
+Para backends, incluir en prechecks el contrato de
+`infrastructure/runtime-logging.md` sin instalar Alloy ni modificar el host.
 Alloy/Loki nunca son requisitos bloqueantes: cualquier diagnóstico sobre su ausencia,
 acceso o ingestión es solo observación y no cambia el código de salida a fallo.
 Al materializar secretos, leer `security/sops-age.md`, `sops-private-material.md` y
@@ -45,8 +45,8 @@ operativo, mientras los dotenv se publican bajo RUNTIME_DIR, sin llegar a la ima
   cuando ambas sean aplicables.
 - Si el objetivo es migrar todo el layout, usar `infra-adopt-framework`;
   no mantener una segunda ruta operativa.
-- No ejecutar ningún subcomando de `deploy.sh`, SSH, recargas, APIs cloud,
-  `docker compose up` ni comandos privilegiados como validación.
+- No ejecutar subcomandos de `deploy.sh`, SSH, recargas, APIs cloud ni comandos
+  privilegiados como validación.
 
 ## Resultado y validación
 

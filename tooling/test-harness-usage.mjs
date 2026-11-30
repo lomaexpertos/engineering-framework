@@ -4,7 +4,6 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {syncConsumer} from './sync-consumer.mjs';
-import {runnerPlan} from './harness-runner-plan.mjs';
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'harness-usage-'));
 const root=path.join(temporary,'consumer');fs.mkdirSync(root);
 const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
@@ -28,7 +27,7 @@ try {
   const source=fs.readFileSync(path.join(root,'.harness/core/checks/repository-compliance/operations.md'),'utf8');
   const configuration=JSON.parse(source.match(/```json\n([\s\S]*?)\n```/)[1]);
   fs.mkdirSync(path.join(root,'.harness/project'),{recursive:true});fs.writeFileSync(path.join(root,'.harness/project/config.json'),JSON.stringify(configuration));
-  const plan=runnerPlan(root,{scope:'quality'});assert.equal(plan.checks.length,1);assert.deepEqual(plan.checks[0].argv,['/usr/local/bin/run-project-tests']);
-  assert.equal(runnerPlan(root,{scope:'context'}).checks.length,0);
-  console.log('Harness usage passed: installed help without mutation, rejected duplicate flags, documented runner contract.');
+  assert.equal(JSON.parse(call('check',['--scope','extensions','--json'])).ok,true);
+  call('check',['--scope','quality'],2);
+  console.log('Harness usage passed: installed help without mutation, scope and option validation, documented profile configuration.');
 } finally {fs.rmSync(temporary,{recursive:true,force:true});}

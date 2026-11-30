@@ -1,6 +1,6 @@
 ---
 name: infra-change
-description: "Modifica infraestructura ya adoptada: Compose, configuración, scripts, manifests, salud o recursos. No migra todo el layout, gestiona secretos ni despliega."
+description: "Modifica infraestructura ya adoptada: configuración, scripts, manifiestos, salud o recursos. No migra todo el layout, gestiona secretos ni despliega."
 ---
 
 # Infra Change
@@ -21,8 +21,8 @@ Entregar un cambio de infraestructura adoptada sin ampliar su autoridad operativ
 - Mantener consistencia entre manifests, configuración, scripts y documentación
   cuando el contrato cambie; conservar la recuperación correspondiente.
 - Validar en infraestructura aislada, sin alterar ambientes operativos.
-- Cambios de logs Docker/Compose usan `infrastructure/container-logging.md`:
-  opciones versionadas y verificables, capacidad por contenedor y captura local para
+- Cambios de captura de logs usan `infrastructure/runtime-logging.md`:
+  opciones versionadas y verificables, capacidad por instancia y captura local para
   recolección externa; Alloy/Loki son solo contexto u observación no bloqueante.
   No administrar el collector ni inferir retención por días del tamaño.
 - Si cambia un prerrequisito o una entrada de arranque, actualizar el doctor y su

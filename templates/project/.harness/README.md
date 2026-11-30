@@ -20,8 +20,7 @@ instalan las faltantes en caché de usuario; no requiere configurar PATH manualm
 `bash .harness/setup.sh --check` diagnostica sin descargas ni escrituras. Los checks
 normales y update no descargan herramientas. Prerrequisitos y límites están en
 [la guía](core/checks/assurance/README.md#herramientas-transversales).
-Docker y GNU `timeout` se requieren para ejecutar checks declarados por el proyecto.
-Los runtimes, builds, pruebas y linters de la aplicación permanecen en sus imágenes.
+Las pruebas y el runtime de la aplicación pertenecen al proyecto.
 
 ## Operación
 

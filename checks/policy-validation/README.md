@@ -3,7 +3,6 @@
 El validador fuente comprueba estructura, rutas canónicas, enlaces, Policies
 alcanzables desde su router, catálogo/discovery de skills y límite de AGENTS.
 La misma fuente se valida con Node.js 22 o 24 nativo antes de distribuir un snapshot.
-La imagen Docker de validación de la fuente es una alternativa reproducible opcional.
 
 El runtime consumidor comprueba enlaces y anclas locales, presupuesto de contexto,
 conocimiento alcanzable y dependencias de material temporal desde docs. Una

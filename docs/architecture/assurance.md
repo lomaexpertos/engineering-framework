@@ -56,4 +56,4 @@ La preparación no instala paquetes del sistema, dependencias del producto ni
 clientes o credenciales de agentes; diagnostica prerrequisitos básicos ausentes.
 
 Herramientas ausentes, timeout, reportes inválidos o cobertura incompleta impiden
-acreditar aprobación. Los checks del producto conservan sus runners reproducibles.
+acreditar aprobación. Cada proyecto valida su producto en su propio entorno.

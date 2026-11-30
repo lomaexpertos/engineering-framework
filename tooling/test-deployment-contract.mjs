@@ -12,14 +12,14 @@ const manifest=path.join(root,relative),directory=path.dirname(manifest);
 function write(relative,content='fixture\n') {
   const target=path.join(root,relative);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,content);
 }
-const base={schema_version:1,environment:'production',units:[{id:'primary',topology:'single-host',runtime:'docker-compose',artifact:'compose/core.yml',automation:'scripts/deploy.sh'}],services:[{id:'api',unit:'primary',strategy:'recreate',health_check:{command:['curl','--fail','http://api/health']},depends_on:[],modifies_schema:false,migrations:'none'}]};
+const base={schema_version:1,environment:'production',units:[{id:'primary',topology:'single-host',runtime:'service-manager',artifact:'config/api.service',automation:'scripts/deploy.sh'}],services:[{id:'api',unit:'primary',strategy:'recreate',health_check:{command:['curl','--fail','http://api/health']},depends_on:[],modifies_schema:false,migrations:'none'}]};
 function result(value=base){write(relative,YAML.stringify(value));return checkDeployments(root,[relative]);}
 function bad(change,pattern) {
   const value=structuredClone(base);change(value);
   const rows=result(value);assert.equal(rows[0].status,'failed');if(pattern)assert.match(rows[0].message,pattern);
 }
 try {
-  write('infra/deploy/production/compose/core.yml');write('infra/deploy/production/scripts/deploy.sh');
+  write('infra/deploy/production/config/api.service');write('infra/deploy/production/scripts/deploy.sh');
   write('infra/deploy/production/runbooks/restore.md');write('infra/deploy/production/scripts/migrate.sh');write('infra/deploy/production/edge/switch.sh');
   assert.equal(result()[0].status,'passed');
   assert.equal(checkDeployments(root,[])[0].status,'not_applicable');
@@ -41,7 +41,7 @@ try {
   bad(value=>value.services[0].modifies_schema=true,/Schema writer/);
   bad(value=>value.services[0].migrations='automated',/Non-schema writer/);
   bad(value=>value.units[0].artifact='missing.yml',/missing/);
-  bad(value=>value.units[0].artifact='compose/core.yml/child',/could not be inspected/);
+  bad(value=>value.units[0].artifact='config/api.service/child',/could not be inspected/);
   bad(value=>value.units[0].automation='/etc/passwd',/Unsafe/);
   bad(value=>value.units[0].artifact='../../../../outside',/escapes/);
   bad(value=>value.services[0].strategy='blue-green',/traffic controller/);
@@ -52,11 +52,11 @@ try {
   Object.assign(complete.services[0],{strategy:'blue-green',traffic_controller:'edge/switch.sh',modifies_schema:true,migrations:'external',migration_entrypoint:'scripts/migrate.sh'});
   assert.equal(result(complete)[0].status,'passed');
   complete.services[0].strategy='stateful';complete.services[0].recovery='runbooks/restore.md';assert.equal(result(complete)[0].status,'passed');
-  write('infra/deploy/shared/compose.yml');const shared=structuredClone(base);shared.units[0].artifact='../shared/compose.yml';assert.equal(result(shared)[0].status,'passed');
+  write('infra/deploy/shared/api.service');const shared=structuredClone(base);shared.units[0].artifact='../shared/api.service';assert.equal(result(shared)[0].status,'passed');
 
-  fs.symlinkSync(path.join(directory,'compose'),path.join(directory,'linked'));
+  fs.symlinkSync(path.join(directory,'config'),path.join(directory,'linked'));
   bad(value=>value.units[0].artifact='linked/core.yml',/Symbolic/);
-  bad(value=>value.units[0].artifact='linked/../compose/core.yml',/Symbolic/);
+  bad(value=>value.units[0].artifact='linked/../config/api.service',/Symbolic/);
   assert.throws(()=>safePath(root,'infra/deploy/production/linked/core.yml'),/Symbolic/);
   for(const unsafe of ['../escape','infra/../escape','/absolute','C:\\file','infra\\file','infra//file','./file'])assert.throws(()=>safePath(root,unsafe),/Unsafe/);
 
@@ -65,6 +65,6 @@ try {
     const rows=checkDeployments(root,[relative]);assert.equal(rows[0].status,'failed');assert.ok(!JSON.stringify(rows).includes('SENSITIVE_VALUE'));
   }
   write(relative,'key: '+ 'x'.repeat(1024*1024));assert.throws(()=>readYaml(manifest),/Invalid YAML/);
-  fs.unlinkSync(manifest);fs.symlinkSync(path.join(directory,'compose/core.yml'),manifest);assert.equal(checkDeployments(root,[relative])[0].status,'failed');
+  fs.unlinkSync(manifest);fs.symlinkSync(path.join(directory,'config/api.service'),manifest);assert.equal(checkDeployments(root,[relative])[0].status,'failed');
   console.log('Deployment contract passed: YAML safety, required fields, identities/dependencies, migration authority, strategy prerequisites, bounded paths and sanitized diagnostics; no deployment or health commands executed.');
 } finally {fs.rmSync(root,{recursive:true,force:true});}

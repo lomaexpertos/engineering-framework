@@ -146,8 +146,8 @@ try {
   v2.framework_version = '2.0.0';
   fs.unlinkSync(path.join(nativeMigration, '.harness/environment.sh'));
   delete v2.files['.harness/environment.sh'];
-  const oldRuntime = '.harness/core/runtime/Dockerfile';
-  const oldRuntimeContent = 'FROM node:22.19.0-alpine3.22\nWORKDIR /runtime\nCOPY . .\nUSER node\n';
+  const oldRuntime = '.harness/core/runtime/legacy-helper.mjs';
+  const oldRuntimeContent = 'export const legacy = true;\n';
   write(nativeMigration, oldRuntime, oldRuntimeContent);
   v2.files[oldRuntime] = createHash('sha256').update(oldRuntimeContent).digest('hex');
   write(nativeMigration, manifestPath, JSON.stringify(v2));

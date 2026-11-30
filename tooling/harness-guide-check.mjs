@@ -3,8 +3,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {markdownLinks,markdownAnchors} from './harness-markdown.mjs';
-import {buildSkillAdapters} from './harness-profiles.mjs';
-import {validateRunnerConfiguration} from './harness-runner-plan.mjs';
+import {buildSkillAdapters,validateProjectConfiguration} from './harness-profiles.mjs';
 import {validateAssurance} from './harness-assurance.mjs';
 
 const guides={
@@ -88,7 +87,7 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
     'policies/development/monorepo.md','policies/git/application-releases.md',
     'policies/infrastructure/runtime-state.md',
     'policies/infrastructure/deployment/doctor.md',
-    'policies/development/logging.md','policies/infrastructure/container-logging.md',
+    'policies/development/logging.md','policies/infrastructure/runtime-logging.md',
     'policies/security/sops-age.md','policies/security/sops-private-material.md',
     'policies/security/encrypted-environment-contract.md','checks/assurance/sops-profile.md',
     'skills/manage-secrets/SKILL.md',
@@ -123,8 +122,8 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
     ['policies/security/README.md',['sops-age.md','sops-private-material.md','encrypted-environment-contract.md']],
     ['policies/security/sops-age.md',['sops-private-material.md','encrypted-environment-contract.md','../../checks/assurance/sops-profile.md']],
     ['policies/development/README.md',['logging.md']],
-    ['policies/infrastructure/README.md',['container-logging.md']],
-    ['policies/development/logging.md',['../infrastructure/container-logging.md']],
+    ['policies/infrastructure/README.md',['runtime-logging.md']],
+    ['policies/development/logging.md',['../infrastructure/runtime-logging.md']],
     ['policies/infrastructure/deployment/README.md',['doctor.md']],
     ['policies/infrastructure/deployment/automation.md',['doctor.md']],
     ['policies/infrastructure/environments/production.md',['../deployment/doctor.md']],
@@ -203,7 +202,7 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
         }
         if(relative===core+'checks/repository-compliance/operations.md') {
           schemaCheck(jsonSchema('project-config'),value);
-          validateRunnerConfiguration(value);
+          validateProjectConfiguration(value);
         }
       });
       else {

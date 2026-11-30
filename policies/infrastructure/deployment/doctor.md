@@ -18,7 +18,7 @@ los demás. No inferir que un binario encontrado implica servicio accesible o pe
 
 1. El catálogo **MUST** derivarse de manifests, configuración, scripts y contratos
    vigentes: cubrir exhaustivamente los prerrequisitos aplicables y automatizar la
-   mayor cantidad verificable. No basta comprobar que Docker o un comando existen.
+   mayor cantidad verificable. Comprobar los prerrequisitos efectivos del servicio.
 2. Cada check **MUST** tener ID estable, requisito/fuente, alcance, obligatoriedad,
    predicado verificable, resultado esperado y diagnóstico accionable. Omitidos y
    no aplicables **MUST** quedar visibles con causa; no usar listas vacías para aprobar.
@@ -73,7 +73,7 @@ Alloy/Loki son contexto externo, **MUST NOT** clasificarse como requisitos ni
 dependencias bloqueantes. Ausencia, timeout, falta de acceso o ingestión no verificada
 solo generan `WARN`/observación, sin afectar el resultado ni el exit code. Esta regla
 prevalece sobre el tratamiento genérico de evaluaciones incompletas anterior; ver
-[container-logging.md](../container-logging.md).
+[runtime-logging.md](../runtime-logging.md).
 
 Códigos obligatorios: **0** preparado (requeridos satisfechos); **1** requisitos
 incumplidos; **2** evaluación incompleta/error, incluidos requeridos bloqueados.

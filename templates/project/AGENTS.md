@@ -18,9 +18,8 @@ Este archivo dirige al conocimiento aplicable; no reemplaza Policies ni document
 - Reglas corporativas: `.harness/core/policies/README.md`.
 - SOPS/age, entrega de valores o nuevas variables secretas del backend:
   `.harness/core/policies/security/sops-age.md`; seguir su routing y `manage-secrets`.
-- Compilar, preparar, probar o ejecutar la aplicación: Docker. Las herramientas
-  transversales del harness usan Node.js 22 o 24 nativo, Bash y Git, conforme a
-  `.harness/core/policies/infrastructure/project-isolation.md`.
+- Para ejecutar código o pruebas de la aplicación, consulta el entorno del
+  proyecto y `.harness/core/policies/infrastructure/project-isolation.md`.
 - Desarrollo o corrección de operaciones críticas: aplicar desde el mismo cambio
   `.harness/core/policies/development/logging.md` y validar su trazabilidad;
   no esperar un incidente ni una petición separada de logs.

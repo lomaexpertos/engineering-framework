@@ -11,8 +11,8 @@ Estos temas no constituyen contratos implementados ni autorizaciones de ejecuci�
 
 ## Contratos especializados
 
-- Homogeneizar identidad operativa y nombres de Compose/redes/volúmenes y decidir
-  si las rutas Compose hoy recomendadas se vuelven obligatorias. La raíz productiva
+- Homogeneizar la identidad operativa y los nombres de recursos de red y
+  almacenamiento. La raíz productiva
   ya está fijada en [runtime-state.md](../../policies/infrastructure/runtime-state.md);
   las subcarpetas funcionales siguen declaradas por proyecto, sin catálogo corporativo.
 - Precisar el contrato de persistencia administrada (bind mounts, volúmenes y backups)

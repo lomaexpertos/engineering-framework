@@ -21,11 +21,8 @@ se describe en [INSTALL.md](../../INSTALL.md).
 
 El wrapper del host usa Bash, Git y Node.js 22 o 24 como infraestructura general,
 sin dependencias npm ni instalación automática. El runtime nativo ejecuta únicamente
-herramientas del harness; el código de la aplicación sigue aislado en Docker. Docker
-y GNU `timeout` solo son requisitos al ejecutar checks declarados por el proyecto.
-Los runners no reciben el socket Docker, secretos remotos ni montajes generales del
-host. El target Docker `validation` permanece disponible para validar la fuente
-productora de forma reproducible, sin ser requisito de instalación o actualización.
+herramientas del harness. Cada proyecto ejecuta sus pruebas de aplicación en su
+propio entorno.
 
 Las opciones del actualizador son `--check`, `--ref`, `--allow-major` y `--recover`.
 `--check` prepara el plan sin escrituras en el consumidor; `--allow-major` expresa

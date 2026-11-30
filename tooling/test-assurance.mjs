@@ -42,8 +42,8 @@ try {
   assert.equal(wrapper('deployment').status,0,'Ignored infrastructure caches do not create obligations');
   put(env+'/deployment.yaml','schema_version: 1\nenvironment: production\nunits: []\nservices: []\n');
   const invalidDeployment=wrapper('deployment');assert.equal(invalidDeployment.status,1);failed(JSON.parse(invalidDeployment.stdout),'deployment-contract');
-  put(env+'/compose.yml','services: {}\n');put(env+'/deploy.sh','#!/bin/sh\nexit 0\n');
-  const manifest={schema_version:1,environment:'production',units:[{id:'core',topology:'single-host',runtime:'docker-compose',artifact:'compose.yml',automation:'deploy.sh'}],services:[{id:'api',unit:'core',strategy:'recreate',health_check:{reason:'Fixture without running service'},depends_on:[],modifies_schema:false,migrations:'none'}]};
+  put(env+'/api.service','[Service]\n');put(env+'/deploy.sh','#!/bin/sh\nexit 0\n');
+  const manifest={schema_version:1,environment:'production',units:[{id:'core',topology:'single-host',runtime:'service-manager',artifact:'api.service',automation:'deploy.sh'}],services:[{id:'api',unit:'core',strategy:'recreate',health_check:{reason:'Fixture without running service'},depends_on:[],modifies_schema:false,migrations:'none'}]};
   put(env+'/deployment.yaml',JSON.stringify(manifest));assert.equal(wrapper('deployment').status,0,'Installed YAML parser and runtime must work');
   manifest.services[0].depends_on=['missing'];put(env+'/deployment.yaml',JSON.stringify(manifest));assert.equal(wrapper('deployment').status,1);
   fs.unlinkSync(path.join(root,env+'/deployment.yaml'));

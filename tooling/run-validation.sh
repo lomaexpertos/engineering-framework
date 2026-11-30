@@ -19,6 +19,6 @@ cd -- "$root"
 node tooling/validate-framework.mjs
 node tooling/test-release-state.mjs
 if [[ $with_lint == true ]]; then node tooling/lint-source.mjs; fi
-for suite in distribution harness-check harness-runner harness-profiles harness-pilot native-runtime agent-discovery harness-usage guide-check domain-documentation monorepo-guides deployment-contract secret-contract secret-scan assurance harness-setup setup-bootstrap setup-integration; do
+for suite in distribution harness-check harness-profiles harness-pilot native-runtime agent-discovery harness-usage guide-check domain-documentation monorepo-guides deployment-contract secret-contract secret-scan assurance harness-setup setup-bootstrap setup-integration; do
   node "tooling/test-$suite.mjs"
 done

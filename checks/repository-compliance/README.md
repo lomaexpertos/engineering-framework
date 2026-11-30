@@ -9,27 +9,18 @@ diagnostica requisitos faltantes antes de mutar el consumidor; no instala herram
 | context | AGENTS, memoria acotada, enlaces/anclas y discovery. |
 | documentation | Fuentes alcanzables e independencia del material temporal. |
 | installation | Manifest y hashes administrados. |
-| extensions | Configuración y evidencia de checks declarados. |
+| extensions | Configuración de perfiles y skills locales. |
 | security | Gitleaks; archivos/índice y commits según modo y adopción. |
 | deployment | Contrato de manifests, IDs, estrategias y referencias a archivos. |
 | secrets | Allowlist dotenv, claves, placeholders, recipients y estado SOPS. |
 
 Adopción, herramientas y límites: [controles de assurance](../assurance/README.md).
 
-Los checks propios se declaran en `.harness/project/config.json`: ID, scope, required,
-argv, runner, timeout, evidencia esperada y motivo de aplicabilidad. Cada runner usa
-imagen con versión/digest explícitos. El wrapper monta solo el repositorio necesario,
-sin escritura ni red, ejecuta argv sin eval y aplica timeout.
-Docker y GNU `timeout` se requieren al ejecutar esos checks; los runtimes y
-dependencias del producto permanecen dentro de sus imágenes.
-
-El runtime asocia resultados a la configuración que los originó; un check requerido
-sin ejecución o con fallo no se transforma en éxito. No se inventa evidencia porque
-el contrato del comando sea válido. Las herramientas y dependencias del stack deben
-estar declaradas en su imagen.
+Las pruebas y los comandos del producto se mantienen en la automatización del
+proyecto y sus resultados se comprueban por separado.
 
 La observación visual y la corrección del conocimiento documentado requieren
 evidencia propia según las políticas aplicables.
 
-Para configurar runners, capturar evidencia y extender discovery, consultar
+Para configurar perfiles y extender discovery, consultar
 [operación de checks y extensiones](operations.md).

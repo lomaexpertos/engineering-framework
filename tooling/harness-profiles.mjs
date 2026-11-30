@@ -43,19 +43,22 @@ function metadata(content, expected) {
   return { description: descriptions[0][1].trim(), source };
 }
 
+export function validateProjectConfiguration(config) {
+  if (!config || config.schema_version !== 1 || Object.keys(config).some(key => !['schema_version', 'profiles'].includes(key))) {
+    throw new Error('Unsupported project configuration; only schema_version and profiles are supported');
+  }
+  if (config.profiles !== undefined && (!Array.isArray(config.profiles) || config.profiles.some(name => !knownProfiles.has(name)) || new Set(config.profiles).size !== config.profiles.length)) {
+    throw new Error('Unknown or duplicate harness profile; use core/database/frontend/infrastructure/security');
+  }
+}
+
 export function buildSkillAdapters(frameworkRoot, consumerRoot) {
   frameworkRoot = fs.realpathSync(frameworkRoot);
   consumerRoot = fs.realpathSync(consumerRoot);
   const configPath = safe(consumerRoot, '.harness/project/config.json');
   const config = fs.existsSync(configPath) ? JSON.parse(fs.readFileSync(configPath, 'utf8')) : { schema_version: 1 };
-  if (!config || config.schema_version !== 1) throw new Error('Unsupported project configuration');
-  let profiles = null;
-  if (config.profiles !== undefined) {
-    if (!Array.isArray(config.profiles) || config.profiles.some(name => typeof name !== 'string' || !knownProfiles.has(name)) || new Set(config.profiles).size !== config.profiles.length) {
-      throw new Error('Unknown or duplicate harness profile; use core/database/frontend/infrastructure/security');
-    }
-    profiles = [...new Set(['core', ...config.profiles])].sort();
-  }
+  validateProjectConfiguration(config);
+  const profiles = config.profiles === undefined ? null : [...new Set(['core', ...config.profiles])].sort();
   const directory = safe(frameworkRoot, 'skills');
   const allSkills = fs.readdirSync(directory).filter(name => {
     const stat = fs.lstatSync(safe(frameworkRoot, `skills/${name}`));

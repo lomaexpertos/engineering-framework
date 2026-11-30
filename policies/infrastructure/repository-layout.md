@@ -21,13 +21,13 @@ tecnología ni crear capacidades que el proyecto no utiliza.
 1. La infraestructura versionada **MUST** tener una única ruta de entrada documentada.
 2. Cuando se adopte el layout corporativo, los artefactos operativos **MUST** agruparse
    por ambiente bajo `infra/deploy/`, no en directorios hermanos por tecnología como
-   `infra/docker/`, `infra/terraform/` o `infra/nginx/`.
+   `infra/terraform/` o `infra/nginx/`.
 3. Un directorio tecnológico **MUST** vivir dentro del ambiente cuyo ciclo de vida
    atiende.
 4. `production/`, `local/` y `preview/` **MAY** existir según las capacidades reales
    del repositorio. Un ambiente inexistente **MUST NOT** representarse mediante una
    carpeta vacía.
-5. Directorios como `compose/`, `config/`, `scripts/`, `edge/`, `cron/`, `secrets/` y
+5. Directorios como `config/`, `scripts/`, `edge/`, `cron/`, `secrets/` y
    `runbooks/` **MUST** crearse solo cuando exista la capacidad correspondiente.
 6. `edge/` **MUST** identificar explícitamente la tecnología que controla proxy, DNS,
    TLS o tráfico.
@@ -35,16 +35,6 @@ tecnología ni crear capacidades que el proyecto no utiliza.
    precauciones o recuperación y no pueden expresarse con seguridad mediante un
    comando autocontenido.
 8. Archivos y directorios propios del framework **SHOULD** usar lowercase kebab-case.
-
-## Docker Compose profile
-
-Cuando un deployment use Docker Compose:
-
-- el stack principal **SHOULD** ubicarse en `compose/core.yml`; y
-- las unidades con ciclo operativo independiente **SHOULD** ubicarse bajo
-  `compose/standalone/`.
-
-Estas rutas **MUST NOT** exigirse a proyectos que utilicen otro runtime.
 
 ## Documentation contract
 

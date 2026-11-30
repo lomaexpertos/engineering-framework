@@ -18,6 +18,6 @@ no releases instaladas. La base vigente y el ciclo de publicación están en
 - [`0012-organizational-skills-and-critical-logging.md`](0012-organizational-skills-and-critical-logging.md)
 - [`0013-project-harness.md`](0013-project-harness.md): contrato de layout, distribución y continuidad.
 - [`0014-safe-harness-operations.md`](0014-safe-harness-operations.md): razones de recuperación, ownership e imágenes inmutables.
-- [`0015-native-harness-runtime.md`](0015-native-harness-runtime.md): Node.js 22 o 24 nativo para herramientas transversales; Docker para el producto y sus checks.
+- [`0015-native-harness-runtime.md`](0015-native-harness-runtime.md): Node.js 22 o 24 nativo para herramientas transversales.
 - [`0016-uniform-agent-execution.md`](0016-uniform-agent-execution.md), histórica.
 - [`0017-proportional-delivery-tracks.md`](0017-proportional-delivery-tracks.md), histórica.

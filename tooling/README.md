@@ -5,7 +5,7 @@ sin dependencias npm. Los consumidores reciben el runtime y wrappers Bash bajo
 `.harness/`; su preflight diagnostica faltantes antes de mutar el consumidor y no
 instala herramientas en un check normal. `bash .harness/setup.sh` prepara el equipo
 con una llamada; `check.sh --setup` prepara y luego valida. Las herramientas se
-resuelven desde la caché del usuario sin PATH manual. El producto conserva Docker.
+resuelven desde la caché del usuario sin PATH manual.
 
 ## Router por operación
 
@@ -21,7 +21,6 @@ resuelven desde la caché del usuario sin PATH manual. El producto conserva Dock
 | Validar secretos y contratos de deployment | [harness-assurance.mjs](harness-assurance.mjs) y [guía instalada](../checks/assurance/README.md) |
 | Instalar explícitamente herramientas con checksums fijados | [harness-tool-install.mjs](harness-tool-install.mjs) |
 | Preparar el equipo o diagnosticar requisitos sin instalar | [guía de setup](../checks/assurance/README.md#herramientas-transversales) |
-| Preparar runners y registrar resultados | [harness-runner-plan.mjs](harness-runner-plan.mjs) |
 | Motor interno de guías (usar check.sh o validate-framework) | [harness-guide-check.mjs](harness-guide-check.mjs) |
 | Probar rutas, recursos y ejemplos en instalación nueva | [test-agent-discovery.mjs](test-agent-discovery.mjs) |
 | Comprobar guías de monorepo sin alterar apps/CI del consumidor | [test-monorepo-guides.mjs](test-monorepo-guides.mjs) |
@@ -54,11 +53,6 @@ para ambos clientes. La fuente se conserva, referencias incluidas; cambios y ret
 se integran en el plan administrado. Colisiones o presupuesto de discovery excedido
 se resuelven antes de escribir. No sobrescribir skills locales ajenas al inventario.
 
-Los checks del consumidor declaran imagen versionada, argv, scope, aplicabilidad,
-severidad mediante `required`, timeout y evidencia esperada. El wrapper lanza Docker
-sin socket montado y sin red, con repositorio de solo lectura, y entrega resultados
-al runtime. El planner no ejecuta por sí solo los comandos del producto.
-
 ## Validación local reproducible
 
 El ciclo de versión objetivo y `RELEASE_STATUS` se rige por
@@ -68,18 +62,6 @@ aisladas, sin asumir releases instaladas.
 
 La validación estructural se ejecuta con `node tooling/validate-framework.mjs`.
 `node tooling/lint-source.mjs` requiere ShellCheck y shfmt además de Node, Bash y
-Git, exclusivamente para mantenimiento de esta fuente. Docker no es requisito para
-operar el harness; Docker y GNU `timeout` sí lo son para checks declarados del producto.
+Git, exclusivamente para mantenimiento de esta fuente.
 `bash tooling/run-validation.sh` ejecuta la suite nativa sin exigir ShellCheck o shfmt;
 `bash tooling/run-validation.sh --with-lint` incorpora esas comprobaciones.
-
-El target opcional de validación reúne las herramientas de mantenimiento y la suite:
-
-```bash
-docker build --target validation -t engineering-harness-validation:local .
-docker run --rm --network none engineering-harness-validation:local
-```
-
-La imagen declara Node, Bash, Git, curl, ShellCheck y shfmt con versiones explícitas y usa
-usuario no root. Ejecuta validador, lint y pruebas de distribución, checks, runners,
-discovery y recuperación de memoria en un consumidor de prueba.
