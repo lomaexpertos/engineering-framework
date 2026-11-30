@@ -81,11 +81,5 @@ docker run --rm --network none engineering-harness-validation:local
 ```
 
 La imagen declara Node, Bash, Git, curl, ShellCheck y shfmt con versiones explícitas y usa
-usuario no root. Ejecuta validador, lint y pruebas de distribución, publicación
-simulada, checks, runners, discovery y recuperación de memoria en un consumidor de prueba.
-
-## Canal central suspendido
-
-`resolve-projects.mjs`, `publish-projects.sh` y sus pruebas conservan el diseño del
-canal central. No hay Actions por push ni publicación central activa. Ejecutar helpers
-conservados no constituye un mecanismo autorizado de despliegue o actualización masiva.
+usuario no root. Ejecuta validador, lint y pruebas de distribución, checks, runners,
+discovery y recuperación de memoria en un consumidor de prueba.

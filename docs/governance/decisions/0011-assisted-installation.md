@@ -6,9 +6,8 @@ Para versiones 2.x, distribución y layout evolucionan mediante
 - Status: Accepted
 - Date: 2026-10-09
 
-Actualización posterior del 2026-10-09: se retiraron los workflows por decisión del
-mantenedor. La instalación asistida se mantiene; el canal central descrito en esta
-decisión permanece suspendido hasta una restauración explícita.
+El 2026-10-09 se retiraron los workflows por decisión del mantenedor. Posteriormente
+se retiraron el publicador y el registro del canal central descrito en esta decisión.
 
 ## Context
 

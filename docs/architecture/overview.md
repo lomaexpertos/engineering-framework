@@ -45,5 +45,4 @@ los reportes y bitácoras no se convierten en autoridad del sistema.
 - [Continuidad](work-lifecycle.md): memoria por persona y rama.
 - [Instalación](../../INSTALL.md): entrada operativa para adoptar o actualizar.
 
-Los workflows de GitHub Actions y la publicación central permanecen suspendidos.
-El registro de proyectos y sus helpers conservados no activan publicación automática.
+Los workflows de GitHub Actions del harness permanecen retirados.

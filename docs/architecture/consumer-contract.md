@@ -72,7 +72,7 @@ El salto MAJOR requiere aceptación explícita. Su migración administrada no im
 mover documentación propia, specs ni revisiones históricas. Si ya existe `docs/`, se
 reconcilia en una tarea separada sin crear una segunda autoridad paralela.
 
-La documentación del productor, configuración de publicación central y registro de
-proyectos no se copian al consumidor. La metodología sí se distribuye con su runtime,
+La documentación del productor no se copia al consumidor. La metodología se
+distribuye con su runtime,
 lo que permite seguir trabajando offline con Node.js 22 o 24, Bash y Git. Los checks del
 producto necesitan además sus imágenes Docker disponibles y GNU `timeout`.

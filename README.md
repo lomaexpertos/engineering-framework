@@ -47,6 +47,6 @@ nativo. Cada operación fija un SHA antes de validar/aplicar. La actualización 
 extensiones, documentación, memoria y cambios ajenos al contenido administrado.
 No crea commits, push, PR ni altera rama o índice del consumidor.
 
-Las actualizaciones se solicitan explícitamente. GitHub Actions y el canal central
-permanecen suspendidos; un push no publica ni actualiza consumidores.
+Las actualizaciones se solicitan explícitamente. Los workflows de GitHub Actions
+permanecen retirados.
 La disponibilidad pública de una revisión depende de su publicación por el mantenedor.

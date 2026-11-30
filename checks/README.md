@@ -44,8 +44,8 @@ de texto y patrones acotados de credenciales. ShellCheck y shfmt no son requisit
 del consumidor. El scope security añade Gitleaks nativo conforme a su guía; el
 análisis semántico del código del producto sigue usando sus runners por lenguaje.
 
-Actions y publicación central permanecen suspendidos. La existencia del check local
-no configura CI ni branch protection automáticamente.
+Los workflows de GitHub Actions del harness permanecen retirados. La existencia
+del check local no configura CI ni branch protection automáticamente.
 
 ## Material operativo requerido
 

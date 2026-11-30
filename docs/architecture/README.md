@@ -7,4 +7,3 @@
 - Investigar, documentar y mantener módulos vigentes: [domain-knowledge.md](domain-knowledge.md).
 - Comprobar secretos y contratos de infraestructura: [assurance.md](assurance.md).
 - Procedimiento de adopción: [INSTALL.md](../../INSTALL.md).
-- Registro conservado del canal suspendido: [project-registry.md](project-registry.md).

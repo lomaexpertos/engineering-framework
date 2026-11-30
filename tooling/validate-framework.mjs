@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { parseProjects } from "./resolve-projects.mjs";
 import { checkOperationalGuides } from "./harness-guide-check.mjs";
 import { markdownLinks, temporaryWorkPath } from "./harness-markdown.mjs";
 import {isInitialDraft} from './release-state.mjs';
@@ -125,14 +124,10 @@ runCheck("Required structure", () => {
     "docs/governance/decisions/0011-assisted-installation.md",
     "policies/ai-assisted-development/project-artifact-layout.md",
     "policies/README.md",
-    "projects.yml",
     "skills/README.md",
     "tooling/validate-framework.mjs",
-    "tooling/publish-projects.sh",
-    "tooling/resolve-projects.mjs",
     "tooling/sync-consumer.mjs",
     "tooling/test-distribution.mjs",
-    "tooling/test-publication.mjs",
     "tooling/harness-check.mjs",
   ];
 
@@ -177,10 +172,6 @@ runCheck("Semantic version", () => {
   if (!/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(version)) {
     addFailure("Semantic version", `VERSION no contiene SemVer X.Y.Z: ${version}`);
   }
-});
-
-runCheck("Project registry", () => {
-  parseProjects(fs.readFileSync("projects.yml", "utf8"));
 });
 
 runCheck("Skill contracts", () => {

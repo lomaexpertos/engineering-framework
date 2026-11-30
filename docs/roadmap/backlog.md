@@ -12,4 +12,4 @@
 
 Las decisiones y límites de evolución se detallan en
 [pendientes de gobernanza](../governance/pending-decisions.md).
-La publicación central y los schedulers requieren una iniciativa autorizada propia.
+Los schedulers requieren una iniciativa autorizada propia.

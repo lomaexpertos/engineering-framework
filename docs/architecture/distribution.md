@@ -7,9 +7,8 @@ de `lomaexpertos/engineering-framework`, resuelve la referencia a SHA y ejecuta 
 misma fuente que valida. `main` es la referencia predeterminada; una versión o SHA
 pueden seleccionarse explícitamente. El trabajo cotidiano no consulta la fuente remota.
 
-La actualización se inicia mediante `bash .harness/update.sh`; la instalación inicial
-se describe en [INSTALL.md](../../INSTALL.md). El canal central sigue suspendido:
-no hay publicación por push/Actions ni dispatch habilitado por esta arquitectura.
+La actualización se inicia mediante `bash .harness/update.sh`. La instalación inicial
+se describe en [INSTALL.md](../../INSTALL.md).
 
 ## Obtención y aplicación
 
@@ -77,6 +76,3 @@ La migración de metadata heredada reemplaza contenido administrado antiguo por 
 retira su metadata anterior solo dentro de esa operación revisable. Documentación y
 expedientes heredados permanecen intactos hasta reconciliación autorizada aparte.
 Las skills locales se preservan y una colisión se resuelve antes de escribir.
-
-La publicación central conservada no está certificada para la nueva distribución ni
-constituye una alternativa operativa mientras permanezca suspendida.

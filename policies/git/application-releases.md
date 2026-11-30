@@ -4,7 +4,7 @@
 
 Aplica a aplicaciones de producto del
 [modelo monorepo](../development/monorepo.md). No sustituye el versionado del
-productor del harness, su `VERSION`, sus snapshots ni el canal central suspendido.
+productor del harness, su `VERSION` ni sus snapshots.
 Repositorios heredados conservan su contrato vigente hasta una adopción autorizada.
 
 ## Identidad y versión

@@ -50,6 +50,5 @@ físicas calculadas antes de escribir. El cambio requiere versión MAJOR.
 - La comprobación automática no demuestra por sí sola consolidación semántica.
 - Las diferencias de cliente se resuelven en adaptadores y pruebas; no se afirma
   certificación por tener archivos con los nombres esperados.
-- Publicación central y GitHub Actions permanecen suspendidos; no se restauran por
-  habilitar el actualizador local.
+- En esta iteración, la publicación central y GitHub Actions seguían suspendidos.
 - No se cambia el repositorio público de origen ni se requiere un servicio de memoria.
