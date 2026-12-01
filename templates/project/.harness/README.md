@@ -1,15 +1,18 @@
 # Harness instalado
 
-- Reglas compartidas: [core/policies/README.md](core/policies/README.md).
-- Producto nuevo o apps/releases de monorepo:
-  [política de monorepo](core/policies/development/monorepo.md).
-- Secretos y contratos de deployment: [controles de assurance](core/checks/assurance/README.md).
-- Reglas propias: `project/README.md`, cuando existan.
-- Conocimiento del proyecto: `docs/README.md` desde la raíz del repositorio.
-- Material temporal y continuidad:
-  [memoria por persona y rama](core/policies/ai-assisted-development/memory-and-continuity.md).
+| Ruta | Cuándo usarla |
+| --- | --- |
+| `.harness/core/` | Núcleo administrado. Consulta las [políticas](core/policies/README.md) del cambio actual. |
+| `.harness/project/` | Reglas y configuración propias. Empieza por su `README.md`, si existe. |
+| `.harness_work/temporal/<persona>/<rama-normalizada>/` | Guarda avances en [Git](core/policies/ai-assisted-development/memory-and-continuity.md). Para retomar, lee el `resume.md` de esa carpeta si existe. |
+| `.harness_work/runtime/` | Locks y journals locales. Consulta esta ruta al recuperar una actualización. |
+| `docs/` | Conocimiento duradero. Empieza por `docs/README.md`. |
+| `.agents/skills/` y `.claude/skills/` | Copias opcionales de las skills propias del proyecto. |
 
-`core/`, este router y los wrappers son administrados. `project/` pertenece al proyecto.
+Consulta también [monorepo](core/policies/development/monorepo.md) o
+[secretos y deployment](core/checks/assurance/README.md) según la tarea.
+Este README y los wrappers son administrados.
+
 Los comandos se invocan con Bash desde cualquier directorio y usan Node.js 22 o 24
 nativo y Git, sin dependencias npm. `environment.sh` centraliza el preflight: los
 faltantes se diagnostican sin instalar herramientas ni mutar el consumidor.
