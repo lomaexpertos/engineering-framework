@@ -13,6 +13,9 @@
 6. Un cambio **MUST** seguir el paradigma dominante del proyecto y **MUST NOT**
    convertir un sistema legacy a DDD, otra arquitectura o un framework distinto fuera
    del alcance aprobado.
-7. Interfaces, implementaciones abstractas, factories y repositorios **SHOULD**
-   usarse cuando protejan una frontera, respondan a variación real o formen parte
-   de la arquitectura vigente.
+7. Cuando el lenguaje y el paradigma del proyecto lo permitan, **SHOULD**
+   aplicarse buenas prácticas de programación orientada a objetos. Considerar
+   interfaces, implementaciones abstractas, factories, abstract factories,
+   adaptadores y repositorios cuando una frontera, variación real o la
+   arquitectura vigente justifique la abstracción. Para una decisión simple,
+   usar un `if` o `switch` si resuelve el caso.
