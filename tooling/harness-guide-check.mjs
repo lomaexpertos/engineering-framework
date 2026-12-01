@@ -114,7 +114,7 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
     ['policies/infrastructure/README.md',['runtime-logging.md']],
     ['policies/development/logging.md',['../infrastructure/runtime-logging.md']],
     ['policies/infrastructure/deployment/README.md',['doctor.md','automation.md','strategies.md','traffic-management.md']],
-    ['policies/infrastructure/deployment/automation.md',['doctor.md']],
+    ['policies/infrastructure/deployment/automation.md',['doctor.md','strategies.md']],
     ['policies/infrastructure/environments/production.md',['../deployment/doctor.md']],
     ['policies/infrastructure/README.md',['runtime-state.md']],
     ['policies/infrastructure/environments/production.md',['../runtime-state.md']],

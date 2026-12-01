@@ -9,19 +9,43 @@ plataformas cuyo deployment no pertenezca al repositorio. Otros runtimes de serv
 deben conservar requisitos de seguridad equivalentes, pero no están obligados a copiar
 una interfaz incompatible.
 
-## Canonical entrypoint
+## Checkout y preparación en el servidor
 
-El entrypoint productivo **MUST** vivir en:
+El código y la configuración versionada **MUST** actualizarse con
+`git pull --ff-only` en el checkout del servidor que va a ejecutar la aplicación.
+El README de producción identifica la rama, el checkout, la unidad y los pasos
+de operación.
+
+El proyecto mantiene dos scripts versionados:
 
 ```text
+infra/deploy/production/scripts/init.sh
 infra/deploy/production/scripts/deploy.sh
 ```
 
-Su interfaz pública **MUST** ser:
+Después del pull, ejecutar `init.sh` como `appmanager` para preparar o actualizar
+`/home/appmanager/<project>-runtime`. El inicializador comprueba primero la ruta
+canónica y prepara `RUNTIME_DIR/scripts/` con los scripts operativos, sus módulos
+y la revisión de origen. Repetirlo conserva el estado, los locks y los secretos.
+Si una actualización de scripts puede cruzarse con una operación de la unidad,
+usa el mismo lock y conserva una versión operativa completa hasta poder publicar
+el conjunto nuevo. Preparar los scripts y activar un release son operaciones
+separadas.
+
+Las operaciones se invocan desde el runtime. La interfaz de
+`RUNTIME_DIR/scripts/deploy.sh` **MUST** ser:
 
 ```text
-deploy.sh <precheck|install|release|status|diagnose|rollback> <unidad> [versión]
+deploy.sh <precheck|install|release|restart|status|diagnose|rollback> <unidad> [versión]
 ```
+
+`install` instala la unidad. `release` activa la versión indicada, incluida su
+imagen cuando el servicio se entrega como imagen. `restart` reinicia la versión
+activa de la unidad. Para un backend blue/green con requisito de continuidad,
+mantener un slot sano atendiendo tráfico durante el reinicio. `rollback` usa
+la versión o slot anterior. Aplicar la
+[estrategia declarada](strategies.md) y conservar el estado activo hasta validar
+la operación.
 
 Los módulos compartidos **MUST** vivir bajo `scripts/lib/`. Los helpers privilegiados
 **MAY** vivir bajo `scripts/privileged/` únicamente cuando su alcance sea cerrado y
@@ -36,20 +60,21 @@ Un entrypoint productivo **MUST**:
 3. ofrecer prechecks y un modo de diagnóstico sin cambios;
 4. impedir ejecuciones concurrentes incompatibles sobre la misma unidad;
 5. modificar únicamente la unidad solicitada;
-6. respetar slots, profiles y ciclos independientes declarados;
+6. respetar los slots y los ciclos independientes declarados;
 7. validar salud y exposición después del cambio;
 8. persistir estado únicamente después de la validación;
 9. terminar con estado y código de salida inequívocos; y
 10. documentar recuperación y rollback.
 
-`precheck` **MUST** reutilizar el [doctor de preparación](doctor.md); todo camino de
-arranque **MUST** respetar su gate, códigos y diagnóstico completo. Preparación del
+`init.sh` deja disponible el [doctor de preparación](doctor.md) en
+`RUNTIME_DIR/scripts/doctor.sh`. `precheck` **MUST** reutilizar ese doctor y
+todo camino de arranque **MUST** respetar su resultado. Preparación del
 host y comprobaciones de salud posteriores conservan responsabilidades distintas.
 
 ## Safety
 
-- La automatización **MUST NOT** ejecutar una operación global cuando incluya slots
-  inactivos, profiles excluyentes o unidades con ciclos independientes.
+- La automatización **MUST NOT** ejecutar una operación global que afecte slots
+  inactivos o unidades con ciclos independientes.
 - Cambios de configuración, secretos, estado y deployment que no puedan coexistir
   **MUST** compartir el mismo lock.
 - Scripts privilegiados **MUST** tener alcance cerrado y estar separados de entrypoints

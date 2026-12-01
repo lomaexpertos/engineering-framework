@@ -55,7 +55,8 @@ El identificador **MUST NOT** contener separadores, traversal ni expansiones de 
 3. Locks, estado, slots, temporales operativos y secretos materializados del
    proyecto **MUST** quedar dentro de esa raíz. Subdirectorios por unidad, servicio
    o función se crean solo si son necesarios, con propósito y consumidores
-   documentados. No crear otra raíz por aplicación o sufijo `production`.
+   documentados. La [preparación productiva](deployment/automation.md) instala
+   los scripts operativos en `RUNTIME_DIR/scripts/`.
 4. Scripts, manifiestos, jobs y runbooks **MUST** consumir la misma declaración. Una
    variable de entorno, flag CLI o archivo local **MUST NOT** autorizar un override:
    un valor distinto **MUST** provocar error antes de cualquier escritura.
