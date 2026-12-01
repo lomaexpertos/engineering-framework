@@ -28,8 +28,7 @@ ni reportes necesarios para entender el sistema. Los ejemplos de destinos están
 código: solo convertirlos en enlaces cuando el archivo de destino exista.
 
 Para investigar un módulo del sistema vigente, usar
-[`spec-documentar`](../../skills/spec-documentar/SKILL.md) y su referencia de
-investigación de dominio. La plantilla de dominio sostiene una visión general
+la [política de conocimiento vigente](../../policies/ai-assisted-development/domain-documentation.md). La plantilla de dominio sostiene una visión general
 moderadamente detallada. Separar datos, flujos o dependencias solo por consulta
 independiente, con routing desde el README del dominio; no generar ese árbol de
 antemano. Estas fuentes describen AS-IS y se actualizan de forma incremental.

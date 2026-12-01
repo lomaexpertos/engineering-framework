@@ -1,9 +1,8 @@
 # Harness instalado
 
 - Reglas compartidas: [core/policies/README.md](core/policies/README.md).
-- Skills: [core/skills/README.md](core/skills/README.md).
 - Producto nuevo o apps/releases de monorepo:
-  [adopción](core/skills/configure-monorepo/SKILL.md).
+  [política de monorepo](core/policies/development/monorepo.md).
 - Secretos y contratos de deployment: [controles de assurance](core/checks/assurance/README.md).
 - Reglas propias: `project/README.md`, cuando existan.
 - Conocimiento del proyecto: `docs/README.md` desde la raíz del repositorio.
@@ -24,7 +23,7 @@ Las pruebas y el runtime de la aplicación pertenecen al proyecto.
 
 ## Operación
 
-- Configurar checks y extensiones: [operación](core/checks/repository-compliance/operations.md).
+- Ejecutar los checks y añadir skills locales: [operación](core/checks/repository-compliance/operations.md).
 - Crear documentación y memoria cuando no existan: [plantillas opcionales](core/templates/context/README.md).
 
 La sintaxis está disponible con `bash .harness/check.sh --help` y

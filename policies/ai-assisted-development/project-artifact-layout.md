@@ -9,11 +9,11 @@ Separar metodología distribuida, conocimiento duradero y trabajo descartable.
 | Ruta del consumidor | Autoridad |
 | --- | --- |
 | `.harness/core/` y wrappers administrados | Salida generada; actualizar desde la fuente, no editar localmente. |
-| `.harness/project/` | Policies, skills, configuración y checks propios del proyecto. |
+| `.harness/project/` | Policies y skills locales, y configuración de controles de secretos e infraestructura. |
 | `docs/` | Conocimiento y planificación de alto nivel del proyecto. |
 | `.harness_work/temporal/<persona>/<rama-normalizada>/` | Memoria y material temporal versionados por el proyecto. |
 | `.harness_work/runtime/` | Locks y journals locales de actualización, ignorados en Git. |
-| `.agents/skills/`, `.claude/skills/` administradas | Adaptaciones generadas desde la misma release. |
+| `.agents/skills/`, `.claude/skills/` administradas | Copias opcionales de las skills propias del proyecto. |
 
 ## Requirements
 
@@ -36,7 +36,7 @@ Separar metodología distribuida, conocimiento duradero y trabajo descartable.
 7. No se deben crear carpetas o documentos vacíos para capacidades no utilizadas.
 8. Migrar contenido heredado es una operación autorizada separada del update.
    **MUST NOT** producir dos fuentes canónicas ni borrar el contexto heredado por edad.
-9. El productor **MAY** mantener fuentes visibles en `policies/`, `skills/`, `checks/`
+9. El productor **MAY** mantener fuentes visibles en `policies/`, `checks/`
     y `tooling/`, con conocimiento propio en `docs/`; no debe vendorizarse a sí mismo.
 
 Las rutas SQL e infraestructura siguen en sus Policies especializadas.

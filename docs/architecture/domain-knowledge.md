@@ -1,8 +1,7 @@
 # Conocimiento de módulos y dominios
 
 El harness permite investigar el sistema que ya existe y conservar una explicación
-útil para futuras preguntas y cambios. `spec-documentar` cubre esta capacidad sin
-necesitar una spec previa. Su resultado describe el AS-IS del sistema.
+útil para futuras preguntas y cambios. Su resultado describe el AS-IS del sistema.
 
 ## Entrada y resultado
 
@@ -36,8 +35,6 @@ La metodología distribuida contiene:
 
 - La [Policy de conocimiento vigente](../../policies/ai-assisted-development/domain-documentation.md),
   instalada bajo `.harness/core/policies/ai-assisted-development/`.
-- La [Skill spec-documentar](../../skills/spec-documentar/SKILL.md) y su guía de
-  investigación, distribuidas con las Skills corporativas para los clientes.
 - La [plantilla de dominio](../../templates/context/docs/domain.md), como punto de
   partida adaptable a las convenciones del proyecto.
 

@@ -11,13 +11,13 @@ resuelven desde la caché del usuario sin PATH manual.
 
 | Operación | Fuente |
 | --- | --- |
-| Validar estructura, enlaces, políticas y discovery de la fuente | [validate-framework.mjs](validate-framework.mjs) |
+| Validar estructura, enlaces y políticas de la fuente | [validate-framework.mjs](validate-framework.mjs) |
 | Ejecutar la suite nativa, con lint opcional | [run-validation.sh](run-validation.sh) |
 | Sintaxis JS/Bash, ShellCheck, shfmt y patrones de credenciales | [lint-source.mjs](lint-source.mjs) |
 | Planear/aplicar distribución administrada | [sync-consumer.mjs](sync-consumer.mjs) |
 | Recuperar cambios propios de update interrumpido | [distribution-transaction.mjs](distribution-transaction.mjs) |
-| Seleccionar discovery y adaptar skills locales | [harness-profiles.mjs](harness-profiles.mjs) |
-| Comprobar instalación, contexto, docs y trabajo | [harness-check.mjs](harness-check.mjs) |
+| Publicar skills propias del consumidor | [harness-skills.mjs](harness-skills.mjs) |
+| Comprobar instalación, contexto, documentación y skills locales | [harness-check.mjs](harness-check.mjs) |
 | Validar secretos y contratos de deployment | [harness-assurance.mjs](harness-assurance.mjs) y [guía instalada](../checks/assurance/README.md) |
 | Instalar explícitamente herramientas con checksums fijados | [harness-tool-install.mjs](harness-tool-install.mjs) |
 | Preparar el equipo o diagnosticar requisitos sin instalar | [guía de setup](../checks/assurance/README.md#herramientas-transversales) |
@@ -41,17 +41,12 @@ colisiones y ownership. AGENTS completo debe caber en 100 líneas antes de escri
 Los journals y locks viven bajo runtime local. No se rompen locks desconocidos, se
 hace reset ni se migra documentación propia como efecto de actualizar el núcleo.
 
-## Perfiles y extensiones
+## Skills propias del proyecto
 
-Sin `profiles` en config se conserva todo el discovery corporativo. Una lista explícita
-incluye siempre core y los dominios elegidos: database, frontend, infrastructure o
-security. El núcleo conserva todas sus fuentes; los perfiles seleccionan adaptadores,
-no eliminan reglas de seguridad o documentación aplicables.
-
-Las skills de `.harness/project/skills/<nombre>/` generan adaptadores `project-<nombre>`
-para ambos clientes. La fuente se conserva, referencias incluidas; cambios y retiros
-se integran en el plan administrado. Colisiones o presupuesto de discovery excedido
-se resuelven antes de escribir. No sobrescribir skills locales ajenas al inventario.
+Las skills de `.harness/project/skills/<nombre>/` generan copias `project-<nombre>`
+para Codex y Claude cuando el consumidor aporta la fuente. La actualización protege
+archivos propios ajenos al inventario y verifica hashes antes de retirar copias
+administradas de instalaciones anteriores.
 
 ## Validación local reproducible
 

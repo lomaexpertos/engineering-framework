@@ -24,10 +24,14 @@ try {
   call('update',['--ref','main','--ref','other'],2);
   call('update',['--check','--check'],2);
   assert.equal(snapshot(),initial,'Invalid CLI usage must not create project state');
-  const source=fs.readFileSync(path.join(root,'.harness/core/checks/repository-compliance/operations.md'),'utf8');
-  const configuration=JSON.parse(source.match(/```json\n([\s\S]*?)\n```/)[1]);
-  fs.mkdirSync(path.join(root,'.harness/project'),{recursive:true});fs.writeFileSync(path.join(root,'.harness/project/config.json'),JSON.stringify(configuration));
-  assert.equal(JSON.parse(call('check',['--scope','extensions','--json'])).ok,true);
+  const local=path.join(root,'.harness/project/skills/guide');
+  fs.mkdirSync(local,{recursive:true});
+  fs.writeFileSync(path.join(local,'SKILL.md'),'---\nname: guide\ndescription: Local project guide\n---\n# Guide\n');
+  const extensions=JSON.parse(call('check',['--scope','extensions','--json']));
+  assert.equal(extensions.ok,true);
+  assert.equal(extensions.results.find(result=>result.id==='local-skills')?.status,'passed');
+  fs.writeFileSync(path.join(local,'SKILL.md'),'# Missing metadata\n');
+  call('check',['--scope','extensions','--json'],2);
   call('check',['--scope','quality'],2);
-  console.log('Harness usage passed: installed help without mutation, scope and option validation, documented profile configuration.');
+  console.log('Harness usage passed: installed help without mutation, scope and option validation, local skill sources.');
 } finally {fs.rmSync(temporary,{recursive:true,force:true});}

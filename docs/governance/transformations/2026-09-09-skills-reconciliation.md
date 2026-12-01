@@ -3,7 +3,7 @@
 Registro histórico de la reconciliación 1.x; sus rutas y cantidades describen esa
 versión. El layout vigente está en el
 [contrato consumidor](../../architecture/consumer-contract.md) y las guías vigentes
-están en el [catálogo de skills](../../../skills/README.md).
+están en el catálogo de skills (catálogo histórico).
 
 ## Source and authority
 

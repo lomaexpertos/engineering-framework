@@ -1,15 +1,15 @@
 # Arquitectura del harness
 
-El harness distribuye políticas, skills y herramientas de verificación. Sus
+El harness distribuye políticas y herramientas de verificación. Sus
 routers dan acceso al conocimiento del proyecto y al material de trabajo.
 
 ## Componentes y límites
 
 | Componente | Responsabilidad |
 | --- | --- |
-| Fuente visible | `policies/`, `skills/`, `checks/`, `schemas/`, `templates/` y `tooling/` son fuentes editables del productor. |
+| Fuente visible | `policies/`, `checks/`, `schemas/`, `templates/` y `tooling/` son fuentes editables del productor. |
 | Distribución | Un snapshot identificado por versión y SHA produce contenido administrado para consumidores. |
-| Adaptadores | Una fuente común de skills produce copias para Codex y Claude; no se mantienen variantes manuales. |
+| Instrucciones | Codex usa `AGENTS.md` y Claude lo importa desde `CLAUDE.md`. |
 | Conocimiento | `docs/` conserva explicaciones, decisiones e invariantes; no se actualiza desde otro repositorio. |
 | Continuidad | El material temporal se versiona en una carpeta por persona y rama. |
 | Ejecución | Wrappers Bash ejecutan el harness con Node.js 22 o 24 nativo. |
@@ -30,7 +30,7 @@ fuentes concretas; los ejemplos y referencias extensas se cargan solo por necesi
 
 Las preguntas de negocio, otros sistemas o deber ser se responden en conversación.
 Investigar un módulo del repositorio actual
-consolida su AS-IS con `spec-documentar`, salvo límites expresos de escritura.
+consolida su AS-IS en la documentación del proyecto, según el alcance de escritura.
 El [contrato de conocimiento de dominios](domain-knowledge.md) explica su ubicación,
 cobertura y mantenimiento incremental.
 

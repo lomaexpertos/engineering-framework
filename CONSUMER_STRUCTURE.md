@@ -17,7 +17,6 @@ proyecto/
 │   ├── environment.sh                 # Preflight compartido de herramientas nativas
 │   ├── core/                         # No editar como fuente
 │   │   ├── policies/
-│   │   ├── skills/
 │   │   ├── checks/
 │   │   ├── schemas/
 │   │   ├── templates/
@@ -25,10 +24,9 @@ proyecto/
 │   │   └── manifest.json
 │   └── project/                      # Local; creado según necesidad
 │       ├── README.md
-│       ├── config.json
+│       ├── assurance.json            # Opcional, controles de secretos e infraestructura
 │       ├── policies/
-│       ├── skills/
-│       └── checks/
+│       └── skills/
 ├── docs/                             # Local; no lo administra el updater
 │   ├── README.md
 │   ├── product/
@@ -41,8 +39,8 @@ proyecto/
 │   ├── runtime/                       # Locks/journals; ignorar en Git
 │   └── temporal/<persona>/<rama-normalizada>/  # Versionada
 │       └── resume.md                  # Opcional
-├── .agents/skills/<skill>/
-└── .claude/skills/<skill>/
+├── .agents/skills/<skill>/           # Opcional, skills propias
+└── .claude/skills/<skill>/           # Opcional, skills propias
 ```
 
 El árbol describe capacidades, no carpetas obligatorias. La instalación crea núcleo,
@@ -52,14 +50,14 @@ administrados; no incluye contenido privado del proyecto.
 
 Un producto nuevo comienza con `apps/<app-id>/` desde su primera aplicación; el
 [contrato monorepo](policies/development/monorepo.md) y
-[configure-monorepo](skills/configure-monorepo/SKILL.md) definen mapa de apps,
+[los ejemplos de estructura](policies/development/monorepo-layout.md) definen mapa de apps,
 releases independientes y CI. Bibliotecas/herramientas no necesitan apps ficticias.
 La instalación distribuye la metodología; no crea aplicaciones, reestructura un
 legado ni habilita publicación o previews como efecto lateral.
 
 `docs/README.md` dirige a fuentes de producto, sistema y dominios con la profundidad
 que necesite el proyecto. Investigar un módulo mantiene su AS-IS, mapas e inventarios;
-la metodología está instalada con `spec-documentar` y la Policy
+la metodología está instalada en la política
 `ai-assisted-development/domain-documentation.md`. No se necesita el checkout
 productor para usarla ni se crean carpetas vacías para completar el árbol.
 

@@ -14,7 +14,6 @@ project/
 │   ├── environment.sh            # Preflight nativo compartido
 │   ├── core/                    # Contenido administrado
 │   │   ├── policies/
-│   │   ├── skills/
 │   │   ├── checks/
 │   │   ├── schemas/
 │   │   ├── templates/
@@ -34,7 +33,7 @@ Las reglas normativas están en
 ## Límites de escritura
 
 El sincronizador administra `.harness/core/`, wrappers, router del harness y copias
-corporativas de skills. `AGENTS.md` preserva texto propio fuera de marcadores; su
+de skills propias cuando existan. `AGENTS.md` preserva texto propio fuera de marcadores; su
 resultado completo debe caber en 100 líneas antes de la primera escritura. Un archivo
 excesivo requiere recableado explícito, nunca truncado automático.
 

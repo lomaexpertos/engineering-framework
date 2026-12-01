@@ -52,10 +52,10 @@ actualizar el harness **MUST NOT** mover código ni activar CI o publicación.
 
 ## Adopción y controles
 
-Usar [configure-monorepo](../../skills/configure-monorepo/SKILL.md) al inicializar
-producto, agregar apps o adoptar el modelo. Un legado documenta diferencias y migra
-solo el alcance autorizado. Excepciones normativas siguen
-[precedence.md](../precedence.md).
+Al inicializar producto, agregar apps o adoptar el modelo, consultar los
+[ejemplos de estructura](monorepo-layout.md) y la
+[política de releases](../git/application-releases.md). Un legado documenta sus
+diferencias y migra el alcance autorizado.
 
 Los checks de contexto/documentación comprueban disponibilidad y routing de estas
 guías; no certifican la arquitectura ni el CI de cada producto. Esos controles

@@ -1,49 +1,24 @@
-# Agent instructions
-
-Este archivo dirige al conocimiento aplicable; no reemplaza Policies ni documentación.
+# Instrucciones del proyecto
 
 <!-- engineering-framework:start -->
 ## Harness de ingeniería
 
-- Producto nuevo o nueva app: `apps/<app-id>/` y releases independientes; consulta
-  `.harness/core/policies/development/monorepo.md` y
-  `.harness/core/skills/configure-monorepo/SKILL.md`.
-  Un legado conserva su layout hasta una adopción autorizada.
-- Preguntas de negocio, otros sistemas o deber ser: conversación normal.
-  Para analizar y documentar un módulo del repositorio actual,
-  usa `.harness/core/skills/spec-documentar/SKILL.md`; respeta «solo analiza» o
-  «sin archivos». Intención y alcance:
+- Reglas del equipo: `.harness/core/policies/README.md`. Sigue el tema del cambio.
+- Esquema, identificadores, nombres y SQL: `.harness/core/policies/database/README.md`.
+- Layout, runtime, doctor y deployment productivo:
+  `.harness/core/policies/infrastructure/README.md`.
+- SOPS/age y variables secretas: `.harness/core/policies/security/README.md`.
+- Complejidad del código y nuevas aplicaciones: `.harness/core/policies/development/README.md`.
+- Investigar el módulo actual y documentar su AS-IS:
   `.harness/core/policies/ai-assisted-development/domain-documentation.md`.
-  Antes de cambiar comportamiento, contrasta las fuentes del área y el código vigente.
-- Reglas corporativas: `.harness/core/policies/README.md`.
-- SOPS/age, entrega de valores o nuevas variables secretas del backend:
-  `.harness/core/policies/security/sops-age.md`; seguir su routing y `manage-secrets`.
-- Para ejecutar código o pruebas de la aplicación, consulta el entorno del
-  proyecto y `.harness/core/policies/infrastructure/project-isolation.md`.
-- Desarrollo o corrección de operaciones críticas: aplicar desde el mismo cambio
-  `.harness/core/policies/development/logging.md` y validar su trazabilidad;
-  no esperar un incidente ni una petición separada de logs.
-- Skills corporativas para Codex: `.agents/skills/`.
-- Skills corporativas para Claude Code: `.claude/skills/`.
-- Layout de documentación, specs y revisiones del proyecto:
-  `.harness/core/policies/ai-assisted-development/project-artifact-layout.md`.
-- Cambios a `AGENTS.md`, READMEs, índices o routing documental: consulta
-  `.harness/core/policies/ai-assisted-development/context-management.md` y
-  usa `configure-agent-context`; para revisión read-only usa `audit-agent-context`.
-- Conocimiento duradero y roadmap: `docs/README.md`, si existe.
-- Para guardar material temporal o retomar trabajo, consulta
+  Respeta «solo analiza» o «sin archivos». Las preguntas conceptuales se responden
+  en conversación.
+- Conocimiento vigente: `docs/README.md` cuando exista.
+- Guardar material temporal o retomar trabajo:
   `.harness/core/policies/ai-assisted-development/memory-and-continuity.md`.
-- Extensiones propias: `.harness/project/README.md`, si existe.
-- No edites el núcleo generado. Ejecuta checks aplicables según
-  `.harness/core/checks/README.md`; conserva los checks requeridos del proyecto y CI.
+- Reglas propias: `.harness/project/README.md` cuando exista.
+- Para actualizar o validar la instalación, consulta `.harness/README.md`.
+  Edita las fuentes propias y conserva las comprobaciones requeridas del proyecto.
 
-## Precedencia
-
-1. Policies corporativas.
-2. Restricciones del proyecto que sean más estrictas.
-3. Arquitectura y convenciones existentes.
-4. Preferencias del agente.
-
-No debilites una Policy corporativa silenciosamente. Reporta conflictos y exige una
-excepción documentada antes de continuar con la decisión afectada.
+Ante conflictos, aplica `.harness/core/policies/precedence.md`.
 <!-- engineering-framework:end -->

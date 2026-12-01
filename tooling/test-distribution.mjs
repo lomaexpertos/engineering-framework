@@ -64,7 +64,7 @@ try {
   const publisher=path.join(root,'hypothetical-publisher');
   const producer=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
   fs.mkdirSync(publisher);
-  for(const directory of ['policies','skills','checks','schemas','templates','tooling'])fs.cpSync(path.join(producer,directory),path.join(publisher,directory),{recursive:true});
+  for(const directory of ['policies','checks','schemas','templates','tooling'])fs.cpSync(path.join(producer,directory),path.join(publisher,directory),{recursive:true});
   write(publisher,'VERSION','3.0.0\n');
   const {syncConsumer:syncMigration,planConsumer:planMigration}=await import(pathToFileURL(path.join(publisher,'tooling/sync-consumer.mjs')).href);
   const consumer = fixture('consumer');
@@ -89,10 +89,8 @@ try {
   assert.equal(manifest.schema_version, 2);
   assert.ok(Object.keys(manifest.files).length > 50);
   assert.ok(fs.existsSync(path.join(consumer, '.harness/update.sh')));
-  for (const name of manifest.managed_skills) {
-    assert.equal(read(consumer, `.agents/skills/${name}/SKILL.md`), read(consumer, `.claude/skills/${name}/SKILL.md`));
-    assert.equal(read(consumer, `.agents/skills/${name}/SKILL.md`), read(consumer, `.harness/core/skills/${name}/SKILL.md`));
-  }
+  assert.deepEqual(manifest.managed_skills, []);
+  assert.equal(read(consumer, '.agents/skills/local/SKILL.md'), '# Local skill\n');
   commit(consumer);
   const installed = snapshot(consumer);
   assert.equal(planConsumer(consumer).operation, 'unchanged');
@@ -125,7 +123,10 @@ try {
   for (const [name, configure, pattern] of [
     ['markers', d => write(d, 'AGENTS.md', '<!-- engineering-framework:start -->\n'), /marcadores/],
     ['long-agents', d => write(d, 'AGENTS.md', 'local instruction\n'.repeat(99)), /100 líneas/],
-    ['collision', d => write(d, '.agents/skills/add-observability/SKILL.md', 'local'), /colisiona/],
+    ['collision', d => {
+      write(d, '.harness/project/skills/guide/SKILL.md', '---\nname: guide\ndescription: Fixture\n---\n');
+      write(d, '.agents/skills/project-guide/SKILL.md', 'local');
+    }, /colisiona/],
     ['unknown', d => write(d, '.harness/core/custom.md', 'unknown'), /ownership/],
     ['wrapper-collision', d => write(d, '.harness/update.sh', 'project owned'), /ownership/],
     ['environment-collision', d => write(d, '.harness/environment.sh', 'project owned'), /ownership/],
@@ -173,29 +174,58 @@ try {
   assert.deepEqual(fs.readdirSync(external, { recursive: true }).sort(), externalBefore);
   assert.ok(fs.lstatSync(path.join(unownedLegacy, 'engineering/corporate')).isSymbolicLink());
   process.env.GITHUB_SHA = savedSource;
-  const profiled = fixture('profiled');
-  write(profiled, 'CLAUDE.md', '# Local Claude preferences\nKeep my conventions.\n');
-  write(profiled, '.harness/project/config.json', JSON.stringify({ schema_version: 1, profiles: ['frontend'] }));
-  write(profiled, '.harness/project/skills/reconcile/SKILL.md', '---\nname: reconcile\ndescription: Reconcile local domain state.\n---\n# Local procedure\n');
-  write(profiled, '.harness/project/skills/reconcile/references/contract.md', '# Own contract\n');
-  commit(profiled);
-  syncConsumer(profiled);
-  assert.match(read(profiled, 'CLAUDE.md'), /Keep my conventions/);
-  assert.equal((read(profiled, 'CLAUDE.md').match(/^@AGENTS\.md$/gm) || []).length, 1);
-  const profiledManifest = JSON.parse(read(profiled, manifestPath));
-  assert.ok(profiledManifest.managed_skills.includes('project-reconcile'));
-  assert.ok(profiledManifest.corporate_skills.includes('implement-ui-change'));
-  assert.ok(!profiledManifest.corporate_skills.includes('database-schema-change'));
-  assert.ok(fs.existsSync(path.join(profiled, '.harness/core/skills/database-schema-change/SKILL.md')));
-  assert.match(read(profiled, '.agents/skills/project-reconcile/SKILL.md'), /name: project-reconcile/);
-  assert.equal(read(profiled, '.agents/skills/project-reconcile/references/contract.md'), '# Own contract\n');
-  assert.match(read(profiled, '.harness/project/skills/reconcile/SKILL.md'), /name: reconcile/);
-  commit(profiled);
-  write(profiled, '.harness/project/config.json', JSON.stringify({ schema_version: 1, profiles: [] }));
-  syncConsumer(profiled);
-  assert.equal((read(profiled, 'CLAUDE.md').match(/^@AGENTS\.md$/gm) || []).length, 1);
-  assert.ok(!fs.existsSync(path.join(profiled, '.agents/skills/implement-ui-change/SKILL.md')));
-  assert.ok(fs.existsSync(path.join(profiled, '.agents/skills/project-reconcile/SKILL.md')));
+  const customized = fixture('local-skills');
+  write(customized, 'CLAUDE.md', '# Local Claude preferences\nKeep my conventions.\n');
+  write(customized, '.harness/project/skills/reconcile/SKILL.md', '---\nname: reconcile\ndescription: Reconcile local domain state.\n---\n# Local procedure\n');
+  write(customized, '.harness/project/skills/reconcile/references/contract.md', '# Own contract\n');
+  commit(customized);
+  syncConsumer(customized);
+  const legacyManifest = JSON.parse(read(customized, manifestPath));
+  assert.deepEqual(legacyManifest.managed_skills, ['project-reconcile']);
+  for (const platform of ['.agents', '.claude']) {
+    assert.match(read(customized, `${platform}/skills/project-reconcile/SKILL.md`), /name: project-reconcile/);
+    assert.equal(read(customized, `${platform}/skills/project-reconcile/references/contract.md`), '# Own contract\n');
+  }
+
+  // Predecessor inventories describe the files an update may safely remove.
+  const retiredName = 'database-schema-change';
+  const obsoleteConfig = '.harness/project/config.json';
+  const obsoleteFiles = ['.harness/core/schemas/project-config.schema.json',
+    '.harness/core/runtime/tooling/harness-profiles.mjs',
+    `.harness/core/skills/${retiredName}/SKILL.md`,
+    `.agents/skills/${retiredName}/SKILL.md`,
+    `.claude/skills/${retiredName}/SKILL.md`];
+  const legacyConfig = JSON.stringify({ schema_version: 1, profiles: ['core'] });
+  write(customized, obsoleteConfig, legacyConfig);
+  write(customized, '.claude/skills/personal/SKILL.md', '# Personal convention\n');
+  legacyManifest.profiles = ['core'];
+  legacyManifest.corporate_skills = [retiredName];
+  legacyManifest.local_skills = ['project-reconcile'];
+  legacyManifest.managed_skills = [retiredName, 'project-reconcile'];
+  for (const file of obsoleteFiles) {
+    const content = 'Legacy managed artifact\n';
+    write(customized, file, content);
+    legacyManifest.files[file] = createHash('sha256').update(content).digest('hex');
+  }
+  write(customized, manifestPath, JSON.stringify(legacyManifest));
+  commit(customized);
+  const legacyBefore = snapshot(customized);
+  const retirement = planConsumer(customized);
+  for (const file of obsoleteFiles) assert.ok(retirement.removed.includes(file));
+  assert.deepEqual(snapshot(customized), legacyBefore);
+  syncConsumer(customized);
+  const updated = JSON.parse(read(customized, manifestPath));
+  assert.deepEqual(updated.managed_skills, ['project-reconcile']);
+  for (const field of ['corporate_skills', 'local_skills', 'profiles']) assert.equal(Object.hasOwn(updated, field), false);
+  for (const platform of ['.agents', '.claude']) {
+    assert.ok(fs.existsSync(path.join(customized, `${platform}/skills/project-reconcile/SKILL.md`)));
+  }
+  for (const file of obsoleteFiles) assert.ok(!fs.existsSync(path.join(customized, file)));
+  assert.equal(read(customized, obsoleteConfig), legacyConfig);
+  assert.equal(read(customized, '.claude/skills/personal/SKILL.md'), '# Personal convention\n');
+  assert.match(read(customized, '.harness/project/skills/reconcile/SKILL.md'), /name: reconcile/);
+  assert.match(read(customized, 'CLAUDE.md'), /Keep my conventions/);
+  assert.equal((read(customized, 'CLAUDE.md').match(/^@AGENTS\.md$/gm) || []).length, 1);
   write(legacy, 'FRAMEWORK_VERSION', '1.2.0\n');
   write(legacy, 'engineering/corporate/metadata/installation.json', JSON.stringify({ schema_version: 1, framework_version: '1.2.0', source_repository: 'engineering-framework', source_commit: null, managed_skills: [] }));
   write(legacy, 'engineering/corporate/policies/README.md', '# Old generated policies\n');

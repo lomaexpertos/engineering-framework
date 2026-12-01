@@ -124,7 +124,6 @@ runCheck("Required structure", () => {
     "docs/governance/decisions/0011-assisted-installation.md",
     "policies/ai-assisted-development/project-artifact-layout.md",
     "policies/README.md",
-    "skills/README.md",
     "tooling/validate-framework.mjs",
     "tooling/sync-consumer.mjs",
     "tooling/test-distribution.mjs",
@@ -174,112 +173,10 @@ runCheck("Semantic version", () => {
   }
 });
 
-runCheck("Skill contracts", () => {
-  const skillDirectories = fs
-    .readdirSync("skills", { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort();
-
-  if (skillDirectories.length === 0) {
-    addFailure("Skill contracts", "no hay Skills publicadas");
-  }
-
-  const declaredNames = new Set();
-  const normalizedDescriptions = new Map();
-  const discoveryEntries = [];
-
-  for (const skillName of skillDirectories) {
-    const skillFile = path.join("skills", skillName, "SKILL.md");
-    if (!fs.existsSync(skillFile)) {
-      addFailure("Skill contracts", `${skillName} no contiene SKILL.md`);
-      continue;
-    }
-
-    const content = fs.readFileSync(skillFile, "utf8");
-    const frontMatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-    if (!frontMatter) {
-      addFailure("Skill contracts", `${skillFile} no contiene front matter válido`);
-      continue;
-    }
-
-    const declaredName = frontMatter[1].match(/^name:\s*["']?([^\n"']+)/m)?.[1]?.trim();
-    const description = frontMatter[1].match(/^description:\s*(.+)$/m)?.[1]?.trim();
-
-    if (declaredName !== skillName) {
-      addFailure(
-        "Skill contracts",
-        `${skillFile} declara name=${declaredName ?? "<missing>"}; se esperaba ${skillName}`,
-      );
-    }
-    if (!description || description === '""' || description === "''") {
-      addFailure("Skill contracts", `${skillFile} no tiene description`);
-    }
-
-    if (declaredName) {
-      if (declaredNames.has(declaredName)) {
-        addFailure("Skill contracts", `nombre declarado duplicado: ${declaredName}`);
-      }
-      declaredNames.add(declaredName);
-    }
-
-    if (description) {
-      const normalizedDescription = description
-        .replace(/^["']|["']$/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-      const previousSkill = normalizedDescriptions.get(normalizedDescription);
-      if (previousSkill) {
-        addFailure(
-          "Skill contracts",
-          `${skillName} y ${previousSkill} tienen descriptions equivalentes`,
-        );
-      }
-      normalizedDescriptions.set(normalizedDescription, skillName);
-      discoveryEntries.push(`${skillName}: ${normalizedDescription} (${skillFile})`);
-    }
-
-    const skillRoot = path.resolve("skills", skillName);
-    const reachable = markdownReachableFrom(skillFile, skillRoot);
-    const markdownFiles = files
-      .filter((file) => file.startsWith(`skills/${skillName}/`) && file.endsWith(".md"))
-      .map((file) => path.resolve(file));
-
-    for (const markdownFile of markdownFiles) {
-      if (!reachable.has(markdownFile)) {
-        addFailure("Skill contracts", `${markdownFile} no es alcanzable desde ${skillFile}`);
-      }
-    }
-  }
-
-  const catalog = fs.readFileSync("skills/README.md", "utf8");
-  const catalogSkills = [...catalog.matchAll(/\]\(([^/)]+)\/SKILL\.md\)/g)]
-    .map((match) => match[1])
-    .sort();
-
-  const missingFromCatalog = skillDirectories.filter((skill) => !catalogSkills.includes(skill));
-  const unknownInCatalog = catalogSkills.filter((skill) => !skillDirectories.includes(skill));
-
-  for (const skill of missingFromCatalog) {
-    addFailure("Skill contracts", `${skill} no aparece en skills/README.md`);
-  }
-  for (const skill of unknownInCatalog) {
-    addFailure("Skill contracts", `skills/README.md referencia una Skill inexistente: ${skill}`);
-  }
-
-  const discoveryBudget = discoveryEntries.join("\n").length;
-  if (discoveryBudget > 8000) {
-    addFailure(
-      "Skill contracts",
-      `catálogo de discovery usa ${discoveryBudget} caracteres; máximo 8000`,
-    );
-  }
-});
-
 runCheck("Canonical contracts", () => {
   const liveRoutingFiles = files.filter(
     (file) =>
-      (file.startsWith("skills/") || file.startsWith("templates/project/")) &&
+      (file === "AGENTS.md" || file.startsWith("policies/") || file.startsWith("templates/project/")) &&
       file.endsWith(".md"),
   );
   const retiredTerms = [
@@ -303,8 +200,8 @@ runCheck("Canonical contracts", () => {
     "policies/database/schema-conventions.md",
     "utf8",
   );
-  if (!schemaConventions.includes("UUIDv4") || schemaConventions.includes("Nano ID")) {
-    addFailure("Canonical contracts", "schema-conventions no usa UUIDv4 como fallback único");
+  if (!schemaConventions.includes("UUIDv7") || !schemaConventions.includes("UUIDv4") || schemaConventions.includes("Nano ID")) {
+    addFailure("Canonical contracts", "schema-conventions debe preferir UUIDv7 y usar UUIDv4 como alternativa");
   }
 
   const sqlLayout = fs.readFileSync("policies/database/sql-artifact-layout.md", "utf8");
@@ -315,9 +212,9 @@ runCheck("Canonical contracts", () => {
     addFailure("Canonical contracts", "sql-artifact-layout conserva el paquete SQL anterior");
   }
 
-  const documentationSkill = fs.readFileSync("skills/spec-documentar/SKILL.md", "utf8");
-  if (!documentationSkill.includes("docs/domains/<dominio>/README.md")) {
-    addFailure("Canonical contracts", "spec-documentar no declara documentación canónica por dominio");
+  const domainDocumentation = fs.readFileSync("policies/ai-assisted-development/domain-documentation.md", "utf8");
+  if (!domainDocumentation.includes("docs/domains/<dominio>/README.md")) {
+    addFailure("Canonical contracts", "la política de dominios no declara la entrada canónica");
   }
 });
 
@@ -367,7 +264,7 @@ runCheck("Source ownership", () => {
 });
 
 runCheck("Distributable file safety", () => {
-  const roots = ["policies", "skills", "templates/project"];
+  const roots = ["policies", "templates/project"];
   const pending = roots.map((root) => path.resolve(root));
 
   while (pending.length > 0) {

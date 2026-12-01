@@ -9,7 +9,7 @@ diagnostica requisitos faltantes antes de mutar el consumidor; no instala herram
 | context | AGENTS, memoria acotada, enlaces/anclas y discovery. |
 | documentation | Fuentes alcanzables e independencia del material temporal. |
 | installation | Manifest y hashes administrados. |
-| extensions | Configuración de perfiles y skills locales. |
+| extensions | Validación de las fuentes de skills locales. |
 | security | Gitleaks; archivos/índice y commits según modo y adopción. |
 | deployment | Contrato de manifests, IDs, estrategias y referencias a archivos. |
 | secrets | Allowlist dotenv, claves, placeholders, recipients y estado SOPS. |
@@ -22,5 +22,5 @@ proyecto y sus resultados se comprueban por separado.
 La observación visual y la corrección del conocimiento documentado requieren
 evidencia propia según las políticas aplicables.
 
-Para configurar perfiles y extender discovery, consultar
+Para añadir skills locales, ver
 [operación de checks y extensiones](operations.md).

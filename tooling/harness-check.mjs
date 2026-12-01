@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { validateManifest } from './harness-manifest.mjs';
-import { buildSkillAdapters, validateProjectConfiguration } from './harness-profiles.mjs';
+import { buildSkillAdapters } from './harness-skills.mjs';
 import { markdownLinks, markdownAnchors, temporaryWorkPath } from './harness-markdown.mjs';
 import { checkOperationalGuides } from './harness-guide-check.mjs';
 import { checkAssurance, assuranceScopes } from './harness-assurance.mjs';
@@ -102,16 +102,6 @@ export function checkRepository(root, { scope } = {}) {
   for (const file of markdown.filter(file => file.startsWith('docs/'))) {
     assert('documentation', 'reachable', reached.has(file), 'Alcanzable desde docs/README.md', file);
   }
-  for (const platform of ['.agents/skills', '.claude/skills']) {
-    const entries = all.filter(file => file.startsWith(`${platform}/`) && file.endsWith('/SKILL.md'));
-    const discovery = entries.map(file => {
-      const content = text(file);
-      const name = /^name:\s*(.+)$/m.exec(content)?.[1] || '';
-      const description = /^description:\s*(.+)$/m.exec(content)?.[1] || '';
-      return `${name}: ${description} (${file})`;
-    }).join('\n');
-    assert('context', 'discovery-budget', discovery.length <= 8000, `${platform}: ${discovery.length}/8000 caracteres`);
-  }
   const manifestPath = '.harness/core/manifest.json';
   if (scope && scope !== 'installation') { /* Other scopes do not parse installation metadata. */ }
   else if (!exists(manifestPath)) add('installation', 'manifest', 'failed', 'Falta manifest de instalación', manifestPath);
@@ -143,15 +133,11 @@ export function checkRepository(root, { scope } = {}) {
     }
   }
   if (!scope || scope === 'extensions') {
-    const configFile = '.harness/project/config.json';
-    const hasCore = exists('.harness/core/skills');
-    const hasConfig = exists(configFile);
-    if (hasCore) buildSkillAdapters(path.join(root, '.harness/core'), root);
-    else if (hasConfig) validateProjectConfiguration(JSON.parse(text(configFile)));
-    if (hasConfig || exists('.harness/project/skills')) {
-      add('extensions', 'configuration', 'passed', 'Configuración de skills comprobada');
+    if (exists('.harness/project/skills')) {
+      buildSkillAdapters(root);
+      add('extensions', 'local-skills', 'passed', 'Skills locales comprobadas');
     } else {
-      add('extensions', 'configuration', 'not_applicable', 'Sin configuración local');
+      add('extensions', 'local-skills', 'not_applicable', 'Sin skills locales');
     }
   }
   return { schema_version: 1, results, ok: results.every(result => !['failed','error'].includes(result.status)) };

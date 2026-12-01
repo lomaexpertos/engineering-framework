@@ -14,7 +14,7 @@ const git = (...args) => execFileSync('git', args, {cwd: root, stdio: 'pipe'});
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const core = '.harness/core';
 const memory = 'policies/ai-assisted-development/memory-and-continuity.md';
-const domain = 'spec-documentar/references/domain-investigation.md';
+const domain = 'policies/ai-assisted-development/domain-documentation.md';
 
 function files(directory) {
   return fs.readdirSync(directory, {withFileTypes: true}).flatMap(entry => {
@@ -36,27 +36,20 @@ function checkDiscovery() {
   const entrypoint = read('AGENTS.md');
   assert.ok(entrypoint.replace(/\n$/, '').split('\n').length <= 100);
   assert.match(read('CLAUDE.md'), /^@AGENTS\.md$/m);
-  for (const resource of ['policies/README.md', memory, 'skills/spec-documentar/SKILL.md']) {
+  for (const resource of ['policies/README.md', 'policies/database/README.md', 'policies/infrastructure/README.md', 'policies/security/README.md', 'policies/development/README.md', memory, domain]) {
     assert.ok(entrypoint.includes(`${core}/${resource}`), `Missing entrypoint: ${resource}`);
   }
   assert.ok(markdownLinks(read('.harness/README.md')).includes(`core/${memory}`));
-  for (const prefix of [`${core}/skills`, '.agents/skills', '.claude/skills']) {
-    assert.ok(markdownLinks(read(`${prefix}/spec-documentar/SKILL.md`)).includes('references/domain-investigation.md'));
+  for (const directory of [`${core}/skills`, '.agents/skills', '.claude/skills']) {
+    assert.equal(fs.existsSync(path.join(root, directory)), false);
   }
-  for (const directory of ['policies', 'skills', 'checks', 'schemas', 'templates']) {
+  for (const directory of ['policies', 'checks', 'schemas', 'templates']) {
     for (const original of files(path.join(source, directory))) {
       const relative = path.relative(source, original);
       assert.deepEqual(fs.readFileSync(path.join(root, core, relative)), fs.readFileSync(original), `Incomplete installed resource: ${relative}`);
     }
   }
-  for (const original of files(path.join(source, 'skills'))) {
-    const relative = path.relative(path.join(source, 'skills'), original);
-    if (!relative.includes(path.sep)) continue;
-    for (const prefix of ['.agents/skills', '.claude/skills']) {
-      assert.deepEqual(fs.readFileSync(path.join(root, prefix, relative)), fs.readFileSync(original), `Incomplete skill adapter: ${prefix}/${relative}`);
-    }
-  }
-  for (const prefix of [`${core}/policies`, `${core}/skills`, `${core}/checks`, '.agents/skills', '.claude/skills']) {
+  for (const prefix of [`${core}/policies`, `${core}/checks`]) {
     for (const absolute of files(path.join(root, prefix))) {
       if (absolute.endsWith('.md')) validateLinks(path.relative(root, absolute));
     }
@@ -72,15 +65,15 @@ try {
   syncConsumer(root);
   checkDiscovery();
 
-  const skill = path.join(root, '.agents/skills/spec-documentar/SKILL.md');
-  const original = fs.readFileSync(skill);
-  fs.writeFileSync(skill, original.toString().replace('(references/domain-investigation.md)', '(references/missing.md)'));
+  const router = path.join(root, '.harness/README.md');
+  const original = fs.readFileSync(router);
+  fs.writeFileSync(router, original.toString().replace(`(core/${memory})`, '(core/missing.md)'));
   assert.throws(checkDiscovery, {name: 'AssertionError'});
-  fs.writeFileSync(skill, original);
-  fs.unlinkSync(path.join(root, '.claude/skills', domain));
+  fs.writeFileSync(router, original);
+  fs.unlinkSync(path.join(root, core, domain));
   assert.throws(checkDiscovery, /ENOENT|resource|link/);
 
-  console.log('Installed discovery passed: routed memory, complete resources and adapters, link and missing-resource probes.');
+  console.log('Installed discovery passed: shared instructions, routed policies and memory, link and missing-resource probes.');
 } finally {
   for (const [key, value] of [['GITHUB_REPOSITORY', previous.repository], ['GITHUB_SHA', previous.sha]]) {
     if (value === undefined) delete process.env[key];

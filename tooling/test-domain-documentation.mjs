@@ -15,7 +15,6 @@ const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'harness-domain-docs-'));
 const root=path.join(temporary,'consumer');
 const previous={repository:process.env.GITHUB_REPOSITORY,sha:process.env.GITHUB_SHA};
 const environment={...process.env,HOME:path.join(temporary,'home'),XDG_CONFIG_HOME:path.join(temporary,'personal')};
-const guide='skills/spec-documentar/references/domain-investigation.md';
 const policy='policies/ai-assisted-development/domain-documentation.md';
 const template='templates/context/docs/domain.md';
 const read=relative=>fs.readFileSync(path.join(root,relative),'utf8');
@@ -55,39 +54,30 @@ try {
   command('git',['-c','user.name=Domain documentation fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','--quiet','-m','fixture']);
   syncConsumer(root);
 
-  for(const relative of [guide,policy,template])assert.deepEqual(fs.readFileSync(path.join(root,'.harness/core',relative)),fs.readFileSync(path.join(source,relative)),`Incomplete installed domain resource: ${relative}`);
-  for(const platform of ['.agents/skills','.claude/skills'])for(const relative of ['SKILL.md','references/domain-investigation.md'])assert.deepEqual(fs.readFileSync(path.join(root,platform,'spec-documentar',relative)),fs.readFileSync(path.join(source,'skills/spec-documentar',relative)),`Incomplete domain skill adapter: ${platform}/${relative}`);
-  route('.harness/core/skills/spec-documentar/SKILL.md','references/domain-investigation.md');
+  for(const relative of [policy,template])assert.deepEqual(fs.readFileSync(path.join(root,'.harness/core',relative)),fs.readFileSync(path.join(source,relative)),`Incomplete installed domain resource: ${relative}`);
   route('.harness/core/policies/ai-assisted-development/README.md','domain-documentation.md');
   route('.harness/core/templates/context/README.md','docs/domain.md');
   assert.deepEqual(checkOperationalGuides(source,{layout:'source'}).filter(row=>row.status==='failed'),[],'Source domain instructions must satisfy the normal guide contract');
   for(const scope of ['context','documentation'])assert.equal(check(scope).ok,true);
 
-  mutation('.harness/core/'+guide,()=>null,'guide-inventory');
   mutation('.harness/core/'+policy,()=>null,'guide-inventory');
   mutation('.harness/core/'+template,()=>null,'guide-inventory');
-  mutation('.harness/core/skills/spec-documentar/SKILL.md',text=>text.replace(/\[[^\]]*\]\(references\/domain-investigation\.md\)/,''),'guide-routing');
   mutation('.harness/core/policies/ai-assisted-development/README.md',text=>text.replace(/\[[^\]]*\]\(domain-documentation\.md\)/,''),'guide-routing');
-  mutation('AGENTS.md',text=>text.replaceAll('.harness/core/skills/spec-documentar/SKILL.md','.harness/core/skills/README.md'),'guide-entrypoint');
   mutation('AGENTS.md',text=>text.replaceAll('.harness/core/policies/ai-assisted-development/domain-documentation.md','.harness/core/policies/ai-assisted-development/README.md'),'guide-entrypoint');
-  mutation('.harness/core/'+guide,text=>text+'\n```json\n{"broken": }\n```\n','guide-json-example');
-  mutation('.harness/core/'+guide,text=>text+'\n[Missing investigation reference](missing-domain-guide.md)\n','guide-links');
-  mutation('.agents/skills/spec-documentar/references/domain-investigation.md',()=>null,'guide-adapters');
-  mutation('.claude/skills/spec-documentar/references/domain-investigation.md',()=>null,'guide-adapters');
+  mutation('.harness/core/'+policy,text=>text+'\n```json\n{"broken": }\n```\n','guide-json-example');
+  mutation('.harness/core/'+policy,text=>text+'\n[Missing investigation reference](missing-domain-guide.md)\n','guide-links');
 
-  // Domain examples are ordinary documented data.
-  // Keep all distributed copies equal so this probes the JSON rule itself.
-  const copies=['.harness/core/skills','.agents/skills','.claude/skills'].map(prefix=>path.join(root,prefix,'spec-documentar/references/domain-investigation.md'));
-  const originals=copies.map(file=>fs.readFileSync(file));
+  const installedPolicy=path.join(root,'.harness/core',policy);
+  const original=fs.readFileSync(installedPolicy);
   try {
-    copies.forEach((file,index)=>fs.writeFileSync(file,originals[index].toString()+'\n```json\n{"example":"domain documentation syntax fixture"}\n```\n'));
+    fs.appendFileSync(installedPolicy,'\n```json\n{"example":"domain documentation syntax fixture"}\n```\n');
     for(const scope of ['context','documentation'])assert.equal(check(scope).ok,true,'A valid domain example must not require an unrelated harness schema');
-  } finally {copies.forEach((file,index)=>fs.writeFileSync(file,originals[index]));}
+  } finally {fs.writeFileSync(installedPolicy,original);}
 
   assert.equal(fs.existsSync(path.join(root,'docs')),false,'Installation must not manufacture canonical domain knowledge');
   assert.equal(fs.existsSync(path.join(root,'.harness_work/temporal')),false,'Checks must not generate temporary notes');
   for(const scope of ['context','documentation'])assert.equal(check(scope).ok,true);
-  console.log('Domain documentation passed: consumer resources and adapters, guide routing, corruption probes and domain JSON syntax.');
+  console.log('Domain documentation passed: consumer policies, guide routing, corruption probes and domain JSON syntax.');
 } finally {
   if(previous.repository===undefined)delete process.env.GITHUB_REPOSITORY;else process.env.GITHUB_REPOSITORY=previous.repository;
   if(previous.sha===undefined)delete process.env.GITHUB_SHA;else process.env.GITHUB_SHA=previous.sha;

@@ -3,7 +3,8 @@
 ## Requirements
 
 1. Un cambio de UI **MUST** respetar el design system, componentes y convenciones
-   documentadas del proyecto.
+   documentadas del proyecto. Reutilizar o extender componentes existentes
+   que cubran el caso.
 2. Estados equivalentes **SHOULD** usar patrones equivalentes de carga, vacío, error,
    éxito, confirmación y permisos.
 3. Cambios visuales **MUST NOT** alterar flujos, navegación o contratos de datos sin
@@ -17,6 +18,3 @@
    modificación local ni omitir accesibilidad afectada.
 6. Una nueva convención visual o de interacción **MUST** documentarse en la fuente
    canónica del proyecto.
-
-Aplicar también
-[`../ai-assisted-development/reuse-before-create.md`](../ai-assisted-development/reuse-before-create.md).

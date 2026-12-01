@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { applyTransaction, recoverTransaction } from "./distribution-transaction.mjs";
-import { buildSkillAdapters } from "./harness-profiles.mjs";
+import { buildSkillAdapters } from "./harness-skills.mjs";
 import { validateManifest } from "./harness-manifest.mjs";
 
 const frameworkRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -68,6 +68,8 @@ function readInstallation(root) {
   const manifest = path.join(root, metadataFile);
   if (fs.existsSync(manifest)) {
     const metadata = JSON.parse(fs.readFileSync(manifest, "utf8"));
+    // Early snapshots recorded selection metadata. Ownership comes from the paths and hashes.
+    if (metadata?.schema_version === 2) delete metadata.profiles;
     try { validateManifest(metadata); }
     catch (error) { throw new Error(`metadata inválida o path/hash inseguro: ${error.message}`); }
     return metadata;
@@ -167,14 +169,11 @@ function prepareConsumer(consumerDirectory, options = {}) {
   if (previous && versionOlder(version, previous.framework_version)) {
     throw new Error(`Refusing to downgrade from ${previous.framework_version} to ${version}`);
   }
-  const skillEntries = fs.readdirSync(path.join(frameworkRoot, "skills"), { withFileTypes: true });
-  if (skillEntries.some((entry) => entry.isSymbolicLink())) throw new Error("source Skills contain a symbolic link");
-  const selection = buildSkillAdapters(frameworkRoot, root);
-  const names = [...selection.skills, ...selection.localSkills].sort();
+  const { names, files: adapterFiles } = buildSkillAdapters(root);
   const previousNames = previous?.managed_skills || [];
   const desired = new Map();
   const put = (file, content) => desired.set(file, { content: Buffer.from(content), mode: 0o644 });
-  for (const directory of ["policies", "skills", "checks", "schemas", "templates"]) {
+  for (const directory of ["policies", "checks", "schemas", "templates"]) {
     for (const [file, value] of readTree(frameworkRoot, directory)) desired.set(`.harness/core/${file}`, value);
   }
   for (const [file, value] of readTree(frameworkRoot, "tooling")) {
@@ -187,27 +186,26 @@ function prepareConsumer(consumerDirectory, options = {}) {
     desired.set(file.replace("templates/project/", ""), value);
   }
   for (const name of names) {
-    if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new Error(`nombre de Skill inseguro: ${name}`);
     for (const platform of platformRoots) {
       const target = `${platform}/${name}`;
       assertSafePath(root, target);
-      if (fs.existsSync(path.join(root, target)) && !previousNames.includes(name)) {
-        throw new Error(`Skill local colisiona con Skill corporativa: ${target}`);
+      // Older updates could leave empty directories after removing managed files.
+      if (!previousNames.includes(name) && readTree(root, target).size > 0) {
+        throw new Error(`La skill del proyecto colisiona con una ruta local: ${target}`);
       }
     }
   }
-  for (const [file, value] of selection.files) desired.set(file, value);
+  for (const [file, value] of adapterFiles) desired.set(file, value);
   put("AGENTS.md", agentsContent(root));
   if (desired.get("AGENTS.md").content.toString().trimEnd().split("\n").length > 100) {
     throw new Error("AGENTS.md resultante supera 100 líneas; reconciliar instrucciones locales antes de escribir");
   }
   put("CLAUDE.md", claudeContent(root));
-  put(".harness/core/README.md", "# Harness core\n\nContenido administrado; no editar como fuente.\n\n- [Policies](policies/README.md)\n- [Skills](skills/README.md)\n- [Checks](checks/README.md)\n");
+  put(".harness/core/README.md", "# Harness core\n\nContenido administrado; no editar como fuente.\n\n- [Policies](policies/README.md)\n- [Checks](checks/README.md)\n");
   const hashes = Object.fromEntries([...desired].filter(([file]) => !["AGENTS.md", "CLAUDE.md"].includes(file)).map(([file, value]) => [file, createHash("sha256").update(value.content).digest("hex")]));
   put(metadataFile, `${JSON.stringify({
     schema_version: 2, framework_version: version, source_repository: sourceRepository,
     source_commit: sourceCommit, managed_skills: names, files: hashes,
-    corporate_skills: selection.skills, local_skills: selection.localSkills, profiles: selection.profiles,
   }, null, 2)}\n`);
 
   for (const file of desired.keys()) {

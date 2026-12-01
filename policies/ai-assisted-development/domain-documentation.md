@@ -11,7 +11,7 @@ La intención de la solicitud define el alcance:
 | Solicitud | Respuesta y alcance |
 | --- | --- |
 | Explicar negocio, comparar otros sistemas o discutir cómo debería funcionar algo, sin pedir análisis del repositorio actual. | Responder en conversación y consultar las fuentes que la pregunta necesite. |
-| Analizar, investigar, validar o documentar un módulo o dominio del repositorio actual, identificado por la solicitud o su contexto. | Investigar su funcionamiento vigente de extremo a extremo y consolidarlo con `spec-documentar` en las fuentes canónicas del proyecto. |
+| Analizar, investigar, validar o documentar un módulo o dominio del repositorio actual, identificado por la solicitud o su contexto. | Investigar su funcionamiento vigente de extremo a extremo y consolidarlo en las fuentes canónicas del proyecto. |
 | Explicar el módulo actual con una restricción como «solo analiza», «solo explícame», «sin archivos», «todavía no hagas cambios» o «no documentes». | Consultar la evidencia pertinente y responder sin persistir documentos. «Solo analiza y documenta» autoriza actualizar la documentación. |
 
 La unidad solicitada **MUST** delimitar la profundidad: analizar un módulo cubre su
@@ -32,7 +32,8 @@ por ejemplo el acceso a datos sensibles o la ejecución de operaciones.
    del proyecto dirige a producto/sistema y a dominios o módulos; cada dominio dirige
    a sus detalles. Un módulo pequeño puede vivir en un README. Separar negocio,
    frontend, backend, datos u operación solo cuando facilite su consulta.
-3. Dentro del ámbito solicitado, un mapa superior **MUST** localizar módulos o piezas,
+3. Usar `docs/domains/<dominio>/README.md` como entrada de un dominio nuevo en ese layout.
+   Dentro del ámbito solicitado, un mapa superior **MUST** localizar módulos o piezas,
    responsabilidades, relaciones y vacíos conocidos. No exige inventariar áreas
    ajenas. Los detalles y reglas compartidas tienen una sola fuente; los módulos
    consumidores la enlazan. Un índice **MUST NOT** afirmar cobertura total no observada.
@@ -101,6 +102,6 @@ enlazar su fuente propia cuando el detalle pertenezca a otro dominio.
 
 Para ubicación y actualización de fuentes, aplicar
 [project-artifact-layout.md](project-artifact-layout.md) y
-[documentation-maintenance.md](documentation-maintenance.md). `spec-documentar`
-aporta el workflow y sus referencias distribuidas; esta Policy conserva la autoridad
-del contrato de conocimiento vigente.
+[documentation-maintenance.md](documentation-maintenance.md). La
+[plantilla de dominio](../../templates/context/docs/domain.md) muestra una
+estructura que puede adaptarse al proyecto.

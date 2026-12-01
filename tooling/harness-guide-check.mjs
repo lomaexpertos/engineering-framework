@@ -3,13 +3,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {markdownLinks,markdownAnchors} from './harness-markdown.mjs';
-import {buildSkillAdapters,validateProjectConfiguration} from './harness-profiles.mjs';
 import {validateAssurance} from './harness-assurance.mjs';
 
-const guides={
-  'configure-monorepo':['application-layout.md','releases-and-workflows.md'],
-  'spec-documentar':['domain-investigation.md'],
-};
 const fail=message=>{throw new Error(message);};
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 function walk(directory) {
@@ -83,39 +78,33 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
   const installedRouter=layout==='source'?'templates/project/.harness/README.md':'.harness/README.md';
   const routerRead=()=>fs.readFileSync(path.join(root,installedRouter),'utf8');
   const memoryPolicy='policies/ai-assisted-development/memory-and-continuity.md';
-  const required=['templates/project/.harness/setup.sh','checks/assurance/README.md','checks/security/README.md','policies/security/secret-scanning.md','schemas/assurance.schema.json','schemas/deployment.schema.json','schemas/secret-contract.schema.json','policies/ai-assisted-development/domain-documentation.md','templates/context/docs/domain.md',memoryPolicy,'policies/README.md','skills/README.md','checks/README.md','templates/context/README.md','templates/project/AGENTS.md','checks/repository-compliance/operations.md',
+  const required=['templates/project/.harness/setup.sh','checks/assurance/README.md','checks/security/README.md','policies/security/secret-scanning.md','schemas/assurance.schema.json','schemas/deployment.schema.json','schemas/secret-contract.schema.json','policies/ai-assisted-development/domain-documentation.md','templates/context/docs/domain.md',memoryPolicy,'policies/README.md','checks/README.md','templates/context/README.md','templates/project/AGENTS.md','checks/repository-compliance/operations.md',
     'policies/development/monorepo.md','policies/git/application-releases.md',
     'policies/infrastructure/runtime-state.md',
     'policies/infrastructure/deployment/doctor.md',
     'policies/development/logging.md','policies/infrastructure/runtime-logging.md',
     'policies/security/sops-age.md','policies/security/sops-private-material.md',
     'policies/security/encrypted-environment-contract.md','checks/assurance/sops-profile.md',
-    'skills/manage-secrets/SKILL.md',
-    'schemas/project-config.schema.json','schemas/manifest.schema.json',
-    ...Object.entries(guides).flatMap(([skill,names])=>[`skills/${skill}/SKILL.md`,...names.map(name=>`skills/${skill}/references/${name}`)])];
+    'policies/database/schema-conventions.md','policies/database/object-naming.md','policies/database/record-lifecycle.md',
+    'policies/development/architecture-and-design.md','policies/development/monorepo-layout.md','policies/git/application-release-examples.md',
+    'policies/infrastructure/deployment/automation.md','policies/infrastructure/deployment/strategies.md',
+    'policies/infrastructure/deployment/traffic-management.md','schemas/manifest.schema.json'];
   for(const file of required)add('guide-inventory',core+file,()=>{if(!fs.existsSync(physical(file))||!fs.statSync(physical(file)).size)fail(`Required operational resource missing or empty: ${file}`);});
   add('guide-router',installedRouter,()=>{
     const targets=markdownLinks(routerRead());
-    for(const target of ['core/policies/README.md','core/skills/README.md',`core/${memoryPolicy}`,'core/checks/repository-compliance/operations.md','core/templates/context/README.md'])if(!targets.includes(target))fail(`Required installed router link missing: ${target}`);
+    for(const target of ['core/policies/README.md',`core/${memoryPolicy}`,'core/checks/repository-compliance/operations.md','core/templates/context/README.md'])if(!targets.includes(target))fail(`Required installed router link missing: ${target}`);
   });
   const agentsFile=layout==='source'?'templates/project/AGENTS.md':'AGENTS.md';
   add('guide-entrypoint',agentsFile,()=>{
     const content=fs.readFileSync(path.join(root,agentsFile),'utf8');
     if(content.replace(/\n$/,'').split('\n').length>100)fail('AGENTS exceeds 100 physical lines');
-    for(const target of ['.harness/core/policies/README.md',`.harness/core/${memoryPolicy}`,'.harness/core/skills/spec-documentar/SKILL.md','.harness/core/policies/ai-assisted-development/domain-documentation.md'])if(!content.includes(target))fail(`Required AGENTS routing missing: ${target}`);
-    for(const target of ['.harness/core/policies/development/monorepo.md','.harness/core/skills/configure-monorepo/SKILL.md'])if(!content.includes(target))fail(`Required monorepo AGENTS routing missing: ${target}`);
-    if(!content.includes('.harness/core/policies/security/sops-age.md'))fail('Required SOPS policy entrypoint missing');
+    for(const target of ['README.md','database/README.md','infrastructure/README.md','security/README.md','development/README.md',
+      'ai-assisted-development/domain-documentation.md','ai-assisted-development/memory-and-continuity.md']) {
+      if(!content.includes(`.harness/core/policies/${target}`))fail(`Required AGENTS routing missing: ${target}`);
+    }
   });
   if(layout==='consumer')add('guide-entrypoint','CLAUDE.md',()=>{
     if(!/^@(?:\.\/)?AGENTS\.md\s*$/m.test(fs.readFileSync(path.join(root,'CLAUDE.md'),'utf8')))fail('CLAUDE does not import AGENTS');
-  });
-  add('guide-catalog',core+'skills/README.md',()=>{
-    const targets=markdownLinks(read('skills/README.md'));
-    for(const entry of fs.readdirSync(physical('skills'),{withFileTypes:true}).filter(entry=>entry.isDirectory()))if(!targets.includes(`${entry.name}/SKILL.md`))fail(`Skill missing from installed catalog: ${entry.name}`);
-  });
-  for(const [skill,names] of Object.entries(guides))add('guide-routing',core+`skills/${skill}/SKILL.md`,()=>{
-    const targets=markdownLinks(read(`skills/${skill}/SKILL.md`));
-    for(const name of names)if(!targets.includes(`references/${name}`))fail(`Required operational reference missing: ${name}`);
   });
   for(const [router,targets] of [
     ['policies/ai-assisted-development/README.md',['domain-documentation.md','memory-and-continuity.md']],
@@ -124,7 +113,7 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
     ['policies/development/README.md',['logging.md']],
     ['policies/infrastructure/README.md',['runtime-logging.md']],
     ['policies/development/logging.md',['../infrastructure/runtime-logging.md']],
-    ['policies/infrastructure/deployment/README.md',['doctor.md']],
+    ['policies/infrastructure/deployment/README.md',['doctor.md','automation.md','strategies.md','traffic-management.md']],
     ['policies/infrastructure/deployment/automation.md',['doctor.md']],
     ['policies/infrastructure/environments/production.md',['../deployment/doctor.md']],
     ['policies/infrastructure/README.md',['runtime-state.md']],
@@ -132,32 +121,15 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
     ['policies/infrastructure/deployment/automation.md',['../runtime-state.md']],
     ['policies/development/README.md',['monorepo.md']],
     ['policies/git/README.md',['application-releases.md']],
-    ['policies/development/monorepo.md',['../../skills/configure-monorepo/SKILL.md','../git/application-releases.md']],
+    ['policies/development/monorepo.md',['monorepo-layout.md','../git/application-releases.md']],
+    ['policies/git/application-releases.md',['application-release-examples.md']],
+    ['policies/database/README.md',['schema-conventions.md','object-naming.md','record-lifecycle.md']],
   ])add('guide-routing',core+router,()=>{
     const links=markdownLinks(read(router));
     for(const target of targets)if(!links.includes(target))fail(`Required operational routing missing: ${target}`);
   });
   let managed=[];
-  add('guide-resource-tree',core,()=>{managed=['policies','skills','checks','templates','schemas'].flatMap(directory=>walk(physical(directory)));});
-  if(layout==='consumer') {
-    for(const platform of ['.agents/skills','.claude/skills'])add('guide-adapters',platform,()=>{
-      const directory=path.join(root,platform);if(!fs.existsSync(directory))fail(`Missing skill discovery directory ${platform}`);
-      const selection=buildSkillAdapters(path.join(root,'.harness/core'),root);
-      for(const name of selection.skills)if(!fs.existsSync(path.join(directory,name,'SKILL.md')))fail(`Missing selected skill adapter ${name}`);
-      for(const name of selection.skills) {
-        const entry={name};
-        const original=physical(`skills/${entry.name}`);
-        const expected=walk(original).map(file=>path.relative(original,file)).sort(),actual=walk(path.join(directory,entry.name)).map(file=>path.relative(path.join(directory,entry.name),file)).sort();
-        if(JSON.stringify(expected)!==JSON.stringify(actual))fail(`Adapter resources diverge: ${entry.name}`);
-        for(const relative of expected)if(!fs.readFileSync(path.join(original,relative)).equals(fs.readFileSync(path.join(directory,entry.name,relative))))fail(`Adapter content diverges: ${entry.name}/${relative}`);
-      }
-      for(const skill of Object.keys(guides))if(!fs.existsSync(path.join(directory,skill,'SKILL.md')))fail(`Required discovery skill missing: ${skill}`);
-    });
-    for(const platform of ['.agents/skills','.claude/skills'])add('guide-adapter-tree',platform,()=>{
-      const selection=buildSkillAdapters(path.join(root,'.harness/core'),root);
-      for(const skill of selection.skills)managed.push(...walk(path.join(root,platform,skill)));
-    });
-  }
+  add('guide-resource-tree',core,()=>{managed=['policies','checks','templates','schemas'].flatMap(directory=>walk(physical(directory)));});
   managed.push(path.join(root,installedRouter));
   if(layout==='consumer')managed.push(path.join(root,'.harness/core/README.md'));
   const jsonSchema=name=>JSON.parse(read(`schemas/${name}.schema.json`));
@@ -182,9 +154,6 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
         if(fragment&&destination.endsWith('.md')&&!markdownAnchors(fs.readFileSync(destination,'utf8')).has(fragment))fail(`Missing anchor: ${target}`);
       }
     });
-    // Adapter bytes are checked against the canonical skill above. Keep relocated
-    // links checked here, and parse identical example bodies only once in core.
-    if(relative.startsWith('.agents/skills/')||relative.startsWith('.claude/skills/'))continue;
     const prose=content.replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm,'');
     for(const inline of prose.matchAll(/`(bash\s+\.harness\/([a-z][a-z-]*)\.sh[^`\n]*)`/g))add('guide-cli-example',relative,()=>{
       const args=tokenize(inline[1]).slice(2),wrapper=inline[2];
@@ -199,10 +168,6 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
         if(relative===core+'checks/assurance/README.md') {
           schemaCheck(jsonSchema('assurance'),value);
           validateAssurance(value);
-        }
-        if(relative===core+'checks/repository-compliance/operations.md') {
-          schemaCheck(jsonSchema('project-config'),value);
-          validateProjectConfiguration(value);
         }
       });
       else {

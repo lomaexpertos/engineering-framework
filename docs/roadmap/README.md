@@ -7,7 +7,7 @@ de trabajo.
 | --- | --- | --- |
 | Memoria de trabajo | delivered | Material temporal versionado por persona y rama. |
 | Instalación y actualización autónomas protegidas | delivered | Núcleo versionado, ownership, migración y recuperación disponibles; publicación de la release como acción separada. |
-| Validación extensible y operación reproducible | delivered | Checks estructurales, perfiles, extensiones y discovery de skills. |
+| Validación y acceso a convenciones | delivered | Checks estructurales, políticas por tema y skills locales opcionales. |
 | Herramientas transversales con runtime nativo | delivered | Node.js 22 o 24, Bash y Git sin npm; setup explícito prepara dependencias y los wrappers las resuelven sin PATH manual. Pendiente publicación/adopción de la versión. |
 | Operación autosuficiente para el agente | delivered | Guías instaladas, ayuda y contratos de uso verificables; controles de contexto/documentación detectan recursos o ejemplos inválidos. Siguiente: observar adopción del equipo. |
 | Conocimiento vigente de módulos y dominios | delivered | Investigación AS-IS de extremo a extremo, inventarios reconciliables y mantenimiento incremental de las fuentes. |

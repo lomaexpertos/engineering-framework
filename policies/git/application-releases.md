@@ -52,7 +52,7 @@ Repositorios heredados conservan su contrato vigente hasta una adopción autoriz
 
 ## Implementación y límites
 
-La [guía de workflows y releases](../../skills/configure-monorepo/references/releases-and-workflows.md)
+La [guía de workflows y releases](application-release-examples.md)
 describe decisiones y criterios verificables, sin imponer proveedor de hosting,
 registry ni plugins obsoletos. Instalar el harness **MUST NOT** instalar npm del
 producto, crear tokens, habilitar Actions, publicar tags ni desplegar. Adoptar estas

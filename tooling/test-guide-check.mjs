@@ -21,7 +21,7 @@ function mutate(root,layout,relative,change,id) {
     const result=failures(root,layout);
     assert.ok(result.some(row=>row.id===id),`Mutation accepted: ${relative} (${id})\n${JSON.stringify(result)}`);
     assert.ok(result.every(row=>typeof row.file==='string'&&typeof row.message==='string'));
-    if(layout==='consumer'&&['guide-inventory','guide-routing','guide-json-example','guide-adapters'].includes(id))for(const scope of ['context','documentation']) {
+    if(layout==='consumer'&&['guide-inventory','guide-routing','guide-json-example'].includes(id))for(const scope of ['context','documentation']) {
       const report=checkRepository(root,{scope});
       assert.equal(report.ok,false,`Normal ${scope} check accepted corrupt guide`);
       assert.ok(report.results.some(row=>row.id===id&&row.status==='failed'),`Normal ${scope} check omitted ${id}`);
@@ -32,7 +32,6 @@ function exercise(root,layout) {
   const prefix=layout==='source'?'':'.harness/core/';
   const guide=prefix+'checks/repository-compliance/operations.md';
   const memory=prefix+'policies/ai-assisted-development/memory-and-continuity.md';
-  const domain=prefix+'skills/spec-documentar/SKILL.md';
   clean(root,layout);
   mutate(root,layout,prefix+'policies/infrastructure/runtime-state.md',()=>null,'guide-inventory');
   mutate(root,layout,prefix+'policies/infrastructure/deployment/doctor.md',()=>null,'guide-inventory');
@@ -46,9 +45,8 @@ function exercise(root,layout) {
   mutate(root,layout,prefix+'policies/infrastructure/environments/production.md',text=>text.replace('[runtime-state.md](../runtime-state.md)','runtime-state.md'),'guide-routing');
   mutate(root,layout,memory,()=>null,'guide-inventory');
   mutate(root,layout,prefix+'policies/ai-assisted-development/README.md',text=>text.replace(/\[[^\]]*\]\(memory-and-continuity\.md\)/,''),'guide-routing');
-  mutate(root,layout,domain,text=>text.replace('(references/domain-investigation.md)','(references/missing.md)'),'guide-routing');
-  mutate(root,layout,guide,text=>text.replace('"core"','"unknown-profile"'),'guide-json-example');
-  mutate(root,layout,guide,text=>text.replace('"schema_version": 1','"schema_version": 999'),'guide-json-example');
+  mutate(root,layout,prefix+'policies/database/README.md',text=>text.replace('(schema-conventions.md)','(missing.md)'),'guide-routing');
+  mutate(root,layout,prefix+'checks/assurance/README.md',text=>text.replace('"schema_version": 1','"schema_version": 999'),'guide-json-example');
   mutate(root,layout,guide,text=>text+'\n```json\n{"broken": }\n```\n','guide-json-example');
   mutate(root,layout,guide,text=>text+'\n```bash\nif then\n```\n','guide-shell-syntax');
   mutate(root,layout,guide,text=>text+'\n`bash .harness/setup.sh --invalid-inline-flag`\n','guide-cli-example');
@@ -61,7 +59,7 @@ function exercise(root,layout) {
   mutate(root,layout,guide,text=>text+'\n```bash\nbash .harness/check.sh unexpected\n```\n','guide-cli-example');
   mutate(root,layout,guide,text=>text+'\n[missing relative resource](missing.md)\n','guide-links');
   mutate(root,layout,guide,text=>text+'\n[missing heading](#heading-that-does-not-exist)\n','guide-links');
-  mutate(root,layout,prefix+'schemas/project-config.schema.json',()=>'{broken','guide-json-resource');
+  mutate(root,layout,prefix+'schemas/manifest.schema.json',()=>'{broken','guide-json-resource');
   clean(root,layout);
 }
 try {
@@ -75,7 +73,7 @@ try {
   const direct=spawnSync(process.execPath,[path.join(source,'tooling/harness-guide-check.mjs')],{encoding:'utf8'});
   assert.equal(direct.status,2);assert.match(direct.stderr,/check\.sh/);
   const fixture=path.join(temporary,'source');fs.mkdirSync(fixture);
-  for(const name of ['policies','skills','checks','templates','schemas'])fs.cpSync(path.join(source,name),path.join(fixture,name),{recursive:true});
+  for(const name of ['policies','checks','templates','schemas'])fs.cpSync(path.join(source,name),path.join(fixture,name),{recursive:true});
   exercise(fixture,'source');
   const root=path.join(temporary,'consumer');fs.mkdirSync(root);
   const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
@@ -87,28 +85,15 @@ try {
 
   const installed=await import(pathToFileURL(path.join(root,'.harness/core/runtime/tooling/harness-guide-check.mjs')));
   assert.deepEqual(installed.checkOperationalGuides(root,{layout:'consumer'}).filter(row=>row.status==='failed'),[]);
-  const domainFile=path.join(fixture,'skills/implement-feature/SKILL.md');
+  const domainFile=path.join(fixture,'policies/development/architecture-and-design.md');
   fs.appendFileSync(domainFile,'\n```json\n{"schema_version":1,"business":"foo"}\n```\n');clean(fixture,'source');
   const guide=path.join(fixture,'policies/ai-assisted-development/memory-and-continuity.md');
   fs.appendFileSync(guide,'\n[valid anchor](#nombre-de-la-carpeta)\n');clean(fixture,'source');
-  mutate(root,'consumer','.agents/skills/spec-documentar/references/domain-investigation.md',()=>null,'guide-adapters');
-  mutate(root,'consumer','.claude/skills/spec-documentar/SKILL.md',text=>text+'\nDivergent fixture\n','guide-adapters');
   const router='.harness/README.md';
   mutate(root,'consumer',router,text=>text.replace(/\[[^\]]*\]\(core\/checks\/repository-compliance\/operations\.md\)/,''),'guide-router');
   mutate(root,'consumer',router,text=>text.replace(/\[[^\]]*\]\(core\/policies\/ai-assisted-development\/memory-and-continuity\.md\)/,''),'guide-router');
 
-  // A legitimate profile filters adapters while retaining all corporate sources.
-  const profiled=path.join(temporary,'core-profile');fs.mkdirSync(profiled);
-  execFileSync('git',['init','-b','feature/core-profile'],{cwd:profiled,stdio:'pipe'});
-  fs.mkdirSync(path.join(profiled,'.harness/project'),{recursive:true});
-  fs.writeFileSync(path.join(profiled,'.harness/project/config.json'),JSON.stringify({schema_version:1,profiles:['core']}));
-  execFileSync('git',['-c','user.name=Guide fixture','-c','user.email=fixture@example.invalid','add','.'],{cwd:profiled});
-  execFileSync('git',['-c','user.name=Guide fixture','-c','user.email=fixture@example.invalid','commit','-m','fixture'],{cwd:profiled,stdio:'pipe'});
-  syncConsumer(profiled);clean(profiled,'consumer');
-  const omitted=path.join(profiled,'.claude/skills/implement-feature');
-  fs.renameSync(omitted,omitted+'.hidden');
-  assert.ok(failures(profiled,'consumer').some(row=>row.id==='guide-adapters'&&/Missing selected/.test(row.message)));
-  console.log('Operational guides passed: source and installed consumers, filtered profiles, real runtime contracts, JSON/shell/CLI/link checks and negative mutation probes; no providers or example execution.');
+  console.log('Operational guides passed: source and installed consumers, canonical policies, JSON/shell/CLI/link checks and negative mutation probes.');
 } finally {
   for(const [key,value] of [['GITHUB_REPOSITORY',previous.repository],['GITHUB_SHA',previous.sha]])if(value===undefined)delete process.env[key];else process.env[key]=value;
   fs.rmSync(temporary,{recursive:true,force:true});
