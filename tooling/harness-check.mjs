@@ -2,18 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { validateState } from './harness-work.mjs';
-import { validateProject } from './agent-profiles.mjs';
-import { runnerPlan } from './harness-runner-plan.mjs';
 import { validateManifest } from './harness-manifest.mjs';
-import { buildSkillAdapters } from './harness-profiles.mjs';
-import { markdownLinks, markdownAnchors } from './harness-markdown.mjs';
+import { buildSkillAdapters } from './harness-skills.mjs';
+import { markdownLinks, markdownAnchors, temporaryWorkPath } from './harness-markdown.mjs';
 import { checkOperationalGuides } from './harness-guide-check.mjs';
 import { checkAssurance, assuranceScopes } from './harness-assurance.mjs';
 export { markdownLinks } from './harness-markdown.mjs';
 
-const scopes = new Set(['context', 'documentation', 'installation', 'work', 'extensions', ...assuranceScopes]);
-const temporary = /(?:^|\/)\.harness_work\/(?:initiatives|runtime)\//;
+const scopes = new Set(['context', 'documentation', 'installation', 'extensions', ...assuranceScopes]);
 
 function filesUnder(root, relative = '') {
   const output = [];
@@ -32,9 +28,9 @@ function filesUnder(root, relative = '') {
   return output;
 }
 
-export function checkRepository(root, { scope, externalResults } = {}) {
+export function checkRepository(root, { scope } = {}) {
   root = fs.realpathSync(root);
-  if (scope && !scopes.has(scope) && !runnerPlan(root).checks.some(check => check.scope === scope)) throw new Error(`Scope desconocido: ${scope}`);
+  if (scope && !scopes.has(scope)) throw new Error(`Scope desconocido: ${scope}`);
   const results = [];
   results.push(...checkAssurance(root,{scope}));
   const add = (group, id, status, message, file) => {
@@ -42,17 +38,11 @@ export function checkRepository(root, { scope, externalResults } = {}) {
   };
   const assert = (group, id, condition, message, file) => add(group, id, condition ? 'passed' : 'failed', message, file);
   const all = filesUnder(root);
-  if((!scope||['context','documentation'].includes(scope)) && (fs.existsSync(path.join(root,'.harness/core'))||fs.existsSync(path.join(root,'.harness/agents.sh')))) {
+  if((!scope||['context','documentation'].includes(scope)) && fs.existsSync(path.join(root,'.harness/core'))) {
     for(const item of checkOperationalGuides(root,{layout:'consumer'}))add(scope||'context',item.id,item.status,item.message,item.file);
   }
   const text = file => fs.readFileSync(path.join(root, file), 'utf8');
   const exists = file => fs.existsSync(path.join(root, file));
-  if (exists('.harness/project/agents.json')) {
-    try {
-      validateProject(JSON.parse(text('.harness/project/agents.json')));
-      add('extensions', 'agent-configuration', 'passed', 'Contrato compartido de agentes válido');
-    } catch (error) { add('extensions', 'agent-configuration', 'failed', error.message, '.harness/project/agents.json'); }
-  }
 
   function safeFile(file) {
     if (!file || path.isAbsolute(file) || file.split(/[\\/]/).some(part => !part || part === '..')) throw new Error(`Ruta administrada insegura: ${file}`);
@@ -70,14 +60,11 @@ export function checkRepository(root, { scope, externalResults } = {}) {
       if (suspect) add('context', 'credential-pattern', 'failed', 'Posible credencial; revisar sin imprimir su valor', file);
     }
   }
-  for (const file of markdown) {
+  for (const file of markdown.filter(file => !temporaryWorkPath.test(file))) {
     const content = text(file);
     if (path.basename(file) === 'AGENTS.md') {
       const lines = content.replace(/\n$/, '').split('\n').length;
       assert('context', 'agents-lines', lines <= 100, `${lines}/100 líneas`, file);
-    }
-    if (file === '.harness_work/memory/current.md') {
-      assert('context', 'memory-budget', content.replace(/\n$/, '').split('\n').length <= 100, 'Memoria general ≤100 líneas', file);
     }
     for (const target of markdownLinks(content)) {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) continue;
@@ -95,7 +82,7 @@ export function checkRepository(root, { scope, externalResults } = {}) {
         assert('context', 'anchor', markdownAnchors(fs.readFileSync(destination, 'utf8')).has(fragment), `Ancla: ${target}`, file);
       }
       if (file.startsWith('docs/')) {
-        assert('documentation', 'durable-reference', !temporary.test(relative), `Independencia temporal: ${target}`, file);
+        assert('documentation', 'durable-reference', !temporaryWorkPath.test(relative), `Independencia temporal: ${target}`, file);
       }
     }
   }
@@ -114,16 +101,6 @@ export function checkRepository(root, { scope, externalResults } = {}) {
   }
   for (const file of markdown.filter(file => file.startsWith('docs/'))) {
     assert('documentation', 'reachable', reached.has(file), 'Alcanzable desde docs/README.md', file);
-  }
-  for (const platform of ['.agents/skills', '.claude/skills']) {
-    const entries = all.filter(file => file.startsWith(`${platform}/`) && file.endsWith('/SKILL.md'));
-    const discovery = entries.map(file => {
-      const content = text(file);
-      const name = /^name:\s*(.+)$/m.exec(content)?.[1] || '';
-      const description = /^description:\s*(.+)$/m.exec(content)?.[1] || '';
-      return `${name}: ${description} (${file})`;
-    }).join('\n');
-    assert('context', 'discovery-budget', discovery.length <= 8000, `${platform}: ${discovery.length}/8000 caracteres`);
   }
   const manifestPath = '.harness/core/manifest.json';
   if (scope && scope !== 'installation') { /* Other scopes do not parse installation metadata. */ }
@@ -155,42 +132,12 @@ export function checkRepository(root, { scope, externalResults } = {}) {
       assert('installation', 'instruction-region', Boolean(block(text('AGENTS.md'))) && block(text('AGENTS.md')) === block(text(templatePath)), 'Región de instrucciones administrada coherente', 'AGENTS.md');
     }
   }
-  const states = all.filter(file => /^\.harness_work\/initiatives\/[^/]+\/state\.json$/.test(file));
-  for (const file of (!scope || scope === 'work' ? states : [])) {
-    const state = JSON.parse(text(file));
-    let valid = true;
-    try { validateState(state); } catch { valid = false; }
-    assert('work', 'state-schema', valid, 'Identidad y revisión de estado', file);
-    assert('work', 'state-status', ['draft','ready','active','blocked','validating','closing','closed','cancelled'].includes(state.status), 'Estado conocido', file);
-    if (['closed', 'cancelled'].includes(state.status)) {
-      const closed = Date.parse(state.closed_at);
-      assert('work', 'retention', Number.isFinite(closed) && Date.parse(state.retain_until) === closed + 60 * 86400000, 'Retención de sesenta días', file);
-    }
-  }
-  let matchingProjectScope = false;
-  if (scope && scopes.has(scope) && scope !== 'extensions' && exists('.harness/project/config.json')) {
-    try {
-      const config = JSON.parse(text('.harness/project/config.json'));
-      matchingProjectScope = Array.isArray(config.checks) && config.checks.some(check => check.scope === scope);
-    } catch { /* A built-in scope remains usable when unrelated extension metadata is malformed. */ }
-  }
-  if (scope && scopes.has(scope) && scope !== 'extensions' && !matchingProjectScope) { /* No project check applies to this built-in scope. */ }
-  else if (!exists('.harness/project/config.json')) add('extensions', 'configuration', 'not_applicable', 'Sin configuración local');
-  else {
-    const config = JSON.parse(text('.harness/project/config.json'));
-    if (exists('.harness/core/skills')) buildSkillAdapters(path.join(root, '.harness/core'), root);
-    else if (config.profiles !== undefined && (!Array.isArray(config.profiles) || config.profiles.some(profile => !['core','database','frontend','infrastructure','security'].includes(profile)))) throw new Error('Perfiles del proyecto inválidos');
-    const plan = runnerPlan(root);
-    const group = scope || 'extensions';
-    assert(group, 'configuration', config.schema_version === 1, 'Schema local soportado');
-    for (const check of plan.checks.filter(check => !scope || check.scope === scope)) {
-      const valid = typeof check.id === 'string' && Array.isArray(check.argv) && check.argv.length > 0 && check.argv.every(arg => typeof arg === 'string') && typeof check.runner === 'string' && Number.isFinite(check.timeout_seconds) && check.timeout_seconds > 0;
-      assert(group, 'check-contract', valid, `Contrato de check ${check.id || '(sin id)'}`);
-      const configHash = crypto.createHash('sha256').update(text('.harness/project/config.json')).digest('hex');
-      const records = externalResults?.schema_version === 1 && externalResults.config_sha256 === configHash ? externalResults.checks || [] : [];
-      const record = records.find(entry => entry.id === check.id);
-      const passed = record && record.exit_code === 0 && Number.isFinite(Date.parse(record.executed_at));
-      add(group, 'check-execution', passed ? 'passed' : check.required || record ? 'failed' : 'not_applicable', `Check ${check.id}: ${record ? `exit ${record.exit_code}` : 'sin evidencia de ejecución Docker'}`);
+  if (!scope || scope === 'extensions') {
+    if (exists('.harness/project/skills')) {
+      buildSkillAdapters(root);
+      add('extensions', 'local-skills', 'passed', 'Skills locales comprobadas');
+    } else {
+      add('extensions', 'local-skills', 'not_applicable', 'Sin skills locales');
     }
   }
   return { schema_version: 1, results, ok: results.every(result => !['failed','error'].includes(result.status)) };
@@ -199,10 +146,18 @@ export function checkRepository(root, { scope, externalResults } = {}) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const args = process.argv.slice(2);
-    const value = flag => args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined;
-    const resultsFile = value('--results');
-    const report = checkRepository(value('--root') || process.cwd(), { scope: value('--scope'), externalResults: resultsFile ? JSON.parse(fs.readFileSync(resultsFile, 'utf8')) : undefined });
-    if (args.includes('--json')) console.log(JSON.stringify(report, null, 2));
+    const options = {};
+    while (args.length) {
+      const flag = args.shift();
+      if (!['--root', '--scope', '--json'].includes(flag) || Object.hasOwn(options, flag)) throw new Error(`Opción inválida: ${flag}`);
+      if (flag === '--json') options[flag] = true;
+      else {
+        if (!args[0] || args[0].startsWith('--')) throw new Error(`Falta el valor de ${flag}`);
+        options[flag] = args.shift();
+      }
+    }
+    const report = checkRepository(options['--root'] || process.cwd(), { scope: options['--scope'] });
+    if (options['--json']) console.log(JSON.stringify(report, null, 2));
     else for (const item of report.results) console.log(`${item.status}: ${item.scope}/${item.id}: ${item.file || ''} ${item.message}`);
     process.exitCode = report.results.some(result=>result.status==='error') ? 2 : report.ok ? 0 : 1;
   } catch (error) {

@@ -1,12 +1,13 @@
 # ADR-0001: Automatic vendoring
 
-- Status: Accepted
+- Status: Historical
 - Date: 2026-08-30
 
 El canal central dejó de ser el único con
 [`0011-assisted-installation.md`](0011-assisted-installation.md).
-El 2026-10-09 se retiraron sus workflows por decisión del mantenedor; permanece
-suspendido. La decisión original se conserva como evidencia de su diseño.
+El 2026-10-09 se retiraron sus workflows por decisión del mantenedor. Posteriormente
+se retiraron el publicador y el registro. La decisión original se conserva como
+evidencia de su diseño.
 
 ## Decision
 

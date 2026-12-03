@@ -7,6 +7,9 @@ la versión vigente se rige por [versioning.md](../versioning.md).
 - Fecha: 2026-10-28.
 - Sucesor parcial: [ADR-0015](0015-native-harness-runtime.md) cambia el runtime del harness en 3.x; conserva este layout.
 - Sucesor parcial: [ADR-0017](0017-proportional-delivery-tracks.md) ajusta etapas y artefactos al recorrido según riesgo.
+- Vigencia: se conserva la separación de fuentes. La coordinación, los recorridos
+  y el ciclo formal se retiraron. La [guía vigente de continuidad](../../architecture/work-lifecycle.md)
+  define la ubicación del material de trabajo.
 - Sustituye el layout de ADR-0008 y el límite de distribución sin herramientas de ADR-0011 para versiones 2.x.
 - Conserva la fuente única de skills de ADR-0003 y el criterio organizacional de ADR-0012.
 
@@ -47,6 +50,5 @@ físicas calculadas antes de escribir. El cambio requiere versión MAJOR.
 - La comprobación automática no demuestra por sí sola consolidación semántica.
 - Las diferencias de cliente se resuelven en adaptadores y pruebas; no se afirma
   certificación por tener archivos con los nombres esperados.
-- Publicación central y GitHub Actions permanecen suspendidos; no se restauran por
-  habilitar el actualizador local.
+- En esta iteración, la publicación central y GitHub Actions seguían suspendidos.
 - No se cambia el repositorio público de origen ni se requiere un servicio de memoria.

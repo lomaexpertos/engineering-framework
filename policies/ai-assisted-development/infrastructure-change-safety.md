@@ -35,6 +35,6 @@ se convierta en una modificación operativa no autorizada.
     del proyecto; si falta una decisión operativa material, hacerla explícita con el
     responsable en vez de inventar una convención persistente.
 
-El procedimiento detallado de adopción usa `infra-adopt-framework`; los cambios
-posteriores usan `infra-change`. Esta Policy define únicamente sus límites
-obligatorios.
+Al adoptar el [layout de infraestructura](../infrastructure/repository-layout.md),
+documentar las rutas de origen y destino, los consumidores que cambian y cómo
+validar o revertir el traslado.

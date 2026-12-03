@@ -8,7 +8,7 @@ Consultar al configurar versionado o automatización. Autoridad:
 Registrar raíz de ejecución, configuración, ramas/canales, selector de cambios,
 plugins, tag, artefacto y permisos. Un patrón de `.releaserc.yml` para una app
 `api` es el siguiente; requiere instalar y comprobar versiones compatibles de
-semantic-release, su integración monorepo y plugins en la imagen CI:
+semantic-release, su integración monorepo y plugins en el entorno CI:
 
 ```yaml
 branches:
@@ -32,7 +32,7 @@ La integración elegida debe probar qué commits entran al ejecutar desde la ra�
 release, y si sobrescribe `tagFormat` u otros parámetros. Con
 `semantic-release-monorepo`, la identidad npm de la app y su raíz de ejecución
 participan en selección/tags: mantener nombre único alineado al ID y verificar el
-tag efectivo. Su filtrado por directorio no cubre automáticamente un Dockerfile
+tag efectivo. Su filtrado por directorio no cubre automáticamente un archivo de build
 fuera de esa raíz ni paquetes compartidos: resolverlo explícitamente, no asumir que
 un filtro `paths` del workflow modifica el análisis de commits del publicador.
 
@@ -60,7 +60,7 @@ mantienen gates y permisos separados. Se crean solo para capacidades existentes.
 
 | Workflow | Evento y contrato |
 | --- | --- |
-| `verify.yml` | PR y referencias confiables: seleccionar apps afectadas incluyendo dependencias compartidas, validar harness y checks aplicables del producto en Docker. Un check requerido mantiene un resultado explícito aun si no hay apps afectadas; filtros por ruta no deben dejarlo pendiente indefinidamente. |
+| `verify.yml` | PR y referencias confiables: seleccionar apps afectadas incluyendo dependencias compartidas, validar el harness y ejecutar los checks aplicables del producto en su entorno. Un check requerido mantiene un resultado explícito aun si no hay apps afectadas; los filtros por ruta no deben dejarlo pendiente indefinidamente. |
 | `release.yml` | Push a rama estable/prerelease autorizada o ejecución manual restringida: exigir verificación/build del mismo SHA, historial/tags completos, dependencias fijadas y semantic-release por app. Usar resultado estructurado del publicador para distinguir release/no release, no inferirlo de logs. |
 | `publish-artifacts.yml` o job de release | Publicar imagen/binario del SHA verificado y versión calculada, con digest o identidad inmutable y trazabilidad app-versión-SHA. Puede integrarse en el ciclo de plugins; definir recuperación si tag/release se publicó y el artefacto falló. |
 | `preview.yml` | Abrir/actualizar/reabrir PR autorizado: desplegar su SHA en ambiente aislado, comprobar salud y entregar endpoints. Serializar por PR y evitar que un job viejo reemplace una versión nueva. |
@@ -77,7 +77,7 @@ el encadenamiento y sus permisos. Un éxito de build no significa rollout aproba
 ## Confianza, operación y aceptación
 
 - PR de forks o código no confiable: verificación sin secretos de publicación,
-  producción ni acceso a runners privilegiados. Un job privilegiado no hace checkout
+  producción ni acceso a entornos de ejecución privilegiados. Un job privilegiado no hace checkout
   ni ejecuta código arbitrario del PR; `pull_request_target`/`workflow_run` no hacen
   confiable ese código o sus artefactos. Validar origen, SHA y entradas antes de actuar.
 - Permisos de lectura por defecto; escritura solo por job/capacidad necesaria.
@@ -88,7 +88,7 @@ el encadenamiento y sus permisos. Un éxito de build no significa rollout aproba
   cuotas cuando apliquen, salud, destrucción y recuperación parcial. No exigir
   proveedores concretos ni exponer secretos al comentar URLs en un PR.
 - Antes de activar publicación, comprobar selección con casos app A, app B,
-  cambios compartidos, Dockerfile fuera de `src/`, sin release y breaking change;
+  cambios compartidos, archivos de build fuera de `src/`, sin release y breaking change;
   después, primer release, repetición del mismo SHA, concurrencia y falla parcial
   en un destino de prueba autorizado. `--dry-run` puede consultar red/credenciales
   y no prueba publicación, cleanup ni deploy; no tratarlo como simulador aislado.

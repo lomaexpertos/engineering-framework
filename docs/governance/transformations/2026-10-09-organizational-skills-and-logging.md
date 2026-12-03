@@ -7,7 +7,7 @@ Fecha: 2026-10-09. Versión resultante: `1.2.0`.
 La Skill define nuestras restricciones, el resultado esperado y las nomenclaturas,
 convenciones o formas de realizar el trabajo propias del estilo organizacional.
 El modelo decide cómo alcanzarlo dentro de ellas. La autoridad normativa es
-[`skill-design.md`](../../../policies/ai-assisted-development/skill-design.md).
+`skill-design.md` (histórico).
 
 Se conservan los **28 nombres de Skills**: no se retira una capacidad invocable ni
 se cambia el layout consumidor. Se depuran sus cuerpos y se retiran 13 referencias.

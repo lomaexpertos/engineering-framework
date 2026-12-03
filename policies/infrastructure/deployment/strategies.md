@@ -20,6 +20,10 @@
 
 ## Blue/green eligibility
 
+Un backend con requisito de **cero interrupción durante el release** usa
+`blue-green`. Si la unidad todavía no satisface las condiciones siguientes,
+documentar la brecha antes de ofrecer despliegue sin interrupción.
+
 Un servicio **MAY** declarar `blue-green` únicamente si:
 
 - dos versiones pueden coexistir sin colisionar;
@@ -32,3 +36,7 @@ Un servicio **MAY** declarar `blue-green` únicamente si:
 
 Un worker acoplado **MUST** declararse como servicio separado. Compartir imagen con una
 API **MUST NOT** convertirlo implícitamente en blue-green.
+
+El release prepara la versión nueva en el slot inactivo A o B, comprueba su salud,
+conmuta tráfico, vuelve a verificar y drena el slot anterior. El slot anterior
+permanece disponible para rollback según el contrato de la unidad.

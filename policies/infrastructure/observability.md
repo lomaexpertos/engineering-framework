@@ -15,7 +15,7 @@
    la entrega base de logs productivos usa `stdout` y `stderr`, y el runtime se encarga
    de recolectarlos.
 9. Alloy del host hacia Loki es contexto externo no bloqueante conforme a
-   [container-logging.md](container-logging.md), no un gate de disponibilidad,
+   [runtime-logging.md](runtime-logging.md), no un gate de disponibilidad,
    permisos o ingestión. Campos y labels siguen
    [logging.md](../development/logging.md#campos-y-cardinalidad). No convertir la
    búsqueda por endpoint en una nueva dimensión indexada de alta cardinalidad.

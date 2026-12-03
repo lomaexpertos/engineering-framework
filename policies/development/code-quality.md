@@ -14,10 +14,18 @@ Aplica a código productivo nuevo o modificado, independientemente del lenguaje.
 6. Advertencias, errores del compilador o del analizador y validaciones existentes **MUST NOT** silenciarse únicamente para completar la entrega.
 7. Los nombres nuevos **SHOULD** usar el lenguaje del dominio y el idioma dominante
    del módulo, preservando términos técnicos estándar y contratos existentes.
-8. Los comentarios **SHOULD** explicar decisiones, invariantes o restricciones no
-   evidentes y **SHOULD NOT** limitarse a narrar el código.
+8. El agente **MUST** documentar en el código las decisiones, invariantes y
+   restricciones no evidentes de la lógica compleja que implemente o cambie,
+   con detalle proporcional a su complejidad.
 9. Un cambio **MUST** revisar comentarios del área afectada para conservar su vigencia
    y retirar contradicciones o datos sensibles. No se exige comentar cada función.
-10. La revisión integrada sigue
-    [`change-review.md`](../ai-assisted-development/change-review.md), sin convertir
-    preferencias de estilo ajenas al proyecto en bloqueantes.
+
+## Errores y dependencias
+
+- Los errores **MUST** propagarse por el mecanismo nativo del lenguaje o framework
+  hasta su manejador general, conservando la causa. Capturar un error localmente
+  solo para recuperarse de él o para dar contexto y seguir propagándolo. El
+  manejador aplica la [política de logging](logging.md).
+- Antes de agregar una dependencia, **MUST** comprobarse si el proyecto o la
+  biblioteca estándar ya resuelve la necesidad. Agregarla cuando aporte una
+  capacidad que justifique su mantenimiento.

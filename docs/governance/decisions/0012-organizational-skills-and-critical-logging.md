@@ -1,5 +1,7 @@
 # ADR-0012: Organizational Skills and critical logging from implementation
 
+El catálogo de skills descrito aquí es histórico. Consultar [políticas vigentes](../../../policies/README.md) y [logging crítico](../../../policies/development/logging.md).
+
 - Status: Accepted
 - Date: 2026-10-09
 
@@ -8,7 +10,7 @@
 Las Skills comunican restricciones, resultados, nomenclaturas, convenciones y formas
 de trabajo propias de la organización. El modelo decide la técnica dentro de ellas.
 El contrato normativo vive en
-[`skill-design.md`](../../../policies/ai-assisted-development/skill-design.md).
+`skill-design.md` (histórico).
 
 Se conservan los 28 nombres y las salidas acordadas; se retiran recetas genéricas,
 tutoría obligatoria y referencias redundantes. No se relajan límites de seguridad,

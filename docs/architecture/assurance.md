@@ -5,8 +5,8 @@ no conceden permisos para desplegar, descifrar, rotar ni modificar servicios.
 
 ## Selección y autoridad
 
-El proyecto adopta controles en `.harness/project/assurance.json`, separado de los
-perfiles personales. Su presencia activa Gitleaks en el agregado; seleccionar
+El proyecto adopta controles en `.harness/project/assurance.json`. Su presencia
+activa Gitleaks en el agregado; seleccionar
 security explícitamente permite comprobarlo antes de adoptar ese agregado.
 Contexto y documentación conservan independencia de esas herramientas.
 
@@ -56,4 +56,4 @@ La preparación no instala paquetes del sistema, dependencias del producto ni
 clientes o credenciales de agentes; diagnostica prerrequisitos básicos ausentes.
 
 Herramientas ausentes, timeout, reportes inválidos o cobertura incompleta impiden
-acreditar aprobación. Los checks del producto conservan sus runners reproducibles.
+acreditar aprobación. Cada proyecto valida su producto en su propio entorno.

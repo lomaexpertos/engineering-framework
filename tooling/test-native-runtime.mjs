@@ -44,17 +44,16 @@ function snapshot(root) {
   walk(root);
   return entries.sort();
 }
-function toolPath(name, {node = true, incompatible = false, docker = false} = {}) {
+function toolPath(name, {node = true, incompatible = false} = {}) {
   const bin = path.join(temporary, name);
   fs.mkdirSync(bin);
-  // Explicit shared utilities ensure absence of Docker/Node is real, independent of host PATH.
-  for (const tool of ['bash', 'git', 'dirname', 'mktemp', 'rm', 'basename', 'cat', 'id', 'date', 'mkdir', 'timeout']) {
+  // Explicit shared utilities make the preflight independent of the host PATH.
+  for (const tool of ['bash', 'git', 'dirname', 'mktemp', 'rm', 'basename', 'cat', 'id', 'date', 'mkdir']) {
     const result = run('bash', ['-c', 'command -v "$1"', 'native-test', tool], source);
     if (result.status === 0) fs.symlinkSync(result.stdout.trim(), path.join(bin, tool));
   }
   if (incompatible) put(bin, 'node', '#!/bin/bash\nprintf "v20.19.0\\n"\n', 0o755);
   else if (node) fs.symlinkSync(process.execPath, path.join(bin, 'node'));
-  if (docker) put(bin, 'docker', '#!/bin/bash\nprintf invoked >> "$DOCKER_SENTINEL"\nexit 97\n', 0o755);
   if (!node || incompatible) {
     const actualGit = fs.readlinkSync(path.join(bin, 'git'));
     fs.unlinkSync(path.join(bin, 'git'));
@@ -69,73 +68,14 @@ try {
   syncConsumer(consumer);
   git(consumer, 'add', '.');
   git(consumer, 'commit', '-qm', 'Install fixture');
-  const sentinel = path.join(temporary, 'docker-invoked');
-  const noDocker = toolPath('without-docker');
-  const fakeDocker = toolPath('fake-docker', {docker: true});
-  for (const PATH of [noDocker, fakeDocker]) {
-    const env = {PATH, DOCKER_SENTINEL: sentinel};
-    const check = JSON.parse(success(run('bash', ['.harness/check.sh', '--json'], consumer, env)));
-    assert.equal(check.ok, true);
-    assert.ok(JSON.parse(success(run('bash', ['.harness/work.sh', 'status'], consumer, env))));
-  }
-  const applicationMarker = path.join(temporary, 'application-executed-on-host');
-  put(consumer, '.harness/project/config.json', JSON.stringify({
-    schema_version: 1,
-    runners: {application: {image: 'node:22.19.0-alpine3.22'}},
-    checks: [{id: 'application', scope: 'product', required: true, runner: 'application',
-      timeout_seconds: 10, argv: ['bash', '-c', `printf unsafe > '${applicationMarker}'`],
-      evidence: 'process result', applicability: 'native runner isolation test'}],
-  }));
-  success(run('bash', ['.harness/check.sh', '--scope', 'context', '--json'], consumer, {PATH: noDocker}));
-  const unavailableRunner = run('bash', ['.harness/check.sh', '--scope', 'product'], consumer, {PATH: noDocker});
-  assert.equal(unavailableRunner.status, 2, unavailableRunner.stderr);
-  assert.match(unavailableRunner.stderr, /docker/);
-  assert.equal(fs.existsSync(applicationMarker), false, 'application command escaped its Docker runner');
-  if (process.env.HARNESS_TEST_DOCKER === '1') {
-    const runnerImage = 'node:22.19.0-alpine3.22';
-    // Fail before execution if the explicit image is unavailable: this optional
-    // integration test never needs to pull an image or install project tools.
-    success(run('docker', ['image', 'inspect', runnerImage], consumer));
-    const literal = `$(touch '${applicationMarker}'); \`touch '${applicationMarker}'\` "$HOME" *`;
-    const program = [
-      "const assert = require('node:assert/strict'); const fs = require('node:fs');",
-      "assert.equal(process.cwd(), '/workspace');",
-      "assert.equal(process.versions.node.split('.')[0], '22');",
-      `assert.equal(process.argv[1], ${JSON.stringify(literal)});`,
-      "assert.throws(() => fs.writeFileSync('/workspace/runner-write-attempt', 'unsafe'), {code: 'EROFS'});",
-      "console.log('Docker runner literal argv and read-only workspace passed');",
-    ].join('\n');
-    const config = {
-      schema_version: 1, runners: {application: {image: runnerImage}},
-      checks: [{id: 'application', scope: 'product', required: true, runner: 'application',
-        timeout_seconds: 30, argv: ['node', '-e', program, literal],
-        evidence: 'process result', applicability: 'optional real Docker runner integration'}],
-    };
-    put(consumer, '.harness/project/config.json', JSON.stringify(config));
-    const passed = run('bash', ['.harness/check.sh', '--scope', 'product', '--json'], consumer);
-    assert.equal(JSON.parse(success(passed)).ok, true);
-    assert.match(passed.stderr, /Docker runner literal argv and read-only workspace passed/);
-    config.checks[0].argv = ['node', '-e', 'process.exit(5)'];
-    put(consumer, '.harness/project/config.json', JSON.stringify(config));
-    const failed = run('bash', ['.harness/check.sh', '--scope', 'product', '--json'], consumer);
-    assert.equal(failed.status, 1, `${failed.stdout}\n${failed.stderr}`);
-    const report = JSON.parse(failed.stdout);
-    assert.equal(report.ok, false);
-    assert.ok(report.results.some(result => result.status === 'failed' && /exit 5/.test(result.message)), JSON.stringify(report));
-    assert.equal(fs.existsSync(applicationMarker), false, 'literal runner argument was evaluated by a shell');
-    assert.equal(fs.existsSync(path.join(consumer, 'runner-write-attempt')), false);
-    console.log('Optional Docker runner integration passed: native planner/results, literal argv, read-only mount and required check failure.');
-  }
-  fs.unlinkSync(path.join(consumer, '.harness/project/config.json'));
-  const created = JSON.parse(success(run('bash', ['.harness/work.sh', 'create', '20261028_native', '--title', 'Native work', '--owner', 'test'], consumer, {PATH: noDocker})));
-  assert.equal(created.status, 'draft');
-  assert.equal(JSON.parse(success(run('bash', ['.harness/work.sh', 'status', '20261028_native'], consumer, {PATH: noDocker}))).id, '20261028_native');
+  const tools = toolPath('native-tools');
+  const report = JSON.parse(success(run('bash', ['.harness/check.sh', '--json'], consumer, {PATH: tools})));
+  assert.equal(report.ok, true);
   const absent = toolPath('without-node', {node: false});
   const old = toolPath('old-node', {incompatible: true});
   for (const PATH of [absent, old]) {
     for (const [script, args] of [
       [path.join(consumer, '.harness/check.sh'), ['--json']],
-      [path.join(consumer, '.harness/work.sh'), ['create', '20261028_rejected', '--title', 'Rejected', '--owner', 'test']],
       [path.join(consumer, '.harness/update.sh'), []],
       [path.join(source, 'tooling/bootstrap-harness.sh'), [consumer]],
       [path.join(source, 'tooling/run-validation.sh'), []],
@@ -153,7 +93,7 @@ try {
       assert.doesNotMatch(fs.readFileSync(gitLog, 'utf8'), /\b(?:init|fetch|clone)\b/, `${script} fetched before Node preflight`);
     }
   }
-  const lintPreflight = run('bash', [path.join(source, 'tooling/run-validation.sh'), '--with-lint'], source, {PATH: noDocker});
+  const lintPreflight = run('bash', [path.join(source, 'tooling/run-validation.sh'), '--with-lint'], source, {PATH: tools});
   assert.equal(lintPreflight.status, 2, lintPreflight.stderr);
   assert.match(lintPreflight.stderr, /shellcheck/);
   assert.match(lintPreflight.stderr, /shfmt/);
@@ -169,7 +109,7 @@ try {
   git(origin, 'commit', '-qm', 'Local source');
   const sha = git(origin, 'rev-parse', 'HEAD');
   const env = {
-    PATH: fakeDocker, DOCKER_SENTINEL: sentinel,
+    PATH: tools,
     GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: `url.file://${origin}.insteadOf`,
     GIT_CONFIG_VALUE_0: 'https://github.com/lomaexpertos/engineering-framework.git',
     GIT_CONFIG_KEY_1: 'protocol.file.allow', GIT_CONFIG_VALUE_1: 'always',
@@ -210,8 +150,7 @@ try {
   success(run('bash', [path.join(source, 'tooling/bootstrap-harness.sh'), pinnedTarget, '--ref', sha], source, env));
   const pinned = JSON.parse(fs.readFileSync(path.join(pinnedTarget, '.harness/core/manifest.json')));
   assert.equal(pinned.source_commit, sha, 'bootstrap ignored its explicitly selected native snapshot');
-  assert.equal(fs.existsSync(sentinel), false, 'native harness operations invoked Docker');
-  console.log('Native runtime tests passed: Docker absent/sentinel, built-in checks, work, Node preflight, local-source update and bootstrap.');
+  console.log('Native runtime tests passed: built-in checks, Node preflight, local-source update and bootstrap.');
 } finally {
   for (const [index, key] of ['GITHUB_REPOSITORY', 'GITHUB_SHA'].entries()) {
     if (originalProvenance[index] === undefined) delete process.env[key];

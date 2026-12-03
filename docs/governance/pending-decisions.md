@@ -4,21 +4,15 @@ Estos temas no constituyen contratos implementados ni autorizaciones de ejecuci�
 
 ## Compatibilidad y adopción
 
-- Extender la validación de clientes a flujos reales de adopción y subagentes.
-  Discovery de instrucciones y skills tiene smoke reproducible con CLI reales;
-  no equivale a certificar comportamiento de modelos, GUI ni providers productivos.
 - Adoptar un consumidor real con reconciliación explícita de contexto heredado; el
   actualizador nunca traslada su documentación por su cuenta.
-- Extender los adaptadores de ejecución a Pi y nuevas versiones cuando exista
-  evidencia de su contrato; mantener explícita la diferencia entre integración
-  de CLI y comportamiento de modelos en proyectos reales.
 - Resolver skills homónimas instaladas globalmente en equipos adoptados, sin borrarlas
   como efecto de actualizar un proyecto.
 
 ## Contratos especializados
 
-- Homogeneizar identidad operativa y nombres de Compose/redes/volúmenes y decidir
-  si las rutas Compose hoy recomendadas se vuelven obligatorias. La raíz productiva
+- Homogeneizar la identidad operativa y los nombres de recursos de red y
+  almacenamiento. La raíz productiva
   ya está fijada en [runtime-state.md](../../policies/infrastructure/runtime-state.md);
   las subcarpetas funcionales siguen declaradas por proyecto, sin catálogo corporativo.
 - Precisar el contrato de persistencia administrada (bind mounts, volúmenes y backups)
@@ -51,10 +45,6 @@ Antes de la primera publicación, implementar el gate de transición de
 `RELEASE_STATUS` y verificación de tags que impida reabrir o sobrescribir una versión
 publicada. El check local valida el estado declarado; no acredita publicaciones remotas.
 
-El canal central y los workflows de Actions continúan suspendidos. Restaurarlos
-requiere decisión y validación aparte; los helpers conservados no equivalen a soporte
-operativo vigente. `projects.yml` no dispara instalaciones.
-
 La actualización local usa manifest de hashes para integridad; no aporta firmas del
 publicador. Una evolución de autenticidad de releases requiere un contrato adicional.
-No hay scheduler de purga ni plataforma de observabilidad central incluida.
+No hay plataforma de observabilidad central incluida.

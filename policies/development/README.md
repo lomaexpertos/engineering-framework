@@ -8,15 +8,12 @@ Consulta este dominio para decisiones generales de implementación y calidad.
 - Entorno de compilación, pruebas y ejecución: [aislamiento de proyecto](../infrastructure/project-isolation.md).
 
 - Estructura, patrones y autoridad de reglas: [`architecture-and-design.md`](architecture-and-design.md).
-- Mantenibilidad y alcance del cambio: [`code-quality.md`](code-quality.md).
-- Clasificación, propagación y exposición de errores: [`error-handling.md`](error-handling.md).
-- Paquetes y proveedores incorporados al código: [`dependencies.md`](dependencies.md).
+- Mantenibilidad, errores, dependencias y documentación del código: [`code-quality.md`](code-quality.md).
 - Invariantes, dinero, tiempo e identificadores: [`domain-integrity.md`](domain-integrity.md).
 - Carreras, reintentos y efectos únicos: [`concurrency-and-idempotency.md`](concurrency-and-idempotency.md).
 - APIs, eventos, colas y webhooks: [`distributed-systems.md`](distributed-systems.md).
-- Latencia, carga, caché y degradación: [`performance-and-resilience.md`](performance-and-resilience.md).
 - Evolución y retiro de contratos: [`backwards-compatibility.md`](backwards-compatibility.md).
-- Backend: stdout/stderr, campos, cardinalidad y logging crítico desde el desarrollo:
+- Salida a stdout/stderr y trazabilidad de operaciones críticas:
   [`logging.md`](logging.md).
 - Pruebas y evidencia de validación: [`testing.md`](testing.md).
 

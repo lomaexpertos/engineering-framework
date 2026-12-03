@@ -7,10 +7,9 @@
 3. Un documento reemplazado **MUST** eliminarse o marcarse como histórico/deprecado con sucesor y vigencia visibles.
 4. Routers e índices **MUST** actualizarse en la misma revisión que agrega, mueve o retira una fuente documentada.
 5. El agente **MUST NOT** reescribir evidencia histórica como si siempre hubiera descrito el estado nuevo.
-6. Documentación, decisiones, invariantes y roadmap **MUST NOT** actualizarse por
-   casilla. Aplicar [proportional-delivery.md](proportional-delivery.md): cambiar
-   fuentes afectadas por conocimiento significativo o continuidad real, sin crear
-   specs, reportes ni páginas de progreso para un cambio local ya explicado.
+6. Documentación, decisiones, invariantes y roadmap **MUST** actualizarse cuando cambia
+   el conocimiento que representan. El material de trabajo pertenece a
+   [su carpeta temporal](memory-and-continuity.md).
 7. Investigación de módulos vigentes, mapas, inventarios, conteos y su mantenimiento
    incremental **MUST** seguir
    [domain-documentation.md](domain-documentation.md). Actualizar la superficie

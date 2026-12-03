@@ -7,9 +7,8 @@ de `lomaexpertos/engineering-framework`, resuelve la referencia a SHA y ejecuta 
 misma fuente que valida. `main` es la referencia predeterminada; una versión o SHA
 pueden seleccionarse explícitamente. El trabajo cotidiano no consulta la fuente remota.
 
-La actualización se inicia mediante `bash .harness/update.sh`; la instalación inicial
-se describe en [INSTALL.md](../../INSTALL.md). El canal central sigue suspendido:
-no hay publicación por push/Actions ni dispatch habilitado por esta arquitectura.
+La actualización se inicia mediante `bash .harness/update.sh`. La instalación inicial
+se describe en [INSTALL.md](../../INSTALL.md).
 
 ## Obtención y aplicación
 
@@ -22,11 +21,8 @@ no hay publicación por push/Actions ni dispatch habilitado por esta arquitectur
 
 El wrapper del host usa Bash, Git y Node.js 22 o 24 como infraestructura general,
 sin dependencias npm ni instalación automática. El runtime nativo ejecuta únicamente
-herramientas del harness; el código de la aplicación sigue aislado en Docker. Docker
-y GNU `timeout` solo son requisitos al ejecutar checks declarados por el proyecto.
-Los runners no reciben el socket Docker, secretos remotos ni montajes generales del
-host. El target Docker `validation` permanece disponible para validar la fuente
-productora de forma reproducible, sin ser requisito de instalación o actualización.
+herramientas del harness. Cada proyecto ejecuta sus pruebas de aplicación en su
+propio entorno.
 
 Las opciones del actualizador son `--check`, `--ref`, `--allow-major` y `--recover`.
 `--check` prepara el plan sin escrituras en el consumidor; `--allow-major` expresa
@@ -77,6 +73,3 @@ La migración de metadata heredada reemplaza contenido administrado antiguo por 
 retira su metadata anterior solo dentro de esa operación revisable. Documentación y
 expedientes heredados permanecen intactos hasta reconciliación autorizada aparte.
 Las skills locales se preservan y una colisión se resuelve antes de escribir.
-
-La publicación central conservada no está certificada para la nueva distribución ni
-constituye una alternativa operativa mientras permanezca suspendida.

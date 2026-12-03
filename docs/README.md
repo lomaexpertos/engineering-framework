@@ -10,6 +10,5 @@ Consultar solo la fuente que resuelve la necesidad actual:
 - Identificar restricciones que deben preservarse: [invariantes](invariants.md).
 - Conocer dirección, avance y próximos resultados: [roadmap](roadmap/README.md).
 
-Las políticas normativas se mantienen en [policies](../policies/README.md); los contratos
-reusables de trabajo en [skills](../skills/README.md). Esta documentación explica la
-realización y las razones del propio harness, sin duplicar esas autoridades.
+Las reglas y contratos de operación se mantienen en [policies](../policies/README.md).
+Aquí se documentan el funcionamiento y las decisiones del propio harness.

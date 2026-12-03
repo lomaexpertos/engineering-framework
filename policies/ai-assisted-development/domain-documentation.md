@@ -6,25 +6,21 @@ Esta Policy rige la investigación y documentación retrospectiva del sistema ac
 (AS-IS), y su mantenimiento posterior. No define un TO-BE, una spec de cambio ni
 autoriza implementar mejoras encontradas.
 
-El agente **MUST** resolver la intención antes de elegir recorrido o workflow:
+La intención de la solicitud define el alcance:
 
 | Solicitud | Respuesta y alcance |
 | --- | --- |
-| Explicar negocio, comparar otros sistemas o discutir cómo debería funcionar algo, sin pedir análisis del repositorio actual. | Conversación normal; usar fuentes o herramientas si la pregunta las necesita. No imponer inspección local, recorrido, expediente, CLI del harness, subagentes, checks ni cambios documentales. |
-| Analizar, investigar, validar o documentar un módulo o dominio del repositorio actual, identificado por la solicitud o su contexto. | Investigar su funcionamiento vigente de extremo a extremo y consolidarlo con `spec-documentar` en las fuentes canónicas del proyecto. |
-| Explicar el módulo actual con una restricción como «solo analiza», «solo explícame», «sin archivos», «todavía no hagas cambios» o «no documentes». | Respetar el límite: consultar evidencia pertinente y responder sin persistir documentos ni activar un workflow de entrega por defecto. «Solo analiza y documenta» sí autoriza documentación, sin implementar cambios. |
+| Explicar negocio, comparar otros sistemas o discutir cómo debería funcionar algo, sin pedir análisis del repositorio actual. | Responder en conversación y consultar las fuentes que la pregunta necesite. |
+| Analizar, investigar, validar o documentar un módulo o dominio del repositorio actual, identificado por la solicitud o su contexto. | Investigar su funcionamiento vigente de extremo a extremo y consolidarlo en las fuentes canónicas del proyecto. |
+| Explicar el módulo actual con una restricción como «solo analiza», «solo explícame», «sin archivos», «todavía no hagas cambios» o «no documentes». | Consultar la evidencia pertinente y responder sin persistir documentos. «Solo analiza y documenta» autoriza actualizar la documentación. |
 
 La unidad solicitada **MUST** delimitar la profundidad: analizar un módulo cubre su
 recorrido completo; validar una operación o resolver un cambio local no autoriza
 ni exige reconstruir o documentar todo el módulo. Mantener la superficie afectada
 de forma proporcional y respetar las restricciones expresas de escritura.
 
-Una mención de contabilidad, pagos u otro dominio sensible **MUST NOT** activar
-riesgo financiero por sí misma. En una investigación documental el recorrido depende
-de los efectos y restricciones reales del trabajo: leer una regla financiera no
-modifica dinero. Acceder a datos sensibles, ejecutar operaciones o cambiar contratos
-sí puede activar controles específicos. Aplicar
-[proportional-delivery.md](proportional-delivery.md) a la ejecución autorizada.
+Los controles aplicables dependen de los efectos reales de la investigación,
+por ejemplo el acceso a datos sensibles o la ejecución de operaciones.
 
 ## Fuente canónica y jerarquía
 
@@ -36,11 +32,12 @@ sí puede activar controles específicos. Aplicar
    del proyecto dirige a producto/sistema y a dominios o módulos; cada dominio dirige
    a sus detalles. Un módulo pequeño puede vivir en un README. Separar negocio,
    frontend, backend, datos u operación solo cuando facilite su consulta.
-3. Dentro del ámbito solicitado, un mapa superior **MUST** localizar módulos o piezas,
+3. Usar `docs/domains/<dominio>/README.md` como entrada de un dominio nuevo en ese layout.
+   Dentro del ámbito solicitado, un mapa superior **MUST** localizar módulos o piezas,
    responsabilidades, relaciones y vacíos conocidos. No exige inventariar áreas
    ajenas. Los detalles y reglas compartidas tienen una sola fuente; los módulos
    consumidores la enlazan. Un índice **MUST NOT** afirmar cobertura total no observada.
-4. Las páginas **MUST** servir sin el expediente, reporte o conversación que las
+4. Las páginas **MUST** servir sin el material temporal o la conversación que las
    originó. Enlazar puntos de entrada estables del código y documentos vigentes;
    conservar resultados de comandos, bitácoras y evidencia minuciosa fuera de docs.
 
@@ -105,6 +102,6 @@ enlazar su fuente propia cuando el detalle pertenezca a otro dominio.
 
 Para ubicación y actualización de fuentes, aplicar
 [project-artifact-layout.md](project-artifact-layout.md) y
-[documentation-maintenance.md](documentation-maintenance.md). `spec-documentar`
-aporta el workflow y sus referencias distribuidas; esta Policy conserva la autoridad
-del contrato de conocimiento vigente.
+[documentation-maintenance.md](documentation-maintenance.md). La
+[plantilla de dominio](../../templates/context/docs/domain.md) muestra una
+estructura que puede adaptarse al proyecto.

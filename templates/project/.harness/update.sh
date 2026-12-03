@@ -7,8 +7,8 @@ Default source: public harness repository, ref main. A branch/tag/full SHA can b
 --check previews without updating the consumer. --allow-major accepts a reviewed migration.
 --repair accepts reviewed managed-file divergence; it does not grant ownership of local files.
 --recover restores this updater's interrupted transaction when subsequent edits permit it.
-Inspect live workers, local changes and locks first; never delete unknown locks to force progress.
-Guide: .harness/README.md. Updates preserve project extensions and personal profiles.
+Inspect local changes and update locks first; never delete unknown locks to force progress.
+Guide: .harness/README.md. Updates preserve project extensions and work notes.
 HELP
   exit 0
 fi

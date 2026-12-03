@@ -54,18 +54,14 @@ try {
   for(const [relative,content] of Object.entries(owned)) {
     fs.mkdirSync(path.dirname(path.join(root,relative)),{recursive:true});fs.writeFileSync(path.join(root,relative),content);
   }
-  // Explicit core profile must still expose app/release governance to both clients.
-  fs.mkdirSync(path.join(root,'.harness/project'),{recursive:true});
-  fs.writeFileSync(path.join(root,'.harness/project/config.json'),JSON.stringify({schema_version:1,profiles:['core']}));
   syncConsumer(root);
   for(const [relative,content] of Object.entries(owned))assert.equal(read(relative),content,`Installation changed project-owned ${relative}`);
   assert.equal(fs.existsSync(path.join(root,'apps')),false,'Installation must not scaffold or migrate product apps');
   assert.equal(fs.existsSync(path.join(root,'.github/workflows/release.yml')),false,'Installation must not activate product publication');
   const resources=['policies/development/monorepo.md','policies/git/application-releases.md',
-    'skills/configure-monorepo/SKILL.md','skills/configure-monorepo/references/application-layout.md','skills/configure-monorepo/references/releases-and-workflows.md'];
+    'policies/development/monorepo-layout.md','policies/git/application-release-examples.md'];
   for(const relative of resources)assert.equal(read('.harness/core/'+relative),fs.readFileSync(path.join(source,relative),'utf8'));
-  for(const platform of ['.agents/skills','.claude/skills'])for(const relative of ['SKILL.md','references/application-layout.md','references/releases-and-workflows.md'])assert.equal(read(`${platform}/configure-monorepo/${relative}`),read(`.harness/core/skills/configure-monorepo/${relative}`));
-  assert.ok(markdownLinks(read('.harness/core/policies/development/monorepo.md')).includes('../../skills/configure-monorepo/SKILL.md'));
+  assert.ok(markdownLinks(read('.harness/core/policies/development/monorepo.md')).includes('monorepo-layout.md'));
   for(const scope of ['context','documentation','installation'])assert.equal(check(scope).ok,true);
   for(const relative of resources) {
     const file=path.join(root,'.harness/core',relative),original=fs.readFileSync(file);
@@ -74,13 +70,13 @@ try {
       for(const scope of ['context','documentation'])assert.ok(check(scope,1).results.some(row=>row.id==='guide-inventory'&&row.status==='failed'),`Missing monorepo resource accepted: ${relative}`);
     } finally {fs.writeFileSync(file,original);}
   }
-  missingRoute('AGENTS.md','.harness/core/policies/development/monorepo.md');
-  missingRoute('AGENTS.md','.harness/core/skills/configure-monorepo/SKILL.md');
+  missingRoute('AGENTS.md','.harness/core/policies/development/README.md');
   missingRoute('.harness/core/policies/development/README.md','monorepo.md');
   missingRoute('.harness/core/policies/git/README.md','application-releases.md');
-  missingRoute('.harness/core/skills/configure-monorepo/SKILL.md','references/releases-and-workflows.md');
+  missingRoute('.harness/core/policies/development/monorepo.md','monorepo-layout.md');
+  missingRoute('.harness/core/policies/git/application-releases.md','application-release-examples.md');
   for(const scope of ['context','documentation'])assert.equal(check(scope).ok,true);
-  console.log('Monorepo guidance passed: installed policies, core-profile Codex/Claude discovery, required resources/routes, and project-owned apps/docs/SQL/CI preservation without migration or publication.');
+  console.log('Monorepo guidance passed: installed policies, routing from the shared entrypoint, required resources/routes, and project-owned apps/docs/SQL/CI preservation without migration or publication.');
 } finally {
   if(previous.repository===undefined)delete process.env.GITHUB_REPOSITORY;else process.env.GITHUB_REPOSITORY=previous.repository;
   if(previous.sha===undefined)delete process.env.GITHUB_SHA;else process.env.GITHUB_SHA=previous.sha;

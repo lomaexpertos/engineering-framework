@@ -1,6 +1,8 @@
 # ADR-0007: Agent context safeguards
 
-- Status: Accepted
+El catálogo de skills descrito aquí es histórico. Consultar [gestión de contexto](../../../policies/ai-assisted-development/context-management.md).
+
+- Status: Historical
 - Date: 2026-08-30
 
 ## Decision

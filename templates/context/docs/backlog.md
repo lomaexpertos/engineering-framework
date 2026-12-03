@@ -1,7 +1,7 @@
 # Pendientes de alto nivel
 
 Plantilla: registrar problemas, riesgos confirmados o capacidades pendientes que
-seguirán siendo relevantes después de descartar los expedientes.
+seguirán siendo relevantes después de retirar el material temporal.
 
 | Identidad | Resultado o problema | Prioridad | Estado | Dependencia conocida |
 | --- | --- | --- | --- | --- |

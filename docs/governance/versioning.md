@@ -1,8 +1,8 @@
 # Versioning
 
 Este contrato pertenece al productor del harness. Los productos consumidores usan
-[releases de aplicaciones](../../policies/git/application-releases.md); su adopción
-no activa publicación central ni cambia la autoridad de `VERSION` de este repositorio.
+[releases de aplicaciones](../../policies/git/application-releases.md). `VERSION`
+conserva su autoridad sobre el productor.
 
 El framework está en desarrollo inicial, sin instalaciones, según confirmación del
 responsable. La base es `0.1.0`, todavía sin publicar. Los números 1.x–4.x usados
@@ -22,8 +22,7 @@ no instalación efectiva; la adopción de proyectos se informa por separado.
 
 Después de publicar una versión, cambios al árbol distribuible **MUST** preparar
 una nueva `VERSION`; su contenido publicado es inmutable. Un merge que modifica
-solo documentación o automatización interna **MAY** conservarla; una publicación
-idempotente no abre PRs cuando el consumidor ya tiene el mismo contenido.
+solo documentación o automatización interna **MAY** conservarla.
 
 - **Durante 0.x:** continuar en la serie inicial. Al preparar otra publicación,
   correcciones usan PATCH y cambios de capacidad o incompatibles usan MINOR con
@@ -38,13 +37,12 @@ idempotente no abre PRs cuando el consumidor ya tiene el mismo contenido.
   formato consumidor.
 
 Fuera del borrador inicial, cuando exista duda entre PATCH y MINOR, un cambio que pueda alterar una
-decisión de implementación se trata como MINOR. Los MAJOR requieren revisión humana;
-la configuración de auto-merge debe poder deshabilitarse por release o consumidor.
+decisión de implementación se trata como MINOR. Los MAJOR requieren revisión humana.
 
 El validador exige estado explícito y limita la excepción de versión sin incremento
 al borrador `0.x`. No desactiva hashes, ownership, validaciones ni protecciones contra
 downgrade. El estado `unreleased` no puede usarse para alterar una versión publicada.
 Esta última prohibición requiere revisión del cambio: el check lee el estado
 declarado, no consulta releases remotas ni impide por sí solo editar ese estado.
-Antes de activar publicación, su workflow debe comprobar tags existentes e impedir
-reabrir/sobrescribir una versión publicada. Ese gate aún no está implementado.
+La comprobación automática de tags existentes para impedir reabrir o sobrescribir
+una versión publicada sigue pendiente.

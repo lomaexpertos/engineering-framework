@@ -14,12 +14,9 @@ proyecto/
 │   ├── update.sh
 │   ├── check.sh
 │   ├── setup.sh                       # Prepara herramientas o diagnostica con --check
-│   ├── work.sh
-│   ├── agents.sh                      # Opcional para delegar mediante el ejecutor
 │   ├── environment.sh                 # Preflight compartido de herramientas nativas
 │   ├── core/                         # No editar como fuente
 │   │   ├── policies/
-│   │   ├── skills/
 │   │   ├── checks/
 │   │   ├── schemas/
 │   │   ├── templates/
@@ -27,10 +24,9 @@ proyecto/
 │   │   └── manifest.json
 │   └── project/                      # Local; creado según necesidad
 │       ├── README.md
-│       ├── config.json
+│       ├── assurance.json            # Opcional, controles de secretos e infraestructura
 │       ├── policies/
-│       ├── skills/
-│       └── checks/
+│       └── skills/
 ├── docs/                             # Local; no lo administra el updater
 │   ├── README.md
 │   ├── product/
@@ -39,56 +35,38 @@ proyecto/
 │   ├── decisions/
 │   ├── invariants.md
 │   └── roadmap/
-├── .harness_work/                     # Local; se crea al trabajar
-│   ├── README.md
-│   ├── memory/current.md
+├── .harness_work/                     # Propiedad del proyecto
 │   ├── runtime/                       # Locks/journals; ignorar en Git
-│   └── initiatives/<id>/
-│       ├── state.json
-│       ├── brief.md                   # Reforzado; otros solo si aportan continuidad
-│       ├── resume.md                  # Reforzado; otros solo si se necesita
-│       ├── spec.md                    # Solo si se solicita o necesita aprobación
-│       ├── plan/                      # Solo si aporta planificación útil
-│       ├── agents/
-│       ├── reviews/
-│       ├── evidence/
-│       └── closure.json
-├── .agents/skills/<skill>/
-└── .claude/skills/<skill>/
+│   └── temporal/<persona>/<rama-normalizada>/  # Versionada
+│       └── resume.md                  # Opcional
+├── .agents/skills/<skill>/           # Alta SOPS y skills propias
+└── .claude/skills/<skill>/           # Alta SOPS y skills propias
 ```
 
 El árbol describe capacidades, no carpetas obligatorias. La instalación crea núcleo,
-wrappers, adaptadores e instrucciones; no inventa documentación propia ni crea todo
-el expediente para cada trabajo. Código, tests y artefactos operativos permanecen
+wrappers, adaptadores e instrucciones. Código, tests y artefactos operativos permanecen
 en sus rutas productivas. El manifest registra ownership y hashes de archivos
 administrados; no incluye contenido privado del proyecto.
 
 Un producto nuevo comienza con `apps/<app-id>/` desde su primera aplicación; el
 [contrato monorepo](policies/development/monorepo.md) y
-[configure-monorepo](skills/configure-monorepo/SKILL.md) definen mapa de apps,
+[los ejemplos de estructura](policies/development/monorepo-layout.md) definen mapa de apps,
 releases independientes y CI. Bibliotecas/herramientas no necesitan apps ficticias.
 La instalación distribuye la metodología; no crea aplicaciones, reestructura un
 legado ni habilita publicación o previews como efecto lateral.
 
 `docs/README.md` dirige a fuentes de producto, sistema y dominios con la profundidad
 que necesite el proyecto. Investigar un módulo mantiene su AS-IS, mapas e inventarios;
-la metodología está instalada con `spec-documentar` y la Policy
+la metodología está instalada en la política
 `ai-assisted-development/domain-documentation.md`. No se necesita el checkout
 productor para usarla ni se crean carpetas vacías para completar el árbol.
 
-El coordinador elige recorrido con la
-[Policy de entrega proporcional](policies/ai-assisted-development/proportional-delivery.md).
-Mínimo directo puede omitir `.harness_work/` y perfiles personales. Para un trabajador
-mínimo o un cambio estándar, `work create --track minimal|standard --reason ...`
-crea solo `state.json` en `active`; los demás artefactos aparecen si se necesitan.
-Su cierre conserva `closure.json` compacto, sin ocho categorías ni `closure.md`.
-Reforzado y expedientes heredados sin recorrido mantienen brief/resume, flujo
-completo y cierre de ocho categorías. El árbol no exige crear spec, plan o docs.
+La [guía de memoria](policies/ai-assisted-development/memory-and-continuity.md)
+explica cómo localizar y guardar el material temporal por persona y rama.
 
 Los wrappers ejecutan el runtime `.mjs` del harness con Node.js 22 o 24, Bash y Git
-nativos, sin imagen propia ni dependencias npm. El helper `environment.sh` verifica
-requisitos antes de mutar el consumidor; no instala herramientas. Los runners de
-checks del producto conservan Docker y GNU `timeout` y sus dependencias declaradas.
+nativos, sin dependencias npm. El helper `environment.sh` verifica requisitos antes
+de mutar el consumidor. Los checks del producto se gestionan desde el proyecto.
 
 Las rutas heredadas `engineering/` se conservan hasta una reconciliación autorizada.
 El cambio de metadata administrada no autoriza trasladar documentación propia.

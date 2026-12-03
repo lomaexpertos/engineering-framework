@@ -11,12 +11,9 @@ project/
 │   ├── update.sh
 │   ├── check.sh
 │   ├── setup.sh                  # Preparación explícita y diagnóstico
-│   ├── work.sh
-│   ├── agents.sh                 # Ejecutor con perfiles personales
 │   ├── environment.sh            # Preflight nativo compartido
 │   ├── core/                    # Contenido administrado
 │   │   ├── policies/
-│   │   ├── skills/
 │   │   ├── checks/
 │   │   ├── schemas/
 │   │   ├── templates/
@@ -24,7 +21,7 @@ project/
 │   │   └── manifest.json
 │   └── project/                 # Extensiones propias, opcionales
 ├── docs/                        # Conocimiento permanente propio
-├── .harness_work/               # Continuidad y evidencia propia
+├── .harness_work/temporal/       # Material de trabajo versionado por persona y rama
 ├── .agents/skills/              # Adaptación Codex
 └── .claude/skills/              # Adaptación Claude Code
 ```
@@ -35,14 +32,13 @@ Las reglas normativas están en
 
 ## Límites de escritura
 
-El sincronizador administra `.harness/core/`, wrappers, router del harness y copias
-corporativas de skills. `AGENTS.md` preserva texto propio fuera de marcadores; su
+El sincronizador administra `.harness/core/`, wrappers, router del harness, la skill
+de alta SOPS y las copias de skills propias. `AGENTS.md` preserva texto propio fuera de marcadores; su
 resultado completo debe caber en 100 líneas antes de la primera escritura. Un archivo
 excesivo requiere recableado explícito, nunca truncado automático.
 
 `CLAUDE.md` incorpora una importación `@AGENTS.md` y conserva el texto propio de un
-archivo existente. La presencia de ese adaptador no certifica capacidades de un cliente
-ni elimina la necesidad de comprobar su discovery real.
+archivo existente.
 
 `manifest.json` es autoridad de versión, origen, SHA, skills administradas y hashes.
 Sus hashes cubren contenido distribuido, excluyendo el propio manifest y los archivos
@@ -57,13 +53,9 @@ una jerarquía según su tamaño. La investigación AS-IS usa la Policy y Skill 
 no requiere consultar este repositorio productor. Su realización y límites están en
 [conocimiento de dominios](domain-knowledge.md).
 
-Los requisitos de agentes del equipo viven en `.harness/project/agents.json` y los
-perfiles personales fuera del repositorio. Sus contratos y separación de autoridad
-se explican en [ejecución de agentes](agent-execution.md). La distribución no crea
-perfiles personales ni reemplaza elecciones de proveedores/modelos.
-
 Código, pruebas, SQL, assets e infraestructura ejecutable permanecen en las rutas
-productivas de cada proyecto; no se trasladan a expedientes descartables.
+productivas del proyecto. La [memoria de trabajo](work-lifecycle.md) tiene una
+ubicación propia para borradores y evidencia temporal.
 
 Apps de producto nuevas viven en `apps/<app-id>/`, según
 [monorepo](../../policies/development/monorepo.md). Instalar el harness hace
@@ -79,7 +71,5 @@ El salto MAJOR requiere aceptación explícita. Su migración administrada no im
 mover documentación propia, specs ni revisiones históricas. Si ya existe `docs/`, se
 reconcilia en una tarea separada sin crear una segunda autoridad paralela.
 
-La documentación del productor, configuración de publicación central y registro de
-proyectos no se copian al consumidor. La metodología sí se distribuye con su runtime,
-lo que permite seguir trabajando offline con Node.js 22 o 24, Bash y Git. Los checks del
-producto necesitan además sus imágenes Docker disponibles y GNU `timeout`.
+La documentación del productor permanece en su repositorio. La metodología y
+su runtime se distribuyen para uso offline con Node.js 22 o 24, Bash y Git.

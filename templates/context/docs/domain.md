@@ -29,7 +29,7 @@ confirmadas; si el motivo se desconoce, explicar la mecánica sin inventarlo.
 
 Explicar recorridos principales desde pantalla/API/job/evento hasta servicios,
 persistencia y efectos, con estados, transiciones, contratos y errores relevantes.
-Relacionar las capas en una explicación comprensible sin recuperar un expediente
+Relacionar las capas en una explicación comprensible sin recuperar material temporal
 ni depender de una lista de archivos. Un diagrama o mapa de implementación puede
 complementarla si aporta valor.
 

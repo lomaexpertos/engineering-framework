@@ -18,7 +18,8 @@ recuperación sean repetibles y auditables.
    y procedimiento de recuperación.
 5. La separación física en otro host **MUST NOT** utilizarse como justificación para
    mantener un deployment manual o no auditable.
-6. Producción **MUST** documentar prerrequisitos, prechecks, instalación, deployment,
+6. Producción **MUST** documentar prerrequisitos, el checkout usado para `git pull`,
+   [inicialización del runtime](../deployment/automation.md), prechecks, instalación, deployment,
    estado, diagnóstico, estrategias por servicio y operaciones restringidas.
 7. Archivos descifrados, locks y estado generado **MUST NOT** formar parte de las
    fuentes versionadas.

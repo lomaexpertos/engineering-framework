@@ -3,7 +3,7 @@
 ## Requirements
 
 1. Un cambio de comportamiento **MUST** incluir evidencia de validación proporcional a
-   su riesgo.
+   los efectos del cambio.
 2. Una corrección **SHOULD** añadir una prueba que reproduzca el defecto antes de
    corregirlo.
 3. Las pruebas **MUST NOT** eliminarse, omitirse, debilitarse ni hacerse menos

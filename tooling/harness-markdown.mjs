@@ -1,3 +1,5 @@
+export const temporaryWorkPath = /^(?:\.harness_work\/(?:temporal|initiatives|runtime)|engineering\/(?:specs|quality-review))(?:\/|$)/;
+
 export function markdownLinks(content) {
   // Examples describe contracts rather than files in the current checkout.
   const prose = content.replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, '');

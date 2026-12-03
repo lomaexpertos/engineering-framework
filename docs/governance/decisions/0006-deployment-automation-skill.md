@@ -1,6 +1,8 @@
 # ADR-0006: Deployment automation Skill
 
-- Status: Accepted
+El catálogo de skills descrito aquí es histórico. Consultar [automatización productiva](../../../policies/infrastructure/deployment/automation.md).
+
+- Status: Historical
 - Date: 2026-08-30
 
 ## Decision

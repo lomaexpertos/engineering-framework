@@ -4,7 +4,7 @@
 
 Aplica a aplicaciones de producto del
 [modelo monorepo](../development/monorepo.md). No sustituye el versionado del
-productor del harness, su `VERSION`, sus snapshots ni el canal central suspendido.
+productor del harness, su `VERSION` ni sus snapshots.
 Repositorios heredados conservan su contrato vigente hasta una adopción autorizada.
 
 ## Identidad y versión
@@ -52,7 +52,7 @@ Repositorios heredados conservan su contrato vigente hasta una adopción autoriz
 
 ## Implementación y límites
 
-La [guía de workflows y releases](../../skills/configure-monorepo/references/releases-and-workflows.md)
+La [guía de workflows y releases](application-release-examples.md)
 describe decisiones y criterios verificables, sin imponer proveedor de hosting,
 registry ni plugins obsoletos. Instalar el harness **MUST NOT** instalar npm del
 producto, crear tokens, habilitar Actions, publicar tags ni desplegar. Adoptar estas

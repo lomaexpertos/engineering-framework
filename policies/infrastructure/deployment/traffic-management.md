@@ -18,3 +18,11 @@ slots o conmutación explícita de tráfico.
 7. Un fallo de validación **MUST NOT** promover el destino nuevo ni retirar el anterior.
 8. Upstreams o archivos de traffic **MUST NOT** existir cuando el ambiente no realiza
    conmutación.
+
+## Certificados Cloudflare
+
+Para TLS de endpoints públicos productivos, el proveedor habitual del equipo es
+Cloudflare. Documentar en el README del ambiente el hostname, dónde termina TLS y
+quién opera la renovación. Si el proyecto versiona configuración de edge, mantenerla
+en el `edge/` del ambiente. Las claves privadas siguen la
+[política de secretos](../../security/secrets.md).
