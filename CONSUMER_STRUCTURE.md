@@ -39,8 +39,8 @@ proyecto/
 │   ├── runtime/                       # Locks/journals; ignorar en Git
 │   └── temporal/<persona>/<rama-normalizada>/  # Versionada
 │       └── resume.md                  # Opcional
-├── .agents/skills/<skill>/           # Opcional, skills propias
-└── .claude/skills/<skill>/           # Opcional, skills propias
+├── .agents/skills/<skill>/           # Alta SOPS y skills propias
+└── .claude/skills/<skill>/           # Alta SOPS y skills propias
 ```
 
 El árbol describe capacidades, no carpetas obligatorias. La instalación crea núcleo,

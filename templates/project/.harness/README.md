@@ -7,7 +7,7 @@
 | `.harness_work/temporal/<persona>/<rama-normalizada>/` | Guarda avances en [Git](core/policies/ai-assisted-development/memory-and-continuity.md). Para retomar, lee el `resume.md` de esa carpeta si existe. |
 | `.harness_work/runtime/` | Locks y journals locales. Consulta esta ruta al recuperar una actualización. |
 | `docs/` | Conocimiento duradero. Empieza por `docs/README.md`. |
-| `.agents/skills/` y `.claude/skills/` | Copias opcionales de las skills propias del proyecto. |
+| `.agents/skills/` y `.claude/skills/` | Skill `add-sops-secret` y copias de las skills propias, si existen. |
 
 Consulta también [monorepo](core/policies/development/monorepo.md) o
 [secretos y deployment](core/checks/assurance/README.md) según la tarea.

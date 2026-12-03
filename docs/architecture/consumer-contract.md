@@ -32,8 +32,8 @@ Las reglas normativas están en
 
 ## Límites de escritura
 
-El sincronizador administra `.harness/core/`, wrappers, router del harness y copias
-de skills propias cuando existan. `AGENTS.md` preserva texto propio fuera de marcadores; su
+El sincronizador administra `.harness/core/`, wrappers, router del harness, la skill
+de alta SOPS y las copias de skills propias. `AGENTS.md` preserva texto propio fuera de marcadores; su
 resultado completo debe caber en 100 líneas antes de la primera escritura. Un archivo
 excesivo requiere recableado explícito, nunca truncado automático.
 

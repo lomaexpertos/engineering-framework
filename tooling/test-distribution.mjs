@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { planConsumer, syncConsumer } from './sync-consumer.mjs';
+import { sopsSkill } from './harness-skills.mjs';
 import { recoverTransaction } from './distribution-transaction.mjs';
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-distribution-'));
 process.env.GITHUB_REPOSITORY = 'lomaexpertos/engineering-framework';
@@ -64,7 +65,7 @@ try {
   const publisher=path.join(root,'hypothetical-publisher');
   const producer=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
   fs.mkdirSync(publisher);
-  for(const directory of ['policies','checks','schemas','templates','tooling'])fs.cpSync(path.join(producer,directory),path.join(publisher,directory),{recursive:true});
+  for(const directory of ['policies','checks','schemas','templates','tooling','skills'])fs.cpSync(path.join(producer,directory),path.join(publisher,directory),{recursive:true});
   write(publisher,'VERSION','3.0.0\n');
   const {syncConsumer:syncMigration,planConsumer:planMigration}=await import(pathToFileURL(path.join(publisher,'tooling/sync-consumer.mjs')).href);
   const consumer = fixture('consumer');
@@ -89,7 +90,7 @@ try {
   assert.equal(manifest.schema_version, 2);
   assert.ok(Object.keys(manifest.files).length > 50);
   assert.ok(fs.existsSync(path.join(consumer, '.harness/update.sh')));
-  assert.deepEqual(manifest.managed_skills, []);
+  assert.deepEqual(manifest.managed_skills, [sopsSkill]);
   assert.equal(read(consumer, '.agents/skills/local/SKILL.md'), '# Local skill\n');
   commit(consumer);
   const installed = snapshot(consumer);
@@ -181,7 +182,7 @@ try {
   commit(customized);
   syncConsumer(customized);
   const legacyManifest = JSON.parse(read(customized, manifestPath));
-  assert.deepEqual(legacyManifest.managed_skills, ['project-reconcile']);
+  assert.deepEqual(legacyManifest.managed_skills, [sopsSkill, 'project-reconcile']);
   for (const platform of ['.agents', '.claude']) {
     assert.match(read(customized, `${platform}/skills/project-reconcile/SKILL.md`), /name: project-reconcile/);
     assert.equal(read(customized, `${platform}/skills/project-reconcile/references/contract.md`), '# Own contract\n');
@@ -202,6 +203,11 @@ try {
   legacyManifest.corporate_skills = [retiredName];
   legacyManifest.local_skills = ['project-reconcile'];
   legacyManifest.managed_skills = [retiredName, 'project-reconcile'];
+  for (const platform of ['.agents', '.claude']) {
+    const file = `${platform}/skills/${sopsSkill}/SKILL.md`;
+    fs.unlinkSync(path.join(customized, file));
+    delete legacyManifest.files[file];
+  }
   for (const file of obsoleteFiles) {
     const content = 'Legacy managed artifact\n';
     write(customized, file, content);
@@ -215,7 +221,7 @@ try {
   assert.deepEqual(snapshot(customized), legacyBefore);
   syncConsumer(customized);
   const updated = JSON.parse(read(customized, manifestPath));
-  assert.deepEqual(updated.managed_skills, ['project-reconcile']);
+  assert.deepEqual(updated.managed_skills, [sopsSkill, 'project-reconcile']);
   for (const field of ['corporate_skills', 'local_skills', 'profiles']) assert.equal(Object.hasOwn(updated, field), false);
   for (const platform of ['.agents', '.claude']) {
     assert.ok(fs.existsSync(path.join(customized, `${platform}/skills/project-reconcile/SKILL.md`)));

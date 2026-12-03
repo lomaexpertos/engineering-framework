@@ -13,7 +13,7 @@ Separar metodología distribuida, conocimiento duradero y trabajo descartable.
 | `docs/` | Conocimiento y planificación de alto nivel del proyecto. |
 | `.harness_work/temporal/<persona>/<rama-normalizada>/` | Memoria y material temporal versionados por el proyecto. |
 | `.harness_work/runtime/` | Locks y journals locales de actualización, ignorados en Git. |
-| `.agents/skills/`, `.claude/skills/` administradas | Copias opcionales de las skills propias del proyecto. |
+| `.agents/skills/`, `.claude/skills/` administradas | Skill de alta SOPS y copias opcionales de las skills propias. |
 
 ## Requirements
 

@@ -169,7 +169,7 @@ function prepareConsumer(consumerDirectory, options = {}) {
   if (previous && versionOlder(version, previous.framework_version)) {
     throw new Error(`Refusing to downgrade from ${previous.framework_version} to ${version}`);
   }
-  const { names, files: adapterFiles } = buildSkillAdapters(root);
+  const { names, files: adapterFiles } = buildSkillAdapters(root, frameworkRoot);
   const previousNames = previous?.managed_skills || [];
   const desired = new Map();
   const put = (file, content) => desired.set(file, { content: Buffer.from(content), mode: 0o644 });
@@ -191,7 +191,7 @@ function prepareConsumer(consumerDirectory, options = {}) {
       assertSafePath(root, target);
       // Older updates could leave empty directories after removing managed files.
       if (!previousNames.includes(name) && readTree(root, target).size > 0) {
-        throw new Error(`La skill del proyecto colisiona con una ruta local: ${target}`);
+        throw new Error(`La skill administrada colisiona con una ruta local: ${target}`);
       }
     }
   }

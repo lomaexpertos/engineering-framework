@@ -3,6 +3,8 @@
 Consulta este dominio para cambios relacionados con confidencialidad, integridad,
 identidad, exposición o recuperación.
 
+Para añadir una variable secreta, usa la skill `add-sops-secret`.
+
 ## Routing
 
 | Tarea | Policies aplicables |

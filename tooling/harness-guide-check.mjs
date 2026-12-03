@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {markdownLinks,markdownAnchors} from './harness-markdown.mjs';
 import {validateAssurance} from './harness-assurance.mjs';
+import {sopsSkill} from './harness-skills.mjs';
 
 const fail=message=>{throw new Error(message);};
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
@@ -105,6 +106,16 @@ export function checkOperationalGuides(root,{layout='consumer'}={}) {
   });
   if(layout==='consumer')add('guide-entrypoint','CLAUDE.md',()=>{
     if(!/^@(?:\.\/)?AGENTS\.md\s*$/m.test(fs.readFileSync(path.join(root,'CLAUDE.md'),'utf8')))fail('CLAUDE does not import AGENTS');
+  });
+  const skillFile=`skills/${sopsSkill}/SKILL.md`;
+  add('guide-sops-skill',skillFile,()=>{
+    if(layout==='source') {
+      if(!read(skillFile).includes(`name: ${sopsSkill}\n`))fail('Missing SOPS skill entrypoint');
+    } else {
+      const codex=fs.readFileSync(path.join(root,'.agents',skillFile));
+      const claude=fs.readFileSync(path.join(root,'.claude',skillFile));
+      if(!codex.equals(claude))fail('SOPS skill copies differ between clients');
+    }
   });
   for(const [router,targets] of [
     ['policies/ai-assisted-development/README.md',['domain-documentation.md','memory-and-continuity.md']],

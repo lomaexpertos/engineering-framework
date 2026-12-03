@@ -16,7 +16,7 @@ resuelven desde la caché del usuario sin PATH manual.
 | Sintaxis JS/Bash, ShellCheck, shfmt y patrones de credenciales | [lint-source.mjs](lint-source.mjs) |
 | Planear/aplicar distribución administrada | [sync-consumer.mjs](sync-consumer.mjs) |
 | Recuperar cambios propios de update interrumpido | [distribution-transaction.mjs](distribution-transaction.mjs) |
-| Publicar skills propias del consumidor | [harness-skills.mjs](harness-skills.mjs) |
+| Distribuir la skill de alta SOPS y adaptar skills propias | [harness-skills.mjs](harness-skills.mjs) |
 | Comprobar instalación, contexto, documentación y skills locales | [harness-check.mjs](harness-check.mjs) |
 | Validar secretos y contratos de deployment | [harness-assurance.mjs](harness-assurance.mjs) y [guía instalada](../checks/assurance/README.md) |
 | Instalar explícitamente herramientas con checksums fijados | [harness-tool-install.mjs](harness-tool-install.mjs) |

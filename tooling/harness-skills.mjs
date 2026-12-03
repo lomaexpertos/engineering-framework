@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const namePattern = /^[a-z0-9][a-z0-9-]*$/;
 const platforms = ['.agents/skills', '.claude/skills'];
+export const sopsSkill = 'add-sops-secret';
 
 function safe(root, relative) {
   let current = root;
@@ -36,11 +37,24 @@ function metadata(content, expected) {
   return source;
 }
 
-export function buildSkillAdapters(consumerRoot) {
+export function buildSkillAdapters(consumerRoot, frameworkRoot) {
   const root = fs.realpathSync(consumerRoot);
   const localDirectory = safe(root, '.harness/project/skills');
   const names = [];
   const files = new Map();
+  function publish(name, contents) {
+    for (const platform of platforms) {
+      for (const [file, value] of contents) files.set(`${platform}/${name}/${file}`, value);
+    }
+    names.push(name);
+  }
+  if (frameworkRoot) {
+    const contents = tree(frameworkRoot, `skills/${sopsSkill}`);
+    const entrypoint = contents.get('SKILL.md');
+    if (!entrypoint) throw new Error(`Missing SKILL.md: ${sopsSkill}`);
+    metadata(entrypoint.content, sopsSkill);
+    publish(sopsSkill, contents);
+  }
   if (!fs.existsSync(localDirectory)) return { names, files };
 
   for (const name of fs.readdirSync(localDirectory).sort()) {
@@ -57,10 +71,7 @@ export function buildSkillAdapters(consumerRoot) {
       ...entrypoint,
       content: Buffer.from(source.replace(/^name:[ \t]*[^\r\n]+/m, `name: ${outputName}`)),
     });
-    for (const platform of platforms) {
-      for (const [file, value] of contents) files.set(`${platform}/${outputName}/${file}`, value);
-    }
-    names.push(outputName);
+    publish(outputName, contents);
   }
   return { names, files };
 }

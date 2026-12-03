@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {syncConsumer} from './sync-consumer.mjs';
 import {markdownLinks} from './harness-markdown.mjs';
+import {sopsSkill} from './harness-skills.mjs';
 
 const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-discovery-'));
@@ -40,8 +41,9 @@ function checkDiscovery() {
     assert.ok(entrypoint.includes(`${core}/${resource}`), `Missing entrypoint: ${resource}`);
   }
   assert.ok(markdownLinks(read('.harness/README.md')).includes(`core/${memory}`));
-  for (const directory of [`${core}/skills`, '.agents/skills', '.claude/skills']) {
-    assert.equal(fs.existsSync(path.join(root, directory)), false);
+  for (const directory of ['.agents/skills', '.claude/skills']) {
+    assert.deepEqual(fs.readdirSync(path.join(root, directory)), [sopsSkill]);
+    assert.equal(read(`${directory}/${sopsSkill}/SKILL.md`), fs.readFileSync(path.join(source, 'skills', sopsSkill, 'SKILL.md'), 'utf8'));
   }
   for (const directory of ['policies', 'checks', 'schemas', 'templates']) {
     for (const original of files(path.join(source, directory))) {

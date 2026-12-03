@@ -73,7 +73,7 @@ try {
   const direct=spawnSync(process.execPath,[path.join(source,'tooling/harness-guide-check.mjs')],{encoding:'utf8'});
   assert.equal(direct.status,2);assert.match(direct.stderr,/check\.sh/);
   const fixture=path.join(temporary,'source');fs.mkdirSync(fixture);
-  for(const name of ['policies','checks','templates','schemas'])fs.cpSync(path.join(source,name),path.join(fixture,name),{recursive:true});
+  for(const name of ['policies','checks','templates','schemas','skills'])fs.cpSync(path.join(source,name),path.join(fixture,name),{recursive:true});
   exercise(fixture,'source');
   const root=path.join(temporary,'consumer');fs.mkdirSync(root);
   const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});

@@ -264,7 +264,7 @@ runCheck("Source ownership", () => {
 });
 
 runCheck("Distributable file safety", () => {
-  const roots = ["policies", "templates/project"];
+  const roots = ["policies", "skills", "templates/project"];
   const pending = roots.map((root) => path.resolve(root));
 
   while (pending.length > 0) {
